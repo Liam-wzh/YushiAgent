@@ -74,7 +74,7 @@ jobs:
             echo "app=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # packages/lab hosts the component tests, but no app package depends on it.
+          # packages/lab hosts component tests, while packages/app owns the full desktop UI flows.
           bun x turbo@2.10.2 ls --affected --filter=@opencode/app --filter=@opencode/lab --output=json > affected.json
           bun -e 'const result = await Bun.file("affected.json").json(); console.log(`app=${result.packages.count > 0}`)' >> "$GITHUB_OUTPUT"
 
@@ -137,16 +137,6 @@ jobs:
         if: runner.os == 'Linux'
         working-directory: packages/codemode
         run: bun run pack
-
-      - name: Verify packed workerd SDK
-        if: runner.os == 'Linux'
-        timeout-minutes: 15
-        run: |
-          if [ "$AFFECTED" = "true" ]; then
-            bun turbo verify:package --affected --filter=@opencode/sdk
-            exit 0
-          fi
-          bun turbo verify:package --filter=@opencode/sdk
 
       - name: Check generated client
         if: runner.os == 'Linux'

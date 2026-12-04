@@ -26,9 +26,6 @@
     "@opencode/cli#typecheck:tsc": {
       "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
     },
-    "@opencode/sdk#typecheck:tsc": {
-      "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
-    },
     "@opencode/server#typecheck:tsc": {
       "dependsOn": ["transit", "@opencode/core#typecheck:tsc"]
     },
@@ -60,9 +57,6 @@
     "@opencode/desktop#test": {
       "outputs": [],
       "cache": false
-    },
-    "@opencode/sdk#verify:package": {
-      "outputs": []
     }
   }
 }

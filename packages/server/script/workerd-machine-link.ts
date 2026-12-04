@@ -24,7 +24,7 @@ import { Effect, Option, Schema, Stream } from "effect"
 import { Environment } from "@opencode/core/environment/index"
 import { makeWorker } from "../../core/test/fixture/machine-worker"
 
-// The wrangler the SDK's package check deploys with (packages/sdk/script/verify-package.ts).
+// Keep the probe on a fixed Wrangler version so its local workerd runtime is reproducible.
 const WRANGLER = "4.110.0"
 const LINK = "/api/experimental/machine/link"
 const upgrade = { headers: { upgrade: "websocket" } }

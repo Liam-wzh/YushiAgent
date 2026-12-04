@@ -13,7 +13,6 @@ const root = path.resolve(import.meta.dir, "..")
 // left out of the changelog.
 const changelogExclusions = [
   ":(exclude)packages/console",
-  ":(exclude)packages/data",
   ":(exclude)services",
   ":(exclude)infra",
 ]

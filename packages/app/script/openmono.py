@@ -11,10 +11,8 @@
 #   keys and common symbols), "cyrillic" and "rest" (every other character the font has);
 # - the Regular build's icons file, once, for all styles: the icons are the same in every style.
 #
-# The split is the websites' (services/site/script/openmono.py): the same Latin and Cyrillic blocks, the same keys
-# and symbols in the Latin file, the stress marks in the Cyrillic file too, and the same subsetting options, which
-# keep only the layout features for accents. Both scripts make the same files, byte for byte, and the text rules in
-# src/index.css have the unicode-range values of the websites' openmono.json. Keep the lists below the same as theirs.
+# The subsetting keeps the layout features needed for accents. The text rules in src/index.css declare the matching
+# unicode ranges for each generated file.
 #
 # Every input is read and checked and every file is built in a temporary folder first, so a build that is incomplete
 # or does not match the @font-face rules in src/index.css leaves the checkout as it was. The same input files give
