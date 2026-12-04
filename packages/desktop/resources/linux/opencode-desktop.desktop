@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=OpenCode
+Name=Yushi
 Exec=/opt/OpenCode/ai.opencode %U
 Terminal=false
 Type=Application

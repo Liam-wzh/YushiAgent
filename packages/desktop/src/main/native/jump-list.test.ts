@@ -3,7 +3,7 @@ import { DESKTOP_NATIVE_ENGLISH } from "@opencode/app/i18n/desktop-native"
 import { jumpList, jumpTask } from "./jump-list"
 import { setNativeTranslations } from "./translations"
 
-const program = "C:\\Program Files\\OpenCode\\OpenCode.exe"
+const program = "C:\\Program Files\\Yushi\\Yushi.exe"
 
 const tasks = () => jumpList(program).flatMap((category) => category.items ?? [])
 

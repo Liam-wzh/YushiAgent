@@ -9,7 +9,7 @@ const windows = test.skipIf(process.platform !== "win32")
 const payloadHash = "0123456789ABCDEF0123456789ABCDEF"
 
 // The installer clears the uninstall entry of an install it moves; the tests point it at their own key.
-const uninstallKey = "Software\\OpenCodeInstallerTest"
+const uninstallKey = "Software\\YushiInstallerTest"
 
 async function harness() {
   const { getMakeNsisPath, getNsisPluginsPath } = await import("app-builder-lib/out/toolsets/windows")
@@ -54,12 +54,12 @@ LoadLanguageFile "\${NSISDIR}\\Contrib\\Language files\\English.nlf"
 LangString appRunning \${LANG_ENGLISH} "running"
 LangString appClosing \${LANG_ENGLISH} "closing"
 LangString appCannotBeClosed \${LANG_ENGLISH} "cannot close"
-!define APP_EXECUTABLE_FILENAME "OpenCode.exe"
+!define APP_EXECUTABLE_FILENAME "Yushi.exe"
 !define APP_ID "ai.opencode.desktop"
 !define APP_FILENAME "@opencodedesktop"
-!define UNINSTALL_FILENAME "Uninstall OpenCode.exe"
+!define UNINSTALL_FILENAME "Uninstall Yushi.exe"
 !define UNINSTALL_REGISTRY_KEY "${uninstallKey}"
-!define SHORTCUT_NAME "OpenCode Installer Test"
+!define SHORTCUT_NAME "Yushi Installer Test"
 !define APP_64 "${path.join(dir, "app.7z")}"
 !define APP_64_HASH "${payloadHash}"
 !define APP_64_UNPACKED_SIZE 1
@@ -133,28 +133,28 @@ const stagedCases = [
   {
     name: "moves the staged app into the emptied install directory",
     installed: [],
-    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["OpenCode.exe", "resources/app.asar"] },
+    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["Yushi.exe", "resources/app.asar"] },
     moved: true,
-    expected: ["OpenCode.exe", "resources/app.asar"],
+    expected: ["Yushi.exe", "resources/app.asar"],
   },
   {
     name: "keeps an install directory that still holds files",
     installed: ["locked.dll"],
-    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["OpenCode.exe"] },
+    staged: { [`update-${payloadHash.slice(0, 16)}`]: ["Yushi.exe"] },
     moved: false,
     expected: ["locked.dll"],
   },
   {
     name: "discards an update staged from another payload",
     installed: [],
-    staged: { "update-FEDCBA9876543210": ["OpenCode.exe"] },
+    staged: { "update-FEDCBA9876543210": ["Yushi.exe"] },
     moved: false,
     expected: [],
   },
   {
     name: "discards staging that never finished",
     installed: [],
-    staged: { staging: ["OpenCode.exe"] },
+    staged: { staging: ["Yushi.exe"] },
     moved: false,
     expected: [],
   },
@@ -224,20 +224,20 @@ const directoryCases = [
     name: "leaving the shared directory keeps the other channels",
     from: "@opencodedesktop",
     shared: [
-      "OpenCode.exe",
-      "Uninstall OpenCode.exe",
-      "OpenCode Beta.exe",
-      "Uninstall OpenCode Beta.exe",
+      "Yushi.exe",
+      "Uninstall Yushi.exe",
+      "Yushi Beta.exe",
+      "Uninstall Yushi Beta.exe",
       "resources/app.asar",
     ],
     expected: "ai.opencode.desktop",
-    left: ["OpenCode Beta.exe", "Uninstall OpenCode Beta.exe", "resources/app.asar"],
+    left: ["Uninstall Yushi Beta.exe", "Yushi Beta.exe", "resources/app.asar"],
     uninstallKept: false,
   },
   {
     name: "the last channel removes the shared directory",
     from: "@opencodedesktop",
-    shared: ["OpenCode.exe", "Uninstall OpenCode.exe", "resources/app.asar"],
+    shared: ["Yushi.exe", "Uninstall Yushi.exe", "resources/app.asar"],
     expected: "ai.opencode.desktop",
     left: undefined,
     uninstallKept: false,
@@ -245,9 +245,9 @@ const directoryCases = [
   {
     name: "an install elsewhere stays where it is",
     from: "custom",
-    shared: ["OpenCode.exe", "Uninstall OpenCode.exe"],
+    shared: ["Yushi.exe", "Uninstall Yushi.exe"],
     expected: "custom",
-    left: ["OpenCode.exe", "Uninstall OpenCode.exe"],
+    left: ["Uninstall Yushi.exe", "Yushi.exe"],
     uninstallKept: true,
   },
 ]
@@ -411,16 +411,16 @@ windows(
           `OutFile "${instExe}"`,
           `InstallDir "${path.join(installer.dir, "app")}"`,
           "!define ONE_CLICK",
-          '!define PRODUCT_NAME "OpenCode"',
-          '!define PRODUCT_FILENAME "OpenCode"',
+          '!define PRODUCT_NAME "Yushi"',
+          '!define PRODUCT_FILENAME "Yushi"',
           '!define VERSION "2.0.0"',
           '!define APP_ID "ai.opencode.desktop.progress-test"',
           '!define APP_FILENAME "opencode-progress-test"',
-          '!define SHORTCUT_NAME "OpenCode Progress Test"',
+          '!define SHORTCUT_NAME "Yushi Progress Test"',
           `!define INSTALL_REGISTRY_KEY "${uninstallKey}"`,
           `!define UNINSTALL_REGISTRY_KEY "${uninstallKey}"`,
           '!define UNINSTALL_APP_KEY "opencode-progress-test"',
-          '!define UNINSTALL_DISPLAY_NAME "OpenCode Progress Test"',
+          '!define UNINSTALL_DISPLAY_NAME "Yushi Progress Test"',
           `!define UNINSTALLER_OUT_FILE "${uninstExe}"`,
           '!define APP_GUID "opencode-progress-test"',
           `!define APP_64 "${dummyPayload}"`,
