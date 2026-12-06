@@ -18,7 +18,7 @@ import {
   UserMessage,
   TextPart,
 } from "@opencode/ai/effect"
-import { Api, ProviderShared, type StreamOptions } from "@opencode/ai/internal"
+import { Api, ProviderShared, RequestExecutor, type StreamOptions } from "@opencode/ai/internal"
 import type {
   SessionCompaction,
   SessionContext,
@@ -30,8 +30,9 @@ import type {
 } from "@opencode/plugin/effect/session"
 import type { Agent } from "@opencode/schema/agent"
 import type { Model } from "@opencode/schema/model"
+import type { Money } from "@opencode/schema/money"
 import type { Content } from "@opencode/schema/tool"
-import { Cause, Context, Effect, Layer, Result, Stream } from "effect"
+import { Cause, Context, Effect, Layer, Option, Result, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { App } from "../app.js"
@@ -40,6 +41,7 @@ import { Permission } from "../permission.js"
 import { PluginHooks } from "../plugin/hooks.js"
 import { QuestionTool } from "../tool/plugin/question.js"
 import { Tool } from "../tool.js"
+import { Yushi } from "../yushi.js"
 import { SessionAffinity } from "./affinity.js"
 import { SessionModelTransport } from "./model-transport.js"
 import { SessionRunnerModel } from "./runner/model.js"
@@ -72,6 +74,8 @@ export interface Prepared<Event = SessionRequest> {
   readonly event: Event
   readonly request: LLMRequest
   readonly options: StreamOptions
+  /** Settles the relay responses captured since this request's last usage record. */
+  readonly billedCost?: Effect.Effect<Money.USD | undefined>
   readonly retry: (event: PluginHooks.Domains["session"]["retry"]) => Effect.Effect<void>
   /** Runs a tool call against the tools this request advertised. */
   readonly executeTool: (
@@ -269,6 +273,7 @@ export const layer = Layer.effect(
     const hooks = yield* PluginHooks.Service
     const transport = yield* SessionModelTransport.Service
     const app = yield* App.Service
+    const yushi = Option.getOrUndefined(yield* Effect.serviceOption(Yushi.Service))
     const prepare = Effect.fn("SessionModelRequest.prepare")(function* <
       S extends SessionRequest & { tools?: Definitions },
     >(kind: SessionRequestKind, input: Input, shape: (draft: SessionRequest, tools: Definitions) => Effect.Effect<S>) {
@@ -373,7 +378,7 @@ export const layer = Layer.effect(
       const hasHttpHooks =
         (yield* hooks.has("session", "http.request", model.ref.providerID)) ||
         (yield* hooks.has("session", "http.response", model.ref.providerID))
-      const http: StreamOptions["http"] = hasHttpHooks
+      const httpHooks: StreamOptions["http"] = hasHttpHooks
         ? (req, handler) =>
             Effect.gen(function* () {
               const request = yield* HttpClientRequest.toWeb(req)
@@ -403,6 +408,11 @@ export const layer = Layer.effect(
               return yield* reply(sent, response)
             })
         : undefined
+      const billing =
+        yushi && Yushi.isYushiProviderID(model.ref.providerID) && Yushi.isRelayURL(ProviderShared.baseURL(request.model))
+          ? Yushi.captureBilling(yushi.billedCost)
+          : undefined
+      const http = RequestExecutor.composeMiddleware(httpHooks, billing?.http)
       // HTTP hooks wrap every HTTP request, including the WebSocket fallback path. The route decides
       // which transport actually carries the request, so both hook families are always offered.
       const webSocket =
@@ -435,6 +445,7 @@ export const layer = Layer.effect(
         event: shaped,
         request,
         options: { ...(http ? { http } : {}), ...(webSocket ? { webSocket } : {}) },
+        billedCost: billing?.billedCost,
         retry: (event: Parameters<Prepared["retry"]>[0]) =>
           hooks.trigger("session", "retry", event).pipe(Effect.asVoid),
         // Permission.assert and the question tool throw declines as defects so tools cannot
@@ -475,5 +486,5 @@ export const layer = Layer.effect(
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [PluginHooks.node, SessionModelTransport.node, App.node],
+  deps: [PluginHooks.node, SessionModelTransport.node, App.node, Yushi.node],
 })

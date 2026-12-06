@@ -1,9 +1,12 @@
 export * as Yushi from "./yushi.js"
 
 import { Yushi as YushiSchema } from "@opencode/schema/yushi"
+import type { HttpMiddleware } from "@opencode/ai/internal"
+import { Money } from "@opencode/schema/money"
 import { SessionEvent } from "@opencode/schema/session-event"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Context, Duration, Effect, Layer, Schema, Semaphore, Stream } from "effect"
+import { Context, Duration, Effect, Layer, Option, Schema, Semaphore, Stream } from "effect"
+import { FetchHttpClient } from "effect/http"
 import { Bus } from "./bus.js"
 import { KV } from "./kv.js"
 
@@ -13,6 +16,24 @@ const STORAGE_KEY = "yushi.auth.v1"
 const TOKEN_NAME_PREFIX = "yushi-agent:"
 const DEFAULT_QUOTA_PER_UNIT = 500_000
 const HTTP_TIMEOUT_MS = 12_000
+const CONSUMPTION_LOG_TYPE = 2
+
+const PricingRatio = Schema.Finite.check(Schema.isGreaterThanOrEqualTo(0))
+const decodePricingRatio = Schema.decodeUnknownOption(PricingRatio)
+const decodeConsumptionLog = Schema.decodeUnknownEffect(
+  Schema.Struct({
+    success: Schema.Literal(true),
+    data: Schema.Struct({
+      items: Schema.Array(
+        Schema.Struct({
+          type: Schema.Int,
+          request_id: Schema.optionalKey(Schema.String),
+          quota: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+        }),
+      ),
+    }),
+  }),
+)
 
 const EXCLUDED_GROUPS = new Set(["生图", "视频"])
 const NON_CHAT_ENDPOINTS = new Set(["image-generation", "openai-video", "video", "midjourney", "suno"])
@@ -32,6 +53,8 @@ export interface SyncedModel {
   readonly quotaType: number
   readonly modelRatio: number
   readonly completionRatio: number
+  readonly cacheReadRatio?: number
+  readonly cacheWriteRatio?: number
   readonly modelPrice: number
 }
 
@@ -71,6 +94,7 @@ export interface Interface {
   readonly status: () => Effect.Effect<YushiSchema.Status, RemoteError>
   readonly catalog: () => Effect.Effect<CatalogSnapshot>
   readonly keyForProvider: (providerID: string) => Effect.Effect<string | undefined>
+  readonly billedCost: (requestIDs: readonly string[]) => Effect.Effect<Money.USD | undefined>
   readonly login: (input: YushiSchema.LoginInput) => Effect.Effect<YushiSchema.Status, AuthError | RemoteError>
   readonly logout: () => Effect.Effect<YushiSchema.Status>
   readonly sync: (options?: { readonly full?: boolean }) => Effect.Effect<YushiSchema.Status, AuthError | RemoteError>
@@ -91,9 +115,39 @@ export function isYushiProviderID(providerID: string): boolean {
   return providerID.startsWith(PROVIDER_PREFIX)
 }
 
+export function isRelayURL(url: string | undefined): boolean {
+  return url !== undefined && URL.parse(url)?.origin === BASE_URL
+}
+
+/** Each prepared model call collects its own relay IDs, including Gemini responses continued over HTTP. */
+export function captureBilling(billedCost: Interface["billedCost"]) {
+  const requestIDs = new Set<string>()
+  const http: HttpMiddleware = (request, execute) =>
+    execute(request).pipe(
+      Effect.tap((response) => {
+        if (response.status < 200 || response.status >= 300 || !isRelayURL(response.request.url)) return Effect.void
+        return Effect.sync(() => {
+          requestIDs.add(response.headers["x-oneapi-request-id"]?.trim() ?? "")
+        })
+      }),
+    )
+  return {
+    http,
+    billedCost: Effect.suspend(() => {
+      const ids = [...requestIDs]
+      requestIDs.clear()
+      return ids.length === 0 || ids.includes("") ? Effect.undefined : billedCost(ids)
+    }),
+  }
+}
+
+export function quotaToAmount(quota: number, quotaPerUnit: number): number {
+  const unit = Number.isFinite(quotaPerUnit) && quotaPerUnit > 0 ? quotaPerUnit : DEFAULT_QUOTA_PER_UNIT
+  return quota / unit
+}
+
 function roundCNY(quota: number, quotaPerUnit: number): number {
-  const unit = quotaPerUnit > 0 ? quotaPerUnit : DEFAULT_QUOTA_PER_UNIT
-  return Math.round((quota / unit) * 100) / 100
+  return Math.round(quotaToAmount(quota, quotaPerUnit) * 100) / 100
 }
 
 function isChatModel(modelName: string, endpoints: readonly string[]): boolean {
@@ -146,25 +200,6 @@ function extractCookieHeader(res: Response, fallback: string): string {
     if (eqIdx > 0) pairs.set(first.slice(0, eqIdx), first)
   }
   return Array.from(pairs.values()).join("; ")
-}
-
-async function fetchJson(url: string, init?: RequestInit): Promise<{ res: Response; json: any }> {
-  const res = await fetch(url, {
-    ...init,
-    headers: {
-      Origin: BASE_URL,
-      ...(init?.headers ?? {}),
-    },
-    signal: AbortSignal.timeout(HTTP_TIMEOUT_MS),
-  })
-  const text = await res.text()
-  let json: any = null
-  try {
-    json = text ? JSON.parse(text) : {}
-  } catch {
-    throw new Error(`Invalid response from Yushi server (HTTP ${res.status})`)
-  }
-  return { res, json }
 }
 
 function emptyStatus(systemName = "余时·Yushi", quotaPerUnit = DEFAULT_QUOTA_PER_UNIT): YushiSchema.Status {
@@ -226,8 +261,27 @@ const layer = Layer.effect(
   Effect.gen(function* () {
     const kv = yield* KV.Service
     const bus = yield* Bus.Service
+    const fetch = yield* FetchHttpClient.Fetch
     const lock = Semaphore.makeUnsafe(1)
     let revision = 1
+
+    const fetchJson = async (url: string, init?: RequestInit) => {
+      const timeout = AbortSignal.timeout(HTTP_TIMEOUT_MS)
+      const res = await fetch(url, {
+        ...init,
+        headers: {
+          Origin: BASE_URL,
+          ...(init?.headers ?? {}),
+        },
+        signal: init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout,
+      })
+      const text = await res.text()
+      try {
+        return { res, json: text ? JSON.parse(text) : {} }
+      } catch {
+        throw new Error(`Invalid response from Yushi server (HTTP ${res.status})`)
+      }
+    }
 
     const rawStored = yield* kv.get(STORAGE_KEY)
     let state: StoredState | undefined =
@@ -253,11 +307,12 @@ const layer = Layer.effect(
       })
     })
 
-    const performPasswordLogin = async (username: string, password: string, prev?: StoredState) => {
+    const performPasswordLogin = async (username: string, password: string, prev?: StoredState, signal?: AbortSignal) => {
       const { res, json } = await fetchJson(`${BASE_URL}/api/user/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
+        signal,
       })
       if (!res.ok || !json?.success || !json?.data?.access_token) {
         throw new AuthError({ message: String(json?.message || "账号或密码错误，登录失败") })
@@ -283,7 +338,11 @@ const layer = Layer.effect(
       return next
     }
 
-    const ensureValidToken = async (current: StoredState, forceRefresh = false): Promise<StoredState> => {
+    const ensureValidToken = async (
+      current: StoredState,
+      forceRefresh = false,
+      signal?: AbortSignal,
+    ): Promise<StoredState> => {
       const nowSec = Math.floor(Date.now() / 1000)
       if (!forceRefresh && current.accessToken && current.accessExpiresAt - 60 > nowSec) {
         return current
@@ -293,6 +352,7 @@ const layer = Layer.effect(
           const { res, json } = await fetchJson(`${BASE_URL}/api/user/auth/refresh`, {
             method: "POST",
             headers: { Cookie: current.refreshCookie },
+            signal,
           })
           if (res.ok && json?.success && json?.data?.access_token) {
             return {
@@ -307,7 +367,7 @@ const layer = Layer.effect(
         }
       }
       if (current.username && current.password) {
-        return await performPasswordLogin(current.username, current.password, current)
+        return await performPasswordLogin(current.username, current.password, current, signal)
       }
       throw new AuthError({ message: "登录状态已失效，请重新登录余时账号" })
     }
@@ -317,7 +377,7 @@ const layer = Layer.effect(
       path: string,
       init?: RequestInit,
     ): Promise<{ nextState: StoredState; json: T }> => {
-      let active = await ensureValidToken(current, false)
+      let active = await ensureValidToken(current, false, init?.signal ?? undefined)
       const makeHeaders = (s: StoredState) => ({
         Authorization: `Bearer ${s.accessToken}`,
         "New-Api-User": String(s.userId),
@@ -330,7 +390,7 @@ const layer = Layer.effect(
         headers: makeHeaders(active),
       })
       if (res.status === 401 || json?.code === "AUTH_UNAUTHORIZED") {
-        active = await ensureValidToken(active, true)
+        active = await ensureValidToken(active, true, init?.signal ?? undefined)
         const retry = await fetchJson(`${BASE_URL}${path}`, {
           ...init,
           headers: makeHeaders(active),
@@ -395,8 +455,10 @@ const layer = Layer.effect(
           id: modelName,
           endpoints,
           quotaType: Number(item?.quota_type ?? 0),
-          modelRatio: Number(item?.model_ratio ?? 0),
-          completionRatio: Number(item?.completion_ratio ?? 1),
+          modelRatio: Option.getOrElse(decodePricingRatio(item?.model_ratio), () => 0),
+          completionRatio: Option.getOrElse(decodePricingRatio(item?.completion_ratio), () => 1),
+          cacheReadRatio: Option.getOrUndefined(decodePricingRatio(item?.cache_ratio)),
+          cacheWriteRatio: Option.getOrUndefined(decodePricingRatio(item?.create_cache_ratio)),
           modelPrice: Number(item?.model_price ?? 0),
         }
         for (const groupName of enableGroups) {
@@ -410,7 +472,7 @@ const layer = Layer.effect(
         if (models.length === 0) continue
         const meta = rawGroups[groupName] ?? {}
         const desc = String(meta.desc ?? "")
-        const ratio = Number(meta.ratio ?? 1)
+        const ratio = Option.getOrElse(decodePricingRatio(meta.ratio), () => 1)
         models.sort((a, b) => a.id.localeCompare(b.id))
         activeGroups.push({
           providerID: providerIDForGroup(groupName),
@@ -536,6 +598,20 @@ const layer = Layer.effect(
       return new RemoteError({ message: msg || "连接余时服务器失败" })
     }
 
+    const readBilledQuota = Effect.fnUntraced(function* (requestID: string) {
+      const current = state
+      if (!current) return
+      const query = new URLSearchParams({ request_id: requestID, type: String(CONSUMPTION_LOG_TYPE), page_size: "1" })
+      const out = yield* Effect.tryPromise({
+        try: (signal) => authedRequest<unknown>(current, `/api/log/self?${query}`, { signal }),
+        catch: mapUnknownError,
+      })
+      if (out.nextState !== current && state === current) yield* persist(out.nextState)
+      const page = yield* decodeConsumptionLog(out.json)
+      // Check the ID even if the server accepted the filter; a recent charge might belong to another session.
+      return page.data.items.find((log) => log.type === CONSUMPTION_LOG_TYPE && log.request_id === requestID)?.quota
+    })
+
     const syncEffect = (options?: { readonly full?: boolean }) =>
       lock.withPermits(1)(
         Effect.gen(function* () {
@@ -590,6 +666,29 @@ const layer = Layer.effect(
           if (!group) return undefined
           return state.groupKeys[group.name]
         }),
+
+      billedCost: (requestIDs) =>
+        lock
+          .withPermits(1)(
+            Effect.gen(function* () {
+              if (!state || requestIDs.length === 0) return
+              const quotaPerUnit = state.quotaPerUnit
+              let total = 0
+              for (const requestID of requestIDs) {
+                const first = yield* readBilledQuota(requestID)
+                // The relay can write the consumption log just after sending the final stream event.
+                const billed = first ?? (yield* readBilledQuota(requestID).pipe(Effect.delay("200 millis")))
+                if (billed === undefined) return
+                total += billed
+              }
+              return Money.USD.make(quotaToAmount(total, quotaPerUnit))
+            }),
+          )
+          .pipe(
+            Effect.timeoutOption("3 seconds"),
+            Effect.map(Option.getOrUndefined),
+            Effect.orElseSucceed(() => undefined),
+          ),
 
       login: (input) =>
         lock.withPermits(1)(

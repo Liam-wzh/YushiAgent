@@ -12,7 +12,6 @@ import {
   UnknownProviderError,
   type Usage,
 } from "@opencode/ai/effect"
-import type { StreamOptions } from "@opencode/ai/internal"
 import type { SessionCompactionResult } from "@opencode/plugin/effect/session"
 import type { SessionError } from "@opencode/schema/session-error"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
@@ -529,7 +528,7 @@ export const layer = Layer.effect(
             context.model.limit,
             size && { ...size, estimated: size.estimated + Token.estimate(prompt) },
           )
-          const reply = yield* stream(context, prompted, prepared.options, background)
+          const reply = yield* stream(context, prompted, prepared, background)
           if (filled(reply.text)) return reply
 
           const nudged = fitOutput(
@@ -537,7 +536,7 @@ export const layer = Layer.effect(
             context.model.limit,
             size && { ...size, estimated: size.estimated + Token.estimate(prompt) + Token.estimate(NUDGE) },
           )
-          const retry = yield* stream(context, nudged, prepared.options, background)
+          const retry = yield* stream(context, nudged, prepared, background)
           if (filled(retry.text)) return retry
           return yield* Effect.fail<Failure>({
             error: {
@@ -601,14 +600,17 @@ export const layer = Layer.effect(
         Effect.fail<Failure>({ error: { type: "provider.unsupported-operation", message } })
       const prepared = yield* prepare(context, context.messages, budget, "session")
 
-      const toResult = (window: ReadonlyArray<Message>, usage: Usage | undefined) =>
-        spend(context.session.id, usage && SessionUsage.record(usage, context.model.cost)).pipe(
-          Effect.as<Result>({
-            text: "",
-            // Plain JSON, not the schema encoder: provider metadata can hold undefined entries, which it rejects.
-            native: { messages: JSON.parse(JSON.stringify(window)) },
-          }),
-        )
+      const toResult = Effect.fnUntraced(function* (window: ReadonlyArray<Message>, usage: Usage | undefined) {
+        if (usage || prepared.billedCost) {
+          const recorded = yield* SessionUsage.recordRequest(usage, context.model.cost, prepared.billedCost)
+          yield* spend(context.session.id, recorded)
+        }
+        return {
+          text: "",
+          // Plain JSON, not the schema encoder: provider metadata can hold undefined entries, which it rejects.
+          native: { messages: JSON.parse(JSON.stringify(window)) },
+        } satisfies Result
+      }, Effect.uninterruptible)
 
       const send = (request: LLMRequest) => {
         if (ai.canCompact(request, { mechanism: "trigger" })) {
@@ -819,13 +821,13 @@ export const layer = Layer.effect(
     const stream = (
       context: SessionContext.Loaded,
       request: LLMRequest,
-      options: StreamOptions,
+      prepared: Prepared,
       background?: Background,
     ) => {
       const sessionID = context.session.id
       const unusable = (error: SessionError.Error) => Effect.fail<Failure>({ error })
 
-      return llm.stream(request, options).pipe(
+      return llm.stream(request, prepared.options).pipe(
         Stream.runFoldEffect(
           (): Streamed => ({ text: "" }),
           (streamed, event): Effect.Effect<Streamed, AIError | Failure> => {
@@ -836,7 +838,9 @@ export const layer = Layer.effect(
             }
 
             if (event.type !== "finish") return Effect.succeed(streamed)
-            return spend(sessionID, SessionUsage.record(event.usage, context.model.cost), background?.usage).pipe(
+            return SessionUsage.recordRequest(event.usage, context.model.cost, prepared.billedCost).pipe(
+              Effect.flatMap((usage) => spend(sessionID, usage, background?.usage)),
+              Effect.uninterruptible,
               Effect.andThen((): Effect.Effect<Streamed, AIError | Failure> => {
                 switch (event.reason) {
                   case "unknown":

@@ -95,11 +95,13 @@ export const layer = Layer.effect(
             if (phase === "final_answer" || phase === null) commentary.delete(event.id)
           }
           if (event.type === "text-delta") chunks.push({ id: event.id, text: event.text })
-          if (event.type === "finish") {
-            const step = SessionUsage.record(event.usage, input.model.cost)
-            usage = usage ? SessionUsage.add(usage, step) : step
-          }
-          return Effect.void
+          if (event.type !== "finish") return Effect.void
+          return SessionUsage.recordRequest(event.usage, input.model.cost, prepared.billedCost).pipe(
+            Effect.map((step) => {
+              usage = usage ? SessionUsage.add(usage, step) : step
+            }),
+            Effect.uninterruptible,
+          )
         }),
         Effect.catchTag("AI.Error", () =>
           Effect.sync(() => {

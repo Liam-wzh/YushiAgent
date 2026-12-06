@@ -110,21 +110,17 @@ function defaultLimitsForFamily(family: string, modelName: string): { context: n
   return { context: 128_000, output: 32_000 }
 }
 
-function computeModelCost(item: SyncedModel, groupRatio: number): Model.Cost[] {
-  // In New API: quotaType === 0 is token ratio billing where ratio 1.0 = $2 / 1M input tokens
+function computeModelCost(item: SyncedModel, groupRatio: number, quotaPerUnit: number): Model.Cost[] {
+  // Estimate from the relay's basic token rates when the consumption log is unavailable.
   if (item.quotaType !== 0) return []
-  const inputPrice = Math.max(0, Math.round(item.modelRatio * groupRatio * 2 * 10000) / 10000)
-  const outputPrice = Math.max(
-    0,
-    Math.round(inputPrice * (item.completionRatio > 0 ? item.completionRatio : 1) * 10000) / 10000,
-  )
+  const inputPrice = Yushi.quotaToAmount(item.modelRatio * groupRatio * 1_000_000, quotaPerUnit)
   return [
     {
       input: Money.USDPerMillionTokens.make(inputPrice),
-      output: Money.USDPerMillionTokens.make(outputPrice),
+      output: Money.USDPerMillionTokens.make(inputPrice * item.completionRatio),
       cache: {
-        read: Money.USDPerMillionTokens.make(Math.round(inputPrice * 0.1 * 10000) / 10000),
-        write: Money.USDPerMillionTokens.make(inputPrice),
+        read: Money.USDPerMillionTokens.make(inputPrice * (item.cacheReadRatio ?? 1)),
+        write: Money.USDPerMillionTokens.make(inputPrice * (item.cacheWriteRatio ?? 1.25)),
       },
     },
   ]
@@ -133,6 +129,7 @@ function computeModelCost(item: SyncedModel, groupRatio: number): Model.Cost[] {
 function buildModelsForGroup(
   group: SyncedGroup,
   catalogIndex: ReadonlyMap<string, Model.Info>,
+  quotaPerUnit: number,
 ): Model.Info[] {
   const providerID = Provider.ID.make(group.providerID)
   return group.models.map((item) => {
@@ -167,7 +164,7 @@ function buildModelsForGroup(
       time: {
         released: ref?.time.released ?? Date.now(),
       },
-      cost: computeModelCost(item, group.ratio),
+      cost: computeModelCost(item, group.ratio, quotaPerUnit),
       status: "active",
       enabled: true,
       limit: ref?.limit ?? fallbackLimits,
@@ -230,7 +227,7 @@ export const YushiProviderPlugin = define({
               baseURL: OPENAI_BASE_URL,
             },
           },
-          models: buildModelsForGroup(group, state.modelsIndex),
+          models: buildModelsForGroup(group, state.modelsIndex, state.catalog.quotaPerUnit),
         })
       }
     })

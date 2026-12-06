@@ -4,6 +4,7 @@ import { Usage } from "@opencode/ai/effect"
 import { Money } from "@opencode/schema/money"
 import type { TokenUsage } from "@opencode/schema/token-usage"
 import type { Model } from "@opencode/schema/model"
+import { Effect } from "effect"
 
 const finite = (value: number) => (Number.isFinite(value) ? value : 0)
 const safe = (value: number | undefined) => Math.max(0, finite(value ?? 0))
@@ -54,15 +55,29 @@ const contextSizedTokens = (billed: TokenUsage.Info, contextTokens: number | und
   }
 }
 
-export const record = (usage: Usage | undefined, costs: Model.Info["cost"]): Recorded => {
+export const record = (
+  usage: Usage | undefined,
+  costs: Model.Info["cost"],
+  reportedCost: number | null = usage?.cost ?? null,
+): Recorded => {
   const billed = tokens(usage)
   const contextTokens = usage?.contextTokens === undefined ? undefined : safe(usage.contextTokens)
   return {
     tokens: contextSizedTokens(billed, contextTokens),
     // What an endpoint says it charged beats the catalog, which can't see its peak pricing, subscriptions or routing.
     // A reported zero is authoritative.
-    cost: usage?.cost === undefined ? calculateCost(costs, billed, contextTokens) : Money.USD.make(usage.cost),
+    cost: reportedCost === null ? calculateCost(costs, billed, contextTokens) : Money.USD.make(reportedCost),
   }
+}
+
+export const recordRequest = (
+  usage: Usage | undefined,
+  costs: Model.Info["cost"],
+  billedCost: Effect.Effect<Money.USD | undefined> | undefined,
+): Effect.Effect<Recorded> => {
+  if (!billedCost) return Effect.succeed(record(usage, costs))
+  // The relay may pass through upstream usage.cost. Use the relay's rates if its charge is unavailable.
+  return billedCost.pipe(Effect.map((cost) => record(usage, costs, cost ?? null)))
 }
 
 export const add = (a: Recorded, b: Recorded): Recorded => ({

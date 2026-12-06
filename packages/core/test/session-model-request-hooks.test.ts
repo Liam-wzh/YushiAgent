@@ -1,19 +1,25 @@
 import { describe, expect } from "bun:test"
-import { LanguageModel, ToolDefinition } from "@opencode/ai/effect"
+import { LanguageModel, ToolDefinition, Usage } from "@opencode/ai/effect"
 import { OpenAIChat } from "@opencode/ai/internal/protocols"
 import { Agent } from "@opencode/schema/agent"
 import { Money } from "@opencode/schema/money"
+import { Provider } from "@opencode/schema/provider"
 import { Session } from "@opencode/schema/session"
 import type { SessionRequestKind } from "@opencode/plugin/effect/session"
 import { Location } from "@opencode/core/location"
+import { KV } from "@opencode/core/kv"
 import { PluginHooks } from "@opencode/core/plugin/hooks"
 import { Project } from "@opencode/core/project"
 import { AbsolutePath } from "@opencode/core/schema"
 import { SessionModelRequest } from "@opencode/core/session/model-request"
 import { SessionModelTransport } from "@opencode/core/session/model-transport"
 import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { DateTime, Effect, Stream } from "effect"
-import { HttpClientRequest, HttpClientResponse } from "effect/http"
+import { SessionUsage } from "@opencode/core/session/usage"
+import { Yushi } from "@opencode/core/yushi"
+import { LayerNode } from "@opencode/util/effect/layer-node"
+import { DateTime, Effect, Fiber, Stream } from "effect"
+import { FetchHttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
+import { TestClock } from "effect/testing"
 import { testEffect } from "./lib/effect"
 import { PluginTestLayer } from "./plugin/fixture"
 
@@ -117,6 +123,85 @@ describe("SessionModelRequest HTTP hooks", () => {
           { hook: "response", kind, agent: Agent.ID.make("build") },
         ]),
       )
+    }).pipe(Effect.provideService(SessionModelTransport.Service, transport)),
+  )
+
+  it.effect("records the Yushi charge for each request, falling back to the relay catalog when no log matches", () =>
+    Effect.gen(function* () {
+      const logged = new Map([
+        ["reply", 120_000],
+        ["title", 0],
+      ])
+      const lookups: string[] = []
+      const fetchLogs = Object.assign(
+        async (input: string | URL | Request, init?: RequestInit) => {
+          const url = new URL(input instanceof Request ? input.url : input)
+          expect(url.origin + url.pathname).toBe(`${Yushi.BASE_URL}/api/log/self`)
+          expect(new Headers(init?.headers).get("authorization")).toBe("Bearer test-access-token")
+          expect(url.searchParams.get("type")).toBe("2")
+          const id = url.searchParams.get("request_id") ?? ""
+          lookups.push(id)
+          const quota = logged.get(id)
+          const log =
+            quota === undefined ? { request_id: "different-request", quota: 900_000 } : { request_id: id, quota }
+          return Response.json({ success: true, data: { items: [{ ...log, type: 2 }] } })
+        },
+        { preconnect: fetch.preconnect },
+      )
+      const yushi = LayerNode.compile(Yushi.node, {
+        replacements: [
+          KV.node.mock({
+            get: () =>
+              Effect.succeed({ accessToken: "test-access-token", accessExpiresAt: 4e9, userId: 7, quotaPerUnit: 1_000_000 }),
+          }),
+        ],
+      })
+      const requests = yield* SessionModelRequest.Service.pipe(
+        Effect.provide(SessionModelRequest.layer),
+        Effect.provide(yushi),
+        Effect.provideService(FetchHttpClient.Fetch, fetchLogs),
+      )
+      const input = {
+        session,
+        agent: Agent.ID.make("build"),
+        model: {
+          ...model,
+          ref: { ...model.ref, providerID: Provider.ID.make(Yushi.providerIDForGroup("test-group")) },
+          model: LanguageModel.update(model.model, { api: model.model.api.with({ baseURL: `${Yushi.BASE_URL}/v1` }) }),
+        },
+        system: [],
+        messages: [],
+      }
+      const primary = yield* requests.primary(input)
+      const title = yield* requests.title(input)
+      const send = (prepared: SessionModelRequest.Prepared, id: string) => {
+        if (!prepared.options.http) throw new Error("Expected relay billing middleware")
+        return prepared.options.http(HttpClientRequest.post(`${Yushi.BASE_URL}/v1/chat/completions`), (request) =>
+          Effect.succeed(
+            HttpClientResponse.fromWeb(request, new Response(null, { headers: { "x-oneapi-request-id": id } })),
+          ),
+        )
+      }
+      const usage = new Usage({ nonCachedInputTokens: 1_000_000, cost: 30 })
+      const costs = [
+        {
+          input: Money.USDPerMillionTokens.make(0.25),
+          output: Money.USDPerMillionTokens.zero,
+          cache: { read: Money.USDPerMillionTokens.zero, write: Money.USDPerMillionTokens.zero },
+        },
+      ]
+      const record = (prepared: SessionModelRequest.Prepared) => SessionUsage.recordRequest(usage, costs, prepared.billedCost)
+
+      yield* send(primary, "reply")
+      yield* send(title, "title")
+      expect((yield* record(title)).cost).toBe(Money.USD.zero)
+      expect((yield* record(primary)).cost).toBe(Money.USD.make(0.12))
+
+      yield* send(primary, "missing")
+      const fallback = yield* record(primary).pipe(Effect.forkChild({ startImmediately: true }))
+      yield* TestClock.adjust("200 millis")
+      expect((yield* Fiber.join(fallback)).cost).toBe(Money.USD.make(0.25))
+      expect(lookups).toEqual(["title", "reply", "missing", "missing"])
     }).pipe(Effect.provideService(SessionModelTransport.Service, transport)),
   )
 
