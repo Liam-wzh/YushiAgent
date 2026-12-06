@@ -35,6 +35,7 @@ import { authServerName, RemoteServerLabel } from "./remote"
 import { ConnectedModelPicker } from "./connected-models"
 import { providerAccounts } from "@/settings/providers/accounts"
 import { AccountNameInput } from "@/settings/providers/account-name"
+import { DialogYushiAccount } from "@/yushi/account-dialog"
 import { IconButton } from "@opencode/ui/icon-button"
 import { Menu } from "@opencode/ui/menu"
 import { writeClipboard } from "@opencode/session-ui/copy"
@@ -65,6 +66,19 @@ export const DialogConnectProvider: Component<{
   /** Opened for one provider from another flow, with no way back to the provider list. */
   standalone?: boolean
   /** Opens the selected provider at its accounts when it has any, as picking it from the provider list does. */
+  accounts?: boolean
+  selection?: ModelSelection
+  onDone?: () => void
+  onConnected?: (provider: string) => void
+}> = () => {
+  return <DialogYushiAccount />
+}
+
+export const LegacyDialogConnectProvider: Component<{
+  directory?: string
+  defaultLocation?: boolean
+  controller?: ReturnType<typeof useProviderConnectController>
+  standalone?: boolean
   accounts?: boolean
   selection?: ModelSelection
   onDone?: () => void

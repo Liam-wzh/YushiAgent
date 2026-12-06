@@ -1,13 +1,12 @@
 import { createEffect, createMemo, createResource, createSignal, onCleanup, untrack } from "solid-js"
 import { writeClipboard } from "@opencode/session-ui/copy"
 import { useDialog } from "@opencode/ui/context/dialog"
+import { Mark } from "@opencode/ui/logo"
 import { Tooltip } from "@opencode/ui/tooltip"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ExternalLink } from "@/runtime/platform/external-link"
 import { showToast } from "@/shell/notifications/toast"
-import legal from "./legal.svg"
-import anomalyBrush from "./anomaly-brush.svg"
 import { AnimatedWordmark } from "./animated-wordmark"
 import { FALLBACK_OTHER_CONTRIBUTORS, loadOtherContributorCount } from "./contributors"
 import {
@@ -147,7 +146,10 @@ export function SettingsAbout(props: { active: boolean }) {
         <p>{language.t("settings.about.license")}</p>
       </div>
 
-      <AnimatedWordmark active={props.active} />
+      <div class="flex items-center gap-4">
+        <Mark class="size-12 shrink-0" />
+        <AnimatedWordmark active={props.active} />
+      </div>
 
       <div class="settings-about-credits">
         <p>{language.rich("settings.about.writtenByNames", { names: language.list(writerCredits()) })}</p>
@@ -171,7 +173,6 @@ export function SettingsAbout(props: { active: boolean }) {
 
       <div class="settings-about-details">
         <p>{language.t("settings.about.description")}</p>
-        <p>{language.t("settings.about.trademark")}</p>
         <p>{language.t("settings.about.typeset")}</p>
         <p>
           <button type="button" class="settings-about-link" onClick={() => void showNotices()}>
@@ -181,11 +182,7 @@ export function SettingsAbout(props: { active: boolean }) {
       </div>
 
       <p>{language.t("settings.about.tagline")}</p>
-      <img class="settings-about-legal" src={legal} alt="" />
-      <div class="settings-about-copyright">
-        <p>{language.t("settings.about.copyright")}</p>
-        <img class="settings-about-anomaly-brush" src={anomalyBrush} alt="" />
-      </div>
+      <p>{language.t("settings.about.copyright")}</p>
     </div>
   )
 }

@@ -37,6 +37,7 @@ export { PersistentPty } from "./persistent-pty.js"
 export { PtyTicket } from "./pty-ticket.js"
 export { Question } from "./question.js"
 export { Workspace } from "./workspace.js"
+export { Yushi } from "./yushi.js"
 export {
   Prompt,
   PromptMention,

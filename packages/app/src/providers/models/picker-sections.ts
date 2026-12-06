@@ -12,14 +12,17 @@ export const FREE_GROUP_KEY = "free:opencode"
  * Takes the free models out of their provider into a group of their own, which lists last. When OpenCode has no paid
  * models listed, the group keeps OpenCode's own key, so its collapsed state and a reveal of OpenCode still find it.
  */
+const isSplitFreeModel = <M extends Parameters<typeof isFreeModel>[0]>(item: M) =>
+  !item.provider.id.startsWith("yushi-") && isFreeModel(item)
+
 export function splitFreeModels<M extends Parameters<typeof isFreeModel>[0]>(groups: readonly Group<M>[]) {
   const paid = groups.flatMap((group) => {
-    const items = group.items.filter((item) => !isFreeModel(item))
+    const items = group.items.filter((item) => !isSplitFreeModel(item))
 
     return items.length > 0 ? [{ ...group, items }] : []
   })
 
-  const items = groups.flatMap((group) => group.items.filter(isFreeModel))
+  const items = groups.flatMap((group) => group.items.filter(isSplitFreeModel))
 
   return {
     groups: paid,

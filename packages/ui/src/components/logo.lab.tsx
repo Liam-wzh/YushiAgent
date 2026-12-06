@@ -1,12 +1,10 @@
 import { Logo, Mark, Splash } from "./logo"
 
 const docs = `### Overview
-OpenCode logo assets: mark, splash, and wordmark.
-
-Use Mark for compact spaces, Logo for headers, Splash for hero sections.
+Use Mark for compact spaces, Logo for wide layouts, and Splash for startup screens.
 
 ### API
-- \`Mark\`, \`Splash\`, and \`Logo\` accept a CSS class for sizing. \`Splash\` also accepts a ref.
+- \`Mark\`, \`Splash\`, and \`Logo\` accept a CSS class for sizing. \`Splash\` and \`Mark\` also accept a ref.
 
 ### Variants and states
 - Multiple logo variants for different contexts.
@@ -18,7 +16,7 @@ Use Mark for compact spaces, Logo for headers, Splash for hero sections.
 - Provide title/aria-label when logos convey meaning.
 
 ### Theming/tokens
-- Uses theme color tokens via CSS variables.
+- Uses the same grayscale artwork in both themes.
 
 `
 
@@ -45,7 +43,7 @@ export const Basic = {
       </div>
       <div>
         <div style={{ color: "var(--text-weak)", "font-size": "12px" }}>Splash</div>
-        <Splash class="h-[100px] w-20" />
+        <Splash class="size-20" />
       </div>
       <div>
         <div style={{ color: "var(--text-weak)", "font-size": "12px" }}>Logo</div>
@@ -57,6 +55,6 @@ export const Basic = {
 
 export const CompactMark = { render: () => <Mark /> }
 
-export const SplashMark = { render: () => <Splash class="h-[100px] w-20" /> }
+export const SplashMark = { render: () => <Splash class="size-20" /> }
 
 export const Wordmark = { render: () => <Logo class="w-[200px]" /> }

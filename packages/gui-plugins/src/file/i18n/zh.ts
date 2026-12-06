@@ -1,4 +1,11 @@
 export default {
+  "tab.activity": "智能体活动",
+  "open.app.windowsTerminal": "Windows 终端",
+  "preview.unavailable": "无法在浏览器面板打开此工作区文件。请检查浏览器插件后重试。",
+  "preview.outside": "此 HTML 文件位于当前会话的工作区之外，无法在浏览器面板中打开。",
+  "comment.send": "发送评论",
+  "comment.steer": "将评论插入当前会话",
+  "comment.queue": "将评论加入队列",
   "tree.all": "所有文件",
   "tab.notFound": "未找到文件：{{name}}",
   "mobile.title": "文件",

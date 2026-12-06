@@ -13,7 +13,7 @@ import {
   VideoModelSchema,
 } from "@opencode/ai/effect"
 import { Api, Auth, mergeTransport, ProviderShared, type ProviderPackage } from "@opencode/ai/internal"
-import { Context, Effect, Layer, Schema, Struct } from "effect"
+import { Context, Effect, Layer, Option, Schema, Struct } from "effect"
 import { AISDK } from "./aisdk.js"
 import { Credential } from "./credential.js"
 import { Integration } from "./integration.js"
@@ -21,6 +21,7 @@ import { Capabilities, Compatibility, ID, Info, Model, Ref, VariantID } from "./
 import type { RuntimeInfo } from "./model.js"
 import { Npm } from "@opencode/util/npm"
 import { Provider } from "./provider.js"
+import { Yushi } from "./yushi.js"
 
 export class VariantUnavailableError extends Schema.TaggedError<VariantUnavailableError>()(
   "SessionRunnerModel.VariantUnavailableError",
@@ -522,16 +523,22 @@ export const layer = Layer.effect(
     const integrations = yield* Integration.Service
     const npm = yield* Npm.Service
     const aisdk = yield* AISDK.Service
+    const yushi = yield* Effect.serviceOption(Yushi.Service)
     const dependencies: Dependencies = {
       loadPackage: (specifier) => Provider.loadPackage(specifier, npm),
       loadAISDK: (model) => aisdk.model(model),
     }
     const prepare = Effect.fn("ModelResolver.prepare")(function* (selected: Info, variant?: VariantID) {
       const provider = yield* providers.get(selected.providerID)
-      const connection = yield* integrations.connection.active(
-        provider?.integrationID ?? Integration.ID.make(selected.providerID),
-      )
-      const credential = connection ? yield* integrations.connection.resolve(connection) : undefined
+      const yushiKey = Option.isSome(yushi) ? yield* yushi.value.keyForProvider(selected.providerID) : undefined
+      const connection = yushiKey
+        ? undefined
+        : yield* integrations.connection.active(provider?.integrationID ?? Integration.ID.make(selected.providerID))
+      const credential = yushiKey
+        ? ({ type: "key", key: yushiKey } as const)
+        : connection
+          ? yield* integrations.connection.resolve(connection)
+          : undefined
       const selectedVariant = yield* withVariant(selected, variant)
       const runtimeInfo: RuntimeInfo = {
         ...selectedVariant,
@@ -674,5 +681,5 @@ function usesAPIKeyAuth(packageName: string | undefined) {
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Provider.node, Model.node, Integration.node, Npm.node, AISDK.node],
+  deps: [Provider.node, Model.node, Integration.node, Npm.node, AISDK.node, Yushi.node],
 })

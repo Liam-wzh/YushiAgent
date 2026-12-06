@@ -21,10 +21,38 @@ function CustomManagedProviderIcon(props: { class?: string }) {
   return <img data-component="custom-managed-provider-icon" src={customManagedProvider} alt="" class={props.class} />
 }
 
+function inferYushiGroupIcon(provider: ModelProvider): string | undefined {
+  if (!provider.id.startsWith("yushi-")) return undefined
+  const lower = provider.name.toLowerCase()
+
+  if (lower.includes("gpt") || lower.includes("openai") || lower.includes("codex") || lower.includes("astra"))
+    return "openai"
+
+  if (lower.includes("claude") || lower.includes("ccmax") || lower.includes("kiro") || lower.includes("anthropic"))
+    return "anthropic"
+
+  if (lower.includes("gemini") || lower.includes("google")) return "google"
+
+  if (lower.includes("deepseek")) return "deepseek"
+
+  if (lower.includes("glm") || lower.includes("zhipu")) return "zai"
+
+  if (lower.includes("kimi") || lower.includes("moonshot")) return "moonshotai"
+
+  if (lower.includes("minimax")) return "minimax"
+
+  if (lower.includes("grok") || lower.includes("xai")) return "xai"
+
+  if (lower.includes("qwen") || lower.includes("alibaba")) return "alibaba"
+
+  return undefined
+}
+
 export function ProviderModelIcon(props: { provider: ModelProvider; class?: string }) {
   // SAFETY: the cast only lets `includes` look up any string; the type guard narrows on the result.
   const icon = () =>
     [
+      inferYushiGroupIcon(props.provider),
       props.provider.canonical,
       props.provider.canonical?.replace(/-token-plan$/, ""),
       props.provider.id.replace(/^console-/, ""),

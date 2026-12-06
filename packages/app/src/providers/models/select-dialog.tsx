@@ -442,7 +442,7 @@ function ModelDrawer(props: {
                     icon="plus"
                     onClick={() => dispatch({ type: "action.selected", action: "connect" })}
                   >
-                    {language.t("command.provider.connect")}
+                    {language.t("yushi.command.open")}
                   </Button>
                 </Show>
                 <Show when={props.chatgptPlan}>
@@ -1198,13 +1198,13 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
                 <Tooltip
                   placement="top"
                   gutter={4}
-                  value={language.t("command.provider.connect")}
+                  value={language.t("yushi.command.open")}
                   ignoreSafeArea={false}
                 >
                   <IconButton
                     variant="ghost-muted"
                     icon={<Icon name="plus" />}
-                    aria-label={language.t("command.provider.connect")}
+                    aria-label={language.t("yushi.command.open")}
                     onClick={connect}
                   />
                 </Tooltip>

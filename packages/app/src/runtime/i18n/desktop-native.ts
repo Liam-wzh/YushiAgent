@@ -284,7 +284,7 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.menu.nextProject": "Next Project",
   "desktop.menu.minimize": "Minimize",
   "desktop.menu.maximize": "Maximize",
-  "desktop.menu.documentation": "OpenCode Documentation",
+  "desktop.menu.documentation": "Yushi Documentation",
   "desktop.menu.supportForum": "Support Forum",
   "desktop.menu.shareFeedback": "Share Feedback",
   "desktop.menu.reportBug": "Report a Bug",
@@ -317,6 +317,14 @@ export const DESKTOP_NATIVE_ENGLISH = {
   "desktop.picker.error.sizeLimit": "Selected attachments exceed the {{limit}} MB limit",
 
   "desktop.contextMenu.spellcheck": "Spellcheck",
+  "desktop.contextMenu.inspect": "Inspect Element",
+  "desktop.contextMenu.learnSpelling": "Learn Spelling",
+  "desktop.contextMenu.saveImage": "Save Image",
+  "desktop.contextMenu.saveImageAs": "Save Image As…",
+  "desktop.contextMenu.copyImage": "Copy Image",
+  "desktop.contextMenu.copyImageAddress": "Copy Image Address",
+  "desktop.contextMenu.copyLink": "Copy Link",
+  "desktop.contextMenu.services": "Services",
   "desktop.contextMenu.spellcheckLanguages": "Spellcheck Languages",
 
   "desktop.backgroundNotice.message": "Yushi keeps running in the background",

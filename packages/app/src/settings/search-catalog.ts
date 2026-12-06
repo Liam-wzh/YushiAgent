@@ -357,7 +357,7 @@ export const clientSettings: Entry<SettingsRootTab>[] = [
 export const serverSettings: Entry<SettingsServerTab | "servers">[] = [
   { tab: "projects", label: "settings.tab.projects" },
   { tab: "workspaces", label: "settings.tab.workspaces", keywords: "workspaces disk usage cleanup delete" },
-  { tab: "providers", label: "settings.providers.title", keywords: "connect api key credentials" },
+  { tab: "providers", label: "yushi.account.title", keywords: "yushi account balance top-up payment" },
   { tab: "models", label: "settings.models.title", keywords: "model picker visibility" },
   {
     tab: "models",

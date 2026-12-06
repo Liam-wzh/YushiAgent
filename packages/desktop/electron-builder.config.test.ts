@@ -16,7 +16,7 @@ const { FileMatcher } = createRequire(import.meta.resolve("electron-builder"))("
 const channels = [
   { channel: "dev", appId: "ai.opencode.desktop.dev", feed: "dev" },
   { channel: "beta", appId: "ai.opencode.desktop.beta", feed: "beta" },
-  { channel: "prod", appId: "ai.opencode.desktop", feed: "latest" },
+  { channel: "prod", appId: "ai.opencode.desktop", feed: undefined },
 ] as const
 
 function load(channel: string, target?: string): Configuration {
@@ -49,12 +49,14 @@ function trimFilter(dir: string, config: Configuration) {
 }
 
 test.each(channels)("channel identity for $channel", ({ channel, appId, feed }) => {
-  const config = load(channel)
+  const config = load(channel, "windows-x64")
   expect(config.appId).toBe(appId)
   // Every published channel updates from its own feed on the update service.
   expect(config.publish).toEqual({
     provider: "generic",
-    url: `https://opencode.ai/update/api/${feed}/desktop/opencode/`,
+    url: feed
+      ? `https://opencode.ai/update/api/${feed}/desktop/opencode/`
+      : "https://aixyushi.com/updates/yushi/windows/x64/",
     channel: "latest",
   })
   expect(config.extraMetadata?.desktopName).toBe(`${appId}.desktop`)
@@ -79,6 +81,20 @@ test.each(channels)("channel identity for $channel", ({ channel, appId, feed }) 
   // fpm rejects flags after the first src=dest mapping, so the flag must come first.
   expect(config.rpm?.fpm?.[0]).toBe("--rpm-rpmbuild-define=_build_id_links none")
   expect(config.deb?.fpm).not.toContain("--rpm-rpmbuild-define=_build_id_links none")
+})
+
+test.each([
+  ["windows-arm64", "windows/arm64"],
+  ["darwin-x64", "mac/x64"],
+  ["darwin-arm64", "mac/arm64"],
+  ["linux-x64", "linux/x64"],
+  ["linux-arm64", "linux/arm64"],
+])("routes production updates for %s", (target, directory) => {
+  expect(load("prod", target).publish).toEqual({
+    provider: "generic",
+    url: `https://aixyushi.com/updates/yushi/${directory}/`,
+    channel: "latest",
+  })
 })
 
 test.each([

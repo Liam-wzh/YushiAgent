@@ -183,6 +183,19 @@ import type {
   ProjectListOutput,
   ProjectUpdateInput,
   ProjectUpdateOutput,
+  ServerYushiStatusOutput,
+  ServerYushiLoginInput,
+  ServerYushiLoginOutput,
+  ServerYushiLogoutOutput,
+  ServerYushiSyncInput,
+  ServerYushiSyncOutput,
+  ServerYushiTopupInfoOutput,
+  ServerYushiTopupAmountInput,
+  ServerYushiTopupAmountOutput,
+  ServerYushiTopupPayInput,
+  ServerYushiTopupPayOutput,
+  ServerYushiTopupRedeemInput,
+  ServerYushiTopupRedeemOutput,
   FormListInput,
   FormListOutput,
   PermissionRequestListInput,
@@ -1350,6 +1363,83 @@ const adaptGroupProject = (raw: RawClient["server.project"]) => ({
   update: EndpointProjectUpdate(raw),
 })
 
+const EndpointServerYushiStatus = (raw: RawClient["server.yushi"]) => () =>
+  preserveEffect<ServerYushiStatusOutput>()(
+    raw["yushi.status"]({}).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiLogin = (raw: RawClient["server.yushi"]) => (input: ServerYushiLoginInput) =>
+  preserveEffect<ServerYushiLoginOutput>()(
+    raw["yushi.login"]({ payload: { username: input["username"], password: input["password"] } }).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiLogout = (raw: RawClient["server.yushi"]) => () =>
+  preserveEffect<ServerYushiLogoutOutput>()(
+    raw["yushi.logout"]({}).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiSync = (raw: RawClient["server.yushi"]) => (input?: ServerYushiSyncInput) =>
+  preserveEffect<ServerYushiSyncOutput>()(
+    raw["yushi.sync"]({ payload: { full: input?.["full"] } }).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiTopupInfo = (raw: RawClient["server.yushi"]) => () =>
+  preserveEffect<ServerYushiTopupInfoOutput>()(
+    raw["yushi.topup.info"]({}).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiTopupAmount = (raw: RawClient["server.yushi"]) => (input: ServerYushiTopupAmountInput) =>
+  preserveEffect<ServerYushiTopupAmountOutput>()(
+    raw["yushi.topup.amount"]({ payload: { amount: input["amount"] } }).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiTopupPay = (raw: RawClient["server.yushi"]) => (input: ServerYushiTopupPayInput) =>
+  preserveEffect<ServerYushiTopupPayOutput>()(
+    raw["yushi.topup.pay"]({ payload: { amount: input["amount"], paymentMethod: input["paymentMethod"] } }).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointServerYushiTopupRedeem = (raw: RawClient["server.yushi"]) => (input: ServerYushiTopupRedeemInput) =>
+  preserveEffect<ServerYushiTopupRedeemOutput>()(
+    raw["yushi.topup.redeem"]({ payload: { key: input["key"] } }).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const adaptGroupServerYushi = (raw: RawClient["server.yushi"]) => ({
+  status: EndpointServerYushiStatus(raw),
+  login: EndpointServerYushiLogin(raw),
+  logout: EndpointServerYushiLogout(raw),
+  sync: EndpointServerYushiSync(raw),
+  topup: {
+    info: EndpointServerYushiTopupInfo(raw),
+    amount: EndpointServerYushiTopupAmount(raw),
+    pay: EndpointServerYushiTopupPay(raw),
+    redeem: EndpointServerYushiTopupRedeem(raw),
+  },
+})
+
 const EndpointFormList = (raw: RawClient["server.form"]) => (input?: FormListInput) =>
   preserveEffect<FormListOutput>()(
     raw["form.list"]({ query: { location: input?.["location"] } }).pipe(Effect.mapError(mapClientError)),
@@ -2350,6 +2440,7 @@ const adaptClient = (raw: RawClient) => {
     mcp: adaptGroupMcp(raw["server.mcp"]),
     credential: adaptGroupCredential(raw["server.credential"]),
     project: adaptGroupProject(raw["server.project"]),
+    "server.yushi": adaptGroupServerYushi(raw["server.yushi"]),
     form: adaptGroupForm(raw["server.form"]),
     permission: adaptGroupPermission(raw["server.permission"]),
     file: adaptGroupFile(raw["server.fs"]),

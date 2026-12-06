@@ -11,6 +11,7 @@ export type AppIconName =
   | "arrow-undo-down"
   | "arrow-up"
   | "arrow-up-right"
+  | "bell"
   | "brain"
   | "branch"
   | "branch-out"

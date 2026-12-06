@@ -32,11 +32,12 @@ export function SessionContextUsage(props: {
     props.session.id ? props.session.server.data.session.message.list(props.session.id) : [],
   )
 
-  const usd = createMemo(
+  const cny = createMemo(
     () =>
       new Intl.NumberFormat(i18n.locale(), {
         style: "currency",
-        currency: "USD",
+        currency: "CNY",
+        currencyDisplay: "narrowSymbol",
       }),
   )
 
@@ -73,7 +74,7 @@ export function SessionContextUsage(props: {
   // A root session's cost includes its subagent sessions, as in the TUI.
   const spent = createMemo(() => (props.session.id ? props.session.server.data.session.cost(props.session.id) : 0))
 
-  const cost = createMemo(() => usd().format(spent()))
+  const cost = createMemo(() => cny().format(spent()))
 
   const showCost = createMemo(() => {
     if (spent() > 0) return true

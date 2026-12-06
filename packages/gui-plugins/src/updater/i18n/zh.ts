@@ -1,4 +1,9 @@
 export default {
+  "installOnQuit.title": "退出时安装更新",
+  "installOnQuit.description": "退出应用时自动安装已下载的更新",
+  "installOnQuit.pendingMac": "本次退出仍会安装已下载的更新。后续更新将停止自动安装。",
+  "action.unavailable": "更新功能不可用",
+  "check.unavailable": "此版本由外部工具更新，例如安装时使用的软件包管理器。",
   "status.label": "更新",
   "action.checkNow": "立即检查",
   "action.checking": "正在检查…",

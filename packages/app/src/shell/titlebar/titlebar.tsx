@@ -49,6 +49,8 @@ import { ActivityRing } from "@opencode/ui/activity-ring"
 import { RecentlyClosedTabsMenu } from "./recently-closed-tabs-menu"
 import { useSettingsCommand, useSettingsDialog } from "@/settings/command"
 import { TitlebarItems, useTitlebarItems } from "@/runtime/plugin/titlebar-items"
+import { YushiAnnouncementBell } from "@/yushi/announcements"
+import { YushiBalancePill } from "@/yushi/balance-pill"
 import { createRouteTabSync } from "./route-sync"
 import { createAutoTabSections } from "./auto-tab-sections"
 import {
@@ -1162,11 +1164,13 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                         </Match>
                                       </Switch>
                                     </div>
-                                    <Show when={titlebarItems.ids().length > 0}>
-                                      <div data-slot="vertical-tabs-footer" class="mt-2 flex w-full shrink-0 flex-col">
+                                    <div data-slot="vertical-tabs-footer" class="mt-2 flex w-full shrink-0 flex-col">
+                                      <YushiBalancePill vertical />
+                                      <YushiAnnouncementBell vertical />
+                                      <Show when={titlebarItems.ids().length > 0}>
                                         <TitlebarItems items={titlebarItems} vertical />
-                                      </div>
-                                    </Show>
+                                      </Show>
+                                    </div>
                                   </Portal>
                                 )}
                               </Show>
@@ -1178,6 +1182,8 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                         </Show>
                         <Show when={!props.verticalTabs}>
                           <div class="relative z-20 flex shrink-0 items-center justify-end gap-0 overflow-visible">
+                            <YushiAnnouncementBell />
+                            <YushiBalancePill />
                             <TitlebarItems items={titlebarItems} />
                           </div>
                         </Show>

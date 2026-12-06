@@ -188,6 +188,8 @@ const createModelsController = (directory: Accessor<string | undefined>) => {
 
     if (state === "show") return true
 
+    if (model.providerID.startsWith("yushi-")) return true
+
     if (latestSet().has(key) || freeSet().has(key)) return true
 
     // Models without a parseable release date stay visible.

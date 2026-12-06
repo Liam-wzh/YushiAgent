@@ -28,6 +28,7 @@
     "src/components/provider-icons/sprite.svg",
     "src/assets/icons/app/*",
     "src/assets/icons/file-types/*",
+    "src/assets/favicon/*",
     "src/assets/fonts/*",
     "src/assets/audio/*",
     "LICENSE"
@@ -102,6 +103,7 @@
     "./icons/file-type": "./src/components/file-icons/types.ts",
     "./icons/file-type-name": "./src/components/file-icons/choose-icon-name.ts",
     "./icons/app": "./src/components/app-icons/types.ts",
+    "./notification-icon.png": "./src/assets/favicon/favicon-96x96.png",
     "./fonts/*": "./src/assets/fonts/*",
     "./audio/*": "./src/assets/audio/*"
   },

@@ -14,7 +14,7 @@ import { SettingsAppearance } from "./appearance/appearance"
 import { experimentalSettingsAvailable, SettingsExperimental } from "./experimental/experimental"
 import { SettingsKeybinds } from "./keybinds/keybinds"
 import { SettingsNotifications } from "./notifications/notifications"
-import { SettingsProviders } from "./providers/providers"
+import { SettingsYushiAccount } from "@/yushi/account-dialog"
 import { SettingsModels } from "./models/models"
 import { SettingsServerGeneral, SettingsServerList } from "./servers/servers"
 import { SettingsServerSwitcher } from "./servers/switcher"
@@ -44,7 +44,7 @@ const rootClientTabs = [
 ] as const
 
 const serverTabs = [
-  { value: "providers", icon: pageIcons.providers, label: "settings.providers.title" },
+  { value: "providers", icon: pageIcons.providers, label: "yushi.account.title" },
   { value: "models", icon: pageIcons.models, label: "settings.models.title" },
   { value: "extensions", icon: pageIcons.extensions, label: "settings.tab.extensions" },
   { value: "projects", icon: pageIcons.projects, label: "settings.tab.projects" },
@@ -53,7 +53,7 @@ const serverTabs = [
 
 // The heading of each per-server page, which its unreachable state keeps.
 const serverPages = {
-  providers: { title: "settings.providers.title", description: "settings.providers.description" },
+  providers: { title: "yushi.account.title", description: "yushi.account.description" },
   models: { title: "settings.models.title", description: "settings.models.description" },
   extensions: { title: "settings.tab.extensions", description: "settings.extensions.description" },
   projects: { title: "settings.projects.title", description: "settings.projects.description" },
@@ -298,14 +298,7 @@ function RootSettings() {
         {(server) => (
           <SettingsServerDataScope server={server}>
             <SettingsPanel value="providers">
-              <SettingsProviders
-                directory={undefined}
-                headerAction={<SettingsServerSwitcher />}
-                onSelectProvider={(providerID) => {
-                  setState("modelProvider", providerID)
-                  surface.select("models")
-                }}
-              />
+              <SettingsYushiAccount headerAction={<SettingsServerSwitcher />} />
             </SettingsPanel>
             <SettingsPanel value="models">
               <SettingsModels

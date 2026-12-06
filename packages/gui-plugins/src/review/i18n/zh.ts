@@ -1,4 +1,9 @@
 export default {
+  "sidebar.noChanges": "没有改动的文件。使用“打开文件”浏览工作区。",
+  "sidebar.unavailable": "无法显示文件列表。",
+  "comment.send": "发送评论",
+  "comment.steer": "将评论插入当前会话",
+  "comment.queue": "将评论加入队列",
   "tab.title": "审查",
   "tab.count.one": "{{count}} 个文件已更改",
   "tab.count.other": "{{count}} 个文件已更改",

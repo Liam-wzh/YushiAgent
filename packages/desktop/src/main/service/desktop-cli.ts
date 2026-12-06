@@ -55,7 +55,33 @@ export const layer = Layer.effect(
   }),
 )
 
+function resolveDevBunBinary(path: Path.Path): string {
+  const explicit = process.env.OPENCODE_DESKTOP_BUN_BIN
+
+  if (explicit && existsSync(explicit)) return explicit
+
+  if (process.platform === "win32") {
+    const dirs = (process.env.PATH ?? "").split(";").filter(Boolean)
+
+    for (const dir of dirs) {
+      const direct = path.join(dir, "bun.exe")
+
+      if (existsSync(direct)) return direct
+      const npmBundled = path.join(dir, "node_modules", "bun", "bin", "bun.exe")
+
+      if (existsSync(npmBundled)) return npmBundled
+    }
+
+    const homeBun = path.join(app.getPath("home"), ".bun", "bin", "bun.exe")
+
+    if (existsSync(homeBun)) return homeBun
+  }
+
+  return "bun"
+}
+
 const make = Effect.fn("DesktopCli.resolve")(function* () {
+  const path = yield* Path.Path
   const development = !app.isPackaged && process.env.OPENCODE_DESKTOP_CLI_DEV
   const version = process.env.OPENCODE_VERSION ?? "local"
 
@@ -65,7 +91,7 @@ const make = Effect.fn("DesktopCli.resolve")(function* () {
         // Bun's transpiler cache key includes the define table, and the dev version changes on every
         // run. Reading it from the inherited environment keeps the define fixed and the cache warm.
         command: [
-          "bun",
+          resolveDevBunBinary(path),
           "run",
           "--cwd",
           development,

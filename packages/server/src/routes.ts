@@ -10,6 +10,7 @@ import { Bus } from "@opencode/core/bus"
 import { EventLogger } from "@opencode/core/event-logger"
 import { FileSystemSearch } from "@opencode/core/filesystem/search"
 import { Credential } from "@opencode/core/credential"
+import { Yushi } from "@opencode/core/yushi"
 import { Config } from "@opencode/core/config"
 import { PermissionSaved } from "@opencode/core/permission/saved"
 import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"
@@ -98,6 +99,7 @@ const applicationServiceNodes = [
   PtyTicket.node,
   BrowserTunnelGateway.node,
   Credential.node,
+  Yushi.node,
   WellKnown.node,
   ServerPairing.node,
   SpaceStore.node,
@@ -235,6 +237,7 @@ function makeRoutes(
           Context.pick(
             Database.Service,
             Credential.Service,
+            Yushi.Service,
             PermissionSaved.Service,
             PluginUpdate.Service,
             Project.Service,

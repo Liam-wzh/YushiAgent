@@ -1946,6 +1946,234 @@ export interface ProjectApi<E = never> {
   readonly update: ProjectUpdateOperation<E>
 }
 
+export type ServerYushiStatusOutput = {
+  readonly authenticated: boolean
+  readonly baseURL: string
+  readonly systemName: string
+  readonly quotaPerUnit: number
+  readonly user: {
+    readonly id: number
+    readonly username: string
+    readonly displayName: string
+    readonly email: string
+    readonly group: string
+    readonly quota: number
+    readonly usedQuota: number
+    readonly balanceCNY: number
+    readonly usedCNY: number
+    readonly affCode: string
+  } | null
+  readonly groups: ReadonlyArray<{
+    readonly id: string
+    readonly name: string
+    readonly description: string
+    readonly ratio: number
+    readonly modelCount: number
+  }>
+  readonly totalModels: number
+  readonly announcements: ReadonlyArray<{
+    readonly id: number
+    readonly content: string
+    readonly publishDate: string
+    readonly type: string
+  }>
+  readonly syncedAt: number | null
+}
+export type ServerYushiStatusOperation<E = never> = () => Effect.Effect<ServerYushiStatusOutput, E>
+
+export type ServerYushiLoginInput = { readonly username: string; readonly password: string }
+export type ServerYushiLoginOutput = {
+  readonly authenticated: boolean
+  readonly baseURL: string
+  readonly systemName: string
+  readonly quotaPerUnit: number
+  readonly user: {
+    readonly id: number
+    readonly username: string
+    readonly displayName: string
+    readonly email: string
+    readonly group: string
+    readonly quota: number
+    readonly usedQuota: number
+    readonly balanceCNY: number
+    readonly usedCNY: number
+    readonly affCode: string
+  } | null
+  readonly groups: ReadonlyArray<{
+    readonly id: string
+    readonly name: string
+    readonly description: string
+    readonly ratio: number
+    readonly modelCount: number
+  }>
+  readonly totalModels: number
+  readonly announcements: ReadonlyArray<{
+    readonly id: number
+    readonly content: string
+    readonly publishDate: string
+    readonly type: string
+  }>
+  readonly syncedAt: number | null
+}
+export type ServerYushiLoginOperation<E = never> = (
+  input: ServerYushiLoginInput,
+) => Effect.Effect<ServerYushiLoginOutput, E>
+
+export type ServerYushiLogoutOutput = {
+  readonly authenticated: boolean
+  readonly baseURL: string
+  readonly systemName: string
+  readonly quotaPerUnit: number
+  readonly user: {
+    readonly id: number
+    readonly username: string
+    readonly displayName: string
+    readonly email: string
+    readonly group: string
+    readonly quota: number
+    readonly usedQuota: number
+    readonly balanceCNY: number
+    readonly usedCNY: number
+    readonly affCode: string
+  } | null
+  readonly groups: ReadonlyArray<{
+    readonly id: string
+    readonly name: string
+    readonly description: string
+    readonly ratio: number
+    readonly modelCount: number
+  }>
+  readonly totalModels: number
+  readonly announcements: ReadonlyArray<{
+    readonly id: number
+    readonly content: string
+    readonly publishDate: string
+    readonly type: string
+  }>
+  readonly syncedAt: number | null
+}
+export type ServerYushiLogoutOperation<E = never> = () => Effect.Effect<ServerYushiLogoutOutput, E>
+
+export type ServerYushiSyncInput = { readonly full?: boolean | undefined }
+export type ServerYushiSyncOutput = {
+  readonly authenticated: boolean
+  readonly baseURL: string
+  readonly systemName: string
+  readonly quotaPerUnit: number
+  readonly user: {
+    readonly id: number
+    readonly username: string
+    readonly displayName: string
+    readonly email: string
+    readonly group: string
+    readonly quota: number
+    readonly usedQuota: number
+    readonly balanceCNY: number
+    readonly usedCNY: number
+    readonly affCode: string
+  } | null
+  readonly groups: ReadonlyArray<{
+    readonly id: string
+    readonly name: string
+    readonly description: string
+    readonly ratio: number
+    readonly modelCount: number
+  }>
+  readonly totalModels: number
+  readonly announcements: ReadonlyArray<{
+    readonly id: number
+    readonly content: string
+    readonly publishDate: string
+    readonly type: string
+  }>
+  readonly syncedAt: number | null
+}
+export type ServerYushiSyncOperation<E = never> = (
+  input?: ServerYushiSyncInput,
+) => Effect.Effect<ServerYushiSyncOutput, E>
+
+export type ServerYushiTopupInfoOutput = {
+  readonly enableOnlineTopup: boolean
+  readonly enableRedemption: boolean
+  readonly minTopup: number
+  readonly amountOptions: ReadonlyArray<number>
+  readonly payMethods: ReadonlyArray<{ readonly name: string; readonly type: string; readonly color: string }>
+  readonly discount: { readonly [x: string]: number }
+  readonly topupLink: string
+}
+export type ServerYushiTopupInfoOperation<E = never> = () => Effect.Effect<ServerYushiTopupInfoOutput, E>
+
+export type ServerYushiTopupAmountInput = { readonly amount: number }
+export type ServerYushiTopupAmountOutput = { readonly amount: number; readonly payable: string }
+export type ServerYushiTopupAmountOperation<E = never> = (
+  input: ServerYushiTopupAmountInput,
+) => Effect.Effect<ServerYushiTopupAmountOutput, E>
+
+export type ServerYushiTopupPayInput = { readonly amount: number; readonly paymentMethod: string }
+export type ServerYushiTopupPayOutput = {
+  readonly checkoutURL: string
+  readonly orderNo: string
+  readonly money: string
+}
+export type ServerYushiTopupPayOperation<E = never> = (
+  input: ServerYushiTopupPayInput,
+) => Effect.Effect<ServerYushiTopupPayOutput, E>
+
+export type ServerYushiTopupRedeemInput = { readonly key: string }
+export type ServerYushiTopupRedeemOutput = {
+  readonly addedQuota: number
+  readonly addedCNY: number
+  readonly status: {
+    readonly authenticated: boolean
+    readonly baseURL: string
+    readonly systemName: string
+    readonly quotaPerUnit: number
+    readonly user: {
+      readonly id: number
+      readonly username: string
+      readonly displayName: string
+      readonly email: string
+      readonly group: string
+      readonly quota: number
+      readonly usedQuota: number
+      readonly balanceCNY: number
+      readonly usedCNY: number
+      readonly affCode: string
+    } | null
+    readonly groups: ReadonlyArray<{
+      readonly id: string
+      readonly name: string
+      readonly description: string
+      readonly ratio: number
+      readonly modelCount: number
+    }>
+    readonly totalModels: number
+    readonly announcements: ReadonlyArray<{
+      readonly id: number
+      readonly content: string
+      readonly publishDate: string
+      readonly type: string
+    }>
+    readonly syncedAt: number | null
+  }
+}
+export type ServerYushiTopupRedeemOperation<E = never> = (
+  input: ServerYushiTopupRedeemInput,
+) => Effect.Effect<ServerYushiTopupRedeemOutput, E>
+
+export interface ServerYushiApi<E = never> {
+  readonly status: ServerYushiStatusOperation<E>
+  readonly login: ServerYushiLoginOperation<E>
+  readonly logout: ServerYushiLogoutOperation<E>
+  readonly sync: ServerYushiSyncOperation<E>
+  readonly topup: {
+    readonly info: ServerYushiTopupInfoOperation<E>
+    readonly amount: ServerYushiTopupAmountOperation<E>
+    readonly pay: ServerYushiTopupPayOperation<E>
+    readonly redeem: ServerYushiTopupRedeemOperation<E>
+  }
+}
+
 export type FormListInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
 export type FormListOutput = { readonly location: Location.PublicRef; readonly data: ReadonlyArray<Form.Info> }
 export type FormListOperation<E = never> = (input?: FormListInput) => Effect.Effect<FormListOutput, E>
@@ -2122,6 +2350,7 @@ export type EventSubscribeInput = {
         | "provider.updated"
         | "model.updated"
         | "agent.updated"
+        | "yushi.updated"
         | "session.created"
         | "session.agent.selected"
         | "session.model.selected"
@@ -3442,6 +3671,7 @@ export interface AppApi<E = never> {
   readonly mcp: McpApi<E>
   readonly credential: CredentialApi<E>
   readonly project: ProjectApi<E>
+  readonly "server.yushi": ServerYushiApi<E>
   readonly form: FormApi<E>
   readonly permission: PermissionApi<E>
   readonly file: FileApi<E>

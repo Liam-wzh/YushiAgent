@@ -5,19 +5,21 @@ import manifest from "./manifest.json" with { type: "json" }
 export function icons(channel: string): Plugin {
   const selected = channel === "beta" || channel === "prod" ? channel : "dev"
   const prefix = `icons/${selected}`
+  const desktop = `../desktop/icons/${selected}`
+  const favicon = "../ui/src/assets/favicon"
 
-  const iconFiles = [
-    ...Object.entries({
-      "favicon.ico": "icon.ico",
-      "apple-touch-icon.png": "ios/AppIcon-60x60@3x.png",
-      "web-app-manifest-192x192.png": "android/mipmap-xxxhdpi/ic_launcher.png",
-      "web-app-manifest-512x512.png": "icon.png",
-    }).map(([name, source]) => ({
-      fileName: `${prefix}/${name}`,
-      source: readFileSync(new URL(`../desktop/icons/${selected}/${source}`, import.meta.url)),
-      type: name.endsWith(".ico") ? "image/x-icon" : "image/png",
-    })),
-  ]
+  const iconFiles = Object.entries({
+    "favicon.ico": `${desktop}/icon.ico`,
+    "apple-touch-icon.png": `${desktop}/ios/AppIcon-60x60@3x.png`,
+    "web-app-manifest-192x192.png": `${desktop}/android/mipmap-xxxhdpi/ic_launcher.png`,
+    "web-app-manifest-512x512.png": `${desktop}/icon.png`,
+    "web-app-maskable-192x192.png": `${favicon}/web-app-maskable-192x192.png`,
+    "web-app-maskable-512x512.png": `${favicon}/web-app-maskable-512x512.png`,
+  }).map(([name, source]) => ({
+    fileName: `${prefix}/${name}`,
+    source: readFileSync(new URL(source, import.meta.url)),
+    type: name.endsWith(".ico") ? "image/x-icon" : "image/png",
+  }))
 
   // Vite's resolved `base`, such as `/opencode/` for `vite build --base=/opencode/`.
   let base = "/"

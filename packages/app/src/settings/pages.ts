@@ -24,7 +24,7 @@ export const pageLabels = {
   shortcuts: "settings.shortcuts.title",
   projects: "settings.tab.projects",
   workspaces: "settings.tab.workspaces",
-  providers: "settings.providers.title",
+  providers: "yushi.account.title",
   models: "settings.models.title",
   extensions: "settings.tab.extensions",
   servers: "settings.section.server",

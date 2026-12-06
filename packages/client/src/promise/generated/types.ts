@@ -310,6 +310,29 @@ export type ProjectCommands = { start?: string }
 
 export type ProjectTime = { created: number; updated: number; active: number; archived?: number }
 
+export type YushiUser = {
+  id: number
+  username: string
+  displayName: string
+  email: string
+  group: string
+  quota: number
+  usedQuota: number
+  balanceCNY: number
+  usedCNY: number
+  affCode: string
+}
+
+export type YushiGroupSummary = { id: string; name: string; description: string; ratio: number; modelCount: number }
+
+export type YushiAnnouncement = { id: number; content: string; publishDate: string; type: string }
+
+export type YushiPayMethod = { name: string; type: string; color: string }
+
+export type YushiAmountResult = { amount: number; payable: string }
+
+export type YushiPayResult = { checkoutURL: string; orderNo: string; money: string }
+
 export type PermissionID = string
 
 export type PermissionSource = { type: "tool"; messageID: string; id: string }
@@ -932,6 +955,28 @@ export type Project = {
   commands?: ProjectCommands
   time: ProjectTime
   sandboxes: Array<string>
+}
+
+export type YushiStatus = {
+  authenticated: boolean
+  baseURL: string
+  systemName: string
+  quotaPerUnit: number
+  user: YushiUser | null
+  groups: Array<YushiGroupSummary>
+  totalModels: number
+  announcements: Array<YushiAnnouncement>
+  syncedAt: number | null
+}
+
+export type YushiTopupInfo = {
+  enableOnlineTopup: boolean
+  enableRedemption: boolean
+  minTopup: number
+  amountOptions: Array<number>
+  payMethods: Array<YushiPayMethod>
+  discount: { [x: string]: number }
+  topupLink: string
 }
 
 export type PermissionRequest = {
@@ -1930,6 +1975,15 @@ export type AgentUpdated = {
   data: {}
 }
 
+export type YushiUpdated = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "yushi.updated"
+  location?: LocationRef
+  data: { authenticated: boolean; balanceCNY: number | null; revision: number }
+}
+
 export type SessionUsageUpdated = {
   id: EventID
   created: number
@@ -2429,6 +2483,8 @@ export type VoiceSessionResponse = { data: { transport: VoiceTransport } }
 export type CredentialValue = CredentialOAuth | CredentialKey | CredentialExternal
 
 export type ConnectionInfo = ConnectionCredentialInfo | ConnectionEnvInfo
+
+export type YushiRedeemResult = { addedQuota: number; addedCNY: number; status: YushiStatus }
 
 export type PtyCreated = {
   id: EventID
@@ -3207,6 +3263,7 @@ export type V2Event =
   | ProviderUpdated
   | ModelUpdated
   | AgentUpdated
+  | YushiUpdated
   | SessionCreated
   | SessionAgentSelected
   | SessionModelSelected
@@ -4645,6 +4702,32 @@ export type ProjectUpdateInput = {
 
 export type ProjectUpdateOutput = Project
 
+export type ServerYushiStatusOutput = { data: YushiStatus }["data"]
+
+export type ServerYushiLoginInput = { readonly username: string; readonly password: string }
+
+export type ServerYushiLoginOutput = { data: YushiStatus }["data"]
+
+export type ServerYushiLogoutOutput = { data: YushiStatus }["data"]
+
+export type ServerYushiSyncInput = { readonly full?: boolean | undefined }
+
+export type ServerYushiSyncOutput = { data: YushiStatus }["data"]
+
+export type ServerYushiTopupInfoOutput = { data: YushiTopupInfo }["data"]
+
+export type ServerYushiTopupAmountInput = { readonly amount: number }
+
+export type ServerYushiTopupAmountOutput = { data: YushiAmountResult }["data"]
+
+export type ServerYushiTopupPayInput = { readonly amount: number; readonly paymentMethod: string }
+
+export type ServerYushiTopupPayOutput = { data: YushiPayResult }["data"]
+
+export type ServerYushiTopupRedeemInput = { readonly key: string }
+
+export type ServerYushiTopupRedeemOutput = { data: YushiRedeemResult }["data"]
+
 export type FormListInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
 
 export type FormListOutput = { location: LocationPublicRef; data: Array<FormInfo> }
@@ -4780,6 +4863,7 @@ export type EventSubscribeInput = {
         | "provider.updated"
         | "model.updated"
         | "agent.updated"
+        | "yushi.updated"
         | "session.created"
         | "session.agent.selected"
         | "session.model.selected"

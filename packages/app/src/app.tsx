@@ -33,6 +33,8 @@ import { ErrorPage } from "@/shell/errors/error"
 import { AppRoutes, File, preloadRoute } from "@/shell/routes/routes"
 import { PluginRoot } from "@/runtime/plugin/root"
 import { baseRouter } from "@/runtime/platform/base-path-router"
+import { YushiProvider } from "@/yushi/model"
+import { YushiLoginGate } from "@/yushi/login-gate"
 
 export { preloadRoute }
 
@@ -115,20 +117,23 @@ export function AppInterface(props: {
   const Root = (rootProps: ParentProps) => (
     <TabsProvider>
       <GlobalProvider>
-        <SessionTitleRegeneratorProvider>
-          <ProjectIconsProvider>
-            <BodyTypography />
-            <CommandProvider>
-              <DesktopCommands />
-              <VoiceProvider>
-                {props.children}
-                {rootProps.children}
-                <VoiceOverlay />
-              </VoiceProvider>
-              <KeySequenceHint />
-            </CommandProvider>
-          </ProjectIconsProvider>
-        </SessionTitleRegeneratorProvider>
+        <YushiProvider>
+          <SessionTitleRegeneratorProvider>
+            <ProjectIconsProvider>
+              <BodyTypography />
+              <CommandProvider>
+                <DesktopCommands />
+                <VoiceProvider>
+                  {props.children}
+                  {rootProps.children}
+                  <VoiceOverlay />
+                  <YushiLoginGate />
+                </VoiceProvider>
+                <KeySequenceHint />
+              </CommandProvider>
+            </ProjectIconsProvider>
+          </SessionTitleRegeneratorProvider>
+        </YushiProvider>
       </GlobalProvider>
     </TabsProvider>
   )

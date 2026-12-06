@@ -1,4 +1,6 @@
 export default {
+  "link.confirm": "打开此终端链接？",
+  "link.open": "打开链接",
   "command.category": "终端",
   "command.toggle": "切换终端",
   "command.new": "新建终端",

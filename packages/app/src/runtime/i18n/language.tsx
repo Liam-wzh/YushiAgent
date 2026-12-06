@@ -109,9 +109,26 @@ const base: Dictionary = { ...en, ...dict }
 
 const dicts = new Map<Locale, Dictionary>([["en", base]])
 
+const translatedPlurals = new WeakMap<Dictionary, ReadonlySet<string>>()
+
 const merge = (app: Promise<Source>, ui: Promise<Source>) =>
-  // SAFETY: a locale module exports a flat string map for the keys of the English dictionaries (`language.test.ts`).
-  Promise.all([app, ui]).then(([a, b]) => ({ ...base, ...a.dict, ...b.dict }) as Dictionary)
+  Promise.all([app, ui]).then(([a, b]) => {
+    const source = { ...a.dict, ...b.dict }
+    // SAFETY: a locale module exports a flat string map for the keys of the English dictionaries (`language.test.ts`).
+    const dictionary = { ...base, ...source } as Dictionary
+    translatedPlurals.set(
+      dictionary,
+      new Set(
+        Object.keys(source).flatMap((key) => {
+          const match = key.match(/^(.*)\.(?:zero|one|two|few|many|other)$/)
+
+          return match ? [match[1]] : []
+        }),
+      ),
+    )
+
+    return dictionary
+  })
 
 const loaders: Record<Exclude<Locale, "en">, () => Promise<Dictionary>> = {
   zh: () => merge(import("@/runtime/i18n/zh"), import("@opencode/ui/i18n/zh")),
@@ -348,7 +365,10 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
     }
 
     const plural = (key: PluralKey, count: number, params?: Record<string, string | number | boolean>) =>
-      pluralForm(key, pluralCategory(intl(), count), { ...params, count })
+      pluralForm(key, pluralCategory(translatedPlurals.get(dictionary())?.has(key) ? intl() : "en", count), {
+        ...params,
+        count,
+      })
 
     // "2 subagents · 1 script · 1 shell", or one group alone, as the iOS app's background-work capsule reads.
     const activityGroups = (counts: { subagents: number; scripts?: number; shells: number }) =>
@@ -363,6 +383,16 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
         (rest, group) => (rest ? t("session.activity.summary", { subagents: group, shells: rest }) : group),
         "",
       )
+
+    const yushiCatalogSummary = (
+      key: "yushi.account.catalog" | "yushi.login.success.description" | "yushi.sync.success.description",
+      counts: { groups: number; models: number; balance?: string },
+    ) =>
+      t(key, {
+        groups: plural("yushi.catalog.groups", counts.groups),
+        models: plural("yushi.catalog.models", counts.models),
+        balance: counts.balance ?? "",
+      })
 
     const tDynamic = <Key extends Extract<keyof Dictionary, string>>(
       key: TranslationKey<Key>,
@@ -438,6 +468,7 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
       pluralForm,
       activitySummary,
       activitySummaryRich,
+      yushiCatalogSummary,
       rich,
       list,
       setLocale(next: Locale) {

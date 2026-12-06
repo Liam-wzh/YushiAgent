@@ -22,6 +22,30 @@ export const installContextMenu = Effect.gen(function* () {
     showSearchWithGoogle: false,
     // Getters, because electron-context-menu reads the labels each time the menu opens.
     labels: {
+      get inspect() {
+        return nativeT("desktop.contextMenu.inspect")
+      },
+      get learnSpelling() {
+        return nativeT("desktop.contextMenu.learnSpelling")
+      },
+      get saveImage() {
+        return nativeT("desktop.contextMenu.saveImage")
+      },
+      get saveImageAs() {
+        return nativeT("desktop.contextMenu.saveImageAs")
+      },
+      get copyImage() {
+        return nativeT("desktop.contextMenu.copyImage")
+      },
+      get copyImageAddress() {
+        return nativeT("desktop.contextMenu.copyImageAddress")
+      },
+      get copyLink() {
+        return nativeT("desktop.contextMenu.copyLink")
+      },
+      get services() {
+        return nativeT("desktop.contextMenu.services")
+      },
       get cut() {
         return nativeT("desktop.menu.cut")
       },

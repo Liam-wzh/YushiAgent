@@ -276,6 +276,8 @@ export function getConfig() {
     }
 
     case "prod": {
+      const target = getCurrentCli()
+      const platform = target.os === "win32" ? "windows" : target.os === "darwin" ? "mac" : "linux"
       return {
         ...base,
         appId,
@@ -288,7 +290,7 @@ export function getConfig() {
         dmg: { icon: "resources/icons/icon.icns" },
         publish: {
           provider: "generic",
-          url: "https://opencode.ai/update/api/latest/desktop/opencode/",
+          url: `https://aixyushi.com/updates/yushi/${platform}/${target.cpu}/`,
           channel: "latest",
         },
         deb: { fpm: [metainfoFpm(appId), legacyDesktopEntryFpm] },

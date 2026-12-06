@@ -106,11 +106,12 @@ export default function SessionContextTab(props: { session: MountedSession }) {
     { equals: same },
   )
 
-  const usd = createMemo(
+  const cny = createMemo(
     () =>
       new Intl.NumberFormat(i18n.locale(), {
         style: "currency",
-        currency: "USD",
+        currency: "CNY",
+        currencyDisplay: "narrowSymbol",
       }),
   )
 
@@ -152,7 +153,7 @@ export default function SessionContextTab(props: { session: MountedSession }) {
       if (ref?.providerID === "opencode-go") return
     }
 
-    return usd().format(spent)
+    return cny().format(spent)
   })
 
   const counts = createMemo(() => {

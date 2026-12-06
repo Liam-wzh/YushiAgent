@@ -39,6 +39,7 @@ import { WorkspaceEvent } from "./workspace-event.js"
 import { WorktreeEvent } from "./worktree-event.js"
 import { WebSearch } from "./websearch.js"
 import { Push } from "./push.js"
+import { Yushi } from "./yushi.js"
 
 const coreDefinitions = Event.inventory(...SessionEvent.Definitions)
 
@@ -50,6 +51,7 @@ const foundationDefinitions = Event.inventory(
   ...Provider.Event.Definitions,
   ...Model.Event.Definitions,
   ...Agent.Event.Definitions,
+  ...Yushi.Event.Definitions,
   ...coreDefinitions,
 )
 

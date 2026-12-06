@@ -1,10 +1,10 @@
 import type { Page } from "@playwright/test"
 import { expect, test } from "../../lab/playwright/test"
 
-// A cell of the "c" in the wordmark (column 40, row 2 of the 78×14 pin grid).
-const PIN = { x: 40.5 / 78, y: 2.5 / 14 }
+// A cell on the top of the mark (column 38, row 2 of the 78×14 pin grid).
+const PIN = { x: 38.5 / 78, y: 2.5 / 14 }
 
-// An empty cell above the "o", clear of every pin, side and shadow at rest.
+// An empty cell to the left of the mark, clear of every pin, side and shadow at rest.
 const EMPTY = { x: 5.5 / 78, y: 0.5 / 14 }
 
 test("draws the wordmark as pins and stops animating once settled", async ({ mount, page }) => {
@@ -46,7 +46,7 @@ test("shows a static pin board with reduced motion", async ({ mount, page }) => 
   expect(await requestedFrames(page)).toBe(0)
 })
 
-test("the lodger pops the pin board out and packs it back into the e", async ({ mount, page }) => {
+test("the lodger pops the pin board out and packs it back into the mark", async ({ mount, page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await mount("app-new-session-wordmark--flat")
   const grip = page.locator('[data-slot="wordmark-lodger-grip"]')
@@ -64,13 +64,11 @@ test("the lodger pops the pin board out and packs it back into the e", async ({ 
   await expect(board).not.toHaveCount(0)
   await expect.poll(() => requestedFrames(page)).toBe(0)
 
-  // Carrying it from its perch back into the "e" reels the pins in and tucks the lodger away.
-  const lodger = (await page.locator('[data-slot="wordmark-lodger"]').boundingBox())!
-  const unit = lodger.width / 234
+  // Carrying it from its perch back into the mark reels the pins in and tucks the lodger away.
   const perch = (await grip.boundingBox())!
   await page.mouse.move(perch.x + perch.width / 2, perch.y + perch.height / 2)
   await page.mouse.down()
-  await page.mouse.move(perch.x + perch.width / 2 - 24 * unit, perch.y + perch.height / 2 - 16 * unit, { steps: 12 })
+  await page.mouse.move(hole.x + hole.width / 2, hole.y + hole.height / 2, { steps: 12 })
   await page.mouse.up()
   await expect(board).toHaveCount(0)
   await expect(flat).toBeVisible()

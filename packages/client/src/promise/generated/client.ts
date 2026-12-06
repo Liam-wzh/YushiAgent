@@ -177,6 +177,19 @@ import type {
   ProjectListOutput,
   ProjectUpdateInput,
   ProjectUpdateOutput,
+  ServerYushiStatusOutput,
+  ServerYushiLoginInput,
+  ServerYushiLoginOutput,
+  ServerYushiLogoutOutput,
+  ServerYushiSyncInput,
+  ServerYushiSyncOutput,
+  ServerYushiTopupInfoOutput,
+  ServerYushiTopupAmountInput,
+  ServerYushiTopupAmountOutput,
+  ServerYushiTopupPayInput,
+  ServerYushiTopupPayOutput,
+  ServerYushiTopupRedeemInput,
+  ServerYushiTopupRedeemOutput,
   FormListInput,
   FormListOutput,
   PermissionRequestListInput,
@@ -2534,6 +2547,97 @@ export function make(options: ClientOptions) {
           },
           requestOptions,
         ),
+    },
+    "server.yushi": {
+      status: (requestOptions?: RequestOptions) =>
+        request<{ readonly data: ServerYushiStatusOutput }>(
+          {
+            method: "GET",
+            path: `/api/yushi/status`,
+            successStatus: 200,
+            declaredStatuses: [400, 401, 503],
+            empty: false,
+          },
+          requestOptions,
+        ).then((value) => value.data),
+      login: (input: ServerYushiLoginInput, requestOptions?: RequestOptions) =>
+        request<{ readonly data: ServerYushiLoginOutput }>(
+          {
+            method: "POST",
+            path: `/api/yushi/login`,
+            body: { username: input["username"], password: input["password"] },
+            successStatus: 200,
+            declaredStatuses: [400, 401, 503],
+            empty: false,
+          },
+          requestOptions,
+        ).then((value) => value.data),
+      logout: (requestOptions?: RequestOptions) =>
+        request<{ readonly data: ServerYushiLogoutOutput }>(
+          { method: "POST", path: `/api/yushi/logout`, successStatus: 200, declaredStatuses: [400, 401], empty: false },
+          requestOptions,
+        ).then((value) => value.data),
+      sync: (input?: ServerYushiSyncInput, requestOptions?: RequestOptions) =>
+        request<{ readonly data: ServerYushiSyncOutput }>(
+          {
+            method: "POST",
+            path: `/api/yushi/sync`,
+            body: { full: input?.["full"] },
+            successStatus: 200,
+            declaredStatuses: [400, 401, 503],
+            empty: false,
+          },
+          requestOptions,
+        ).then((value) => value.data),
+      topup: {
+        info: (requestOptions?: RequestOptions) =>
+          request<{ readonly data: ServerYushiTopupInfoOutput }>(
+            {
+              method: "GET",
+              path: `/api/yushi/topup/info`,
+              successStatus: 200,
+              declaredStatuses: [400, 401, 503],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
+        amount: (input: ServerYushiTopupAmountInput, requestOptions?: RequestOptions) =>
+          request<{ readonly data: ServerYushiTopupAmountOutput }>(
+            {
+              method: "POST",
+              path: `/api/yushi/topup/amount`,
+              body: { amount: input["amount"] },
+              successStatus: 200,
+              declaredStatuses: [400, 401, 503],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
+        pay: (input: ServerYushiTopupPayInput, requestOptions?: RequestOptions) =>
+          request<{ readonly data: ServerYushiTopupPayOutput }>(
+            {
+              method: "POST",
+              path: `/api/yushi/topup/pay`,
+              body: { amount: input["amount"], paymentMethod: input["paymentMethod"] },
+              successStatus: 200,
+              declaredStatuses: [400, 401, 503],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
+        redeem: (input: ServerYushiTopupRedeemInput, requestOptions?: RequestOptions) =>
+          request<{ readonly data: ServerYushiTopupRedeemOutput }>(
+            {
+              method: "POST",
+              path: `/api/yushi/topup/redeem`,
+              body: { key: input["key"] },
+              successStatus: 200,
+              declaredStatuses: [400, 401, 503],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
+      },
     },
     form: {
       list: (input?: FormListInput, requestOptions?: RequestOptions) =>
