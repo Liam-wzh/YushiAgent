@@ -1,3 +1,4 @@
+import { Markdown } from "@opencode/session-ui/markdown"
 import { useDialog } from "@opencode/ui/context/dialog"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -95,9 +96,7 @@ export function DialogYushiAnnouncements() {
                       </span>
                     </Show>
                   </div>
-                  <div dir="auto" class="whitespace-pre-wrap text-12-regular text-v2-text-text-base">
-                    {announcement.content}
-                  </div>
+                  <Markdown text={announcement.content} class="text-12-regular" />
                 </article>
               )}
             </For>

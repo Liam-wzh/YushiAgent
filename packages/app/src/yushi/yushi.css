@@ -324,6 +324,11 @@
   flex-direction: column;
 }
 
+/* Keep single newlines in existing plain-text announcements. */
+.yushi-announcement-body [data-component="markdown"] p {
+  white-space: pre-line;
+}
+
 /* Full-width segmented control for the account tab bar */
 
 .yushi-account-tabs[data-slot="segmented-control-v2"] {
