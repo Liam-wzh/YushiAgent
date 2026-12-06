@@ -1,0 +1,371 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Globalization;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Windows.Automation;
+using System.Windows.Forms;
+
+// Compiled by the Windows PowerShell runtime. Each process performs one operation.
+public static class WindowsComputer
+{
+    private const int MaxDimension = 1920;
+    private const int MaxControls = 160;
+    private const int MaxWindows = 128;
+    private const uint RootWindow = 2;
+    private const uint Mouse = 0;
+    private const uint Keyboard = 1;
+    private const uint KeyUp = 0x0002;
+    private const uint Unicode = 0x0004;
+
+    public static void Initialize()
+    {
+        // Window bounds and UI Automation bounds must use the same physical pixels on every monitor.
+        SetThreadDpiAwarenessContext(new IntPtr(-4));
+        var input = OpenInputDesktop(0, false, 1); // DESKTOP_READOBJECTS
+        if (input == IntPtr.Zero)
+            throw new InvalidOperationException("An unlocked, interactive Windows desktop is required.");
+        try
+        {
+            var name = new StringBuilder(256);
+            uint size;
+            if (!GetUserObjectInformation(input, 2, name, (uint)(name.Capacity * 2), out size) || name.ToString() != "Default")
+                throw new InvalidOperationException("An unlocked, interactive Windows desktop is required.");
+        }
+        finally { CloseDesktop(input); }
+    }
+
+    public static List<object> List()
+    {
+        var windows = new List<object>();
+        EnumWindows(delegate (IntPtr handle, IntPtr unused)
+        {
+            var window = Find(handle);
+            if (window != null) windows.Add(window.Info());
+            return windows.Count < MaxWindows;
+        }, IntPtr.Zero);
+        return windows;
+    }
+
+    public static object Snapshot(string id, bool screenshot)
+    {
+        var window = Require(id);
+        var view = new View(window.Handle);
+        bool incomplete;
+        var controls = ReadControls(window.Handle, view, out incomplete);
+        var jpeg = screenshot ? Capture(window.Handle, view) : null;
+        var result = new Dictionary<string, object>
+        {
+            { "window", window.Info() }, { "frame", view.Frame }, { "width", view.Width }, { "height", view.Height },
+            { "controls", controls }, { "controlsIncomplete", incomplete }, { "screenshotUnavailable", screenshot && jpeg == null }
+        };
+        if (jpeg != null) result.Add("jpeg", jpeg);
+        return result;
+    }
+
+    public static object Click(string id, string frame, int x, int y, bool right, bool doubleClick)
+    {
+        var window = Aim(id, frame, x, y);
+        var down = MouseInput(right ? 0x0008u : 0x0002u);
+        var up = MouseInput(right ? 0x0010u : 0x0004u);
+        return Send(window, doubleClick ? new[] { down, up, down, up } : new[] { down, up });
+    }
+
+    public static object Scroll(string id, string frame, int x, int y, int ticks)
+    {
+        var window = Aim(id, frame, x, y);
+        return Send(window, new[] { MouseInput(0x0800, unchecked((uint)(-120 * ticks))) });
+    }
+
+    public static object TypeText(string id, string text)
+    {
+        var window = Require(id);
+        var input = new List<Input>();
+        foreach (var character in text.Replace("\r\n", "\r").Replace('\n', '\r'))
+        {
+            input.Add(KeyInput(0, character, Unicode));
+            input.Add(KeyInput(0, character, Unicode | KeyUp));
+        }
+        Focus(window);
+        return Send(window, input.ToArray());
+    }
+
+    public static object Press(string id, string key, string[] modifiers)
+    {
+        var window = Require(id);
+        var input = new List<Input>();
+        var held = new List<ushort>();
+        foreach (var modifier in modifiers ?? new string[0])
+        {
+            var code = (ushort)(modifier == "Control" ? Keys.ControlKey : modifier == "Shift" ? Keys.ShiftKey : Keys.Menu);
+            if (held.Contains(code)) continue;
+            held.Add(code);
+            input.Add(KeyInput(code, 0, 0));
+        }
+        var keyName = key == "Backspace" ? "Back" : key;
+        var keyCode = keyName.Length == 1 ? (ushort)keyName[0] : (ushort)(Keys)Enum.Parse(typeof(Keys), keyName);
+        // The navigation cluster uses extended scan codes rather than the corresponding numpad keys.
+        uint flags = (keyCode >= 0x21 && keyCode <= 0x28) || keyCode == 0x2D || keyCode == 0x2E ? 1u : 0u;
+        input.Add(KeyInput(keyCode, 0, flags));
+        input.Add(KeyInput(keyCode, 0, flags | KeyUp));
+        held.Reverse();
+        foreach (var code in held) input.Add(KeyInput(code, 0, KeyUp));
+        Focus(window);
+        return Send(window, input.ToArray());
+    }
+
+    private static Window Find(IntPtr handle)
+    {
+        if (!IsWindowVisible(handle) || GetAncestor(handle, RootWindow) != handle) return null;
+        int cloaked;
+        if (DwmGetWindowAttribute(handle, 14, out cloaked, 4) == 0 && cloaked != 0) return null; // DWMWA_CLOAKED
+        var title = new StringBuilder(512);
+        if (GetWindowText(handle, title, title.Capacity) == 0) return null;
+        uint pid;
+        if (GetWindowThreadProcessId(handle, out pid) == 0) return null;
+        try
+        {
+            using (var process = Process.GetProcessById((int)pid))
+            {
+                var app = Limit(Regex.Replace(process.ProcessName.ToLowerInvariant(), "[^a-z0-9._-]", "-"), 64);
+                // The desktop app and the development Electron host display the permission prompts.
+                if (Regex.IsMatch(app, "^(?:electron|(?:yushi|opencode)(?:-(?:beta|dev))?)$")) return null;
+                var id = string.Format(CultureInfo.InvariantCulture, "win_{0}_{1}_{2:x}", app, pid, handle.ToInt64());
+                return new Window { Handle = handle, ID = id, App = app, Title = title.ToString() };
+            }
+        }
+        catch (ArgumentException) { return null; } // Window closed during enumeration.
+        catch (InvalidOperationException) { return null; }
+        catch (System.ComponentModel.Win32Exception) { return null; }
+    }
+
+    private static Window Require(string id)
+    {
+        ulong handle;
+        if (ulong.TryParse(id.Substring(id.LastIndexOf('_') + 1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out handle))
+        {
+            var window = Find(new IntPtr(unchecked((long)handle)));
+            if (window != null && window.ID == id) return window;
+        }
+        throw new InvalidOperationException("The window is unavailable. Call computer.windows.list again.");
+    }
+
+    private static List<object> ReadControls(IntPtr handle, View view, out bool incomplete)
+    {
+        var controls = new List<object>();
+        incomplete = false;
+        try
+        {
+            var walker = TreeWalker.ControlViewWalker;
+            var pending = new Stack<AutomationElement>();
+            var first = walker.GetFirstChild(AutomationElement.FromHandle(handle));
+            if (first != null) pending.Push(first);
+            for (var seen = 0; pending.Count > 0 && seen < MaxControls; seen++)
+            {
+                var element = pending.Pop();
+                var sibling = walker.GetNextSibling(element);
+                if (sibling != null) pending.Push(sibling);
+                var current = element.Current;
+                if (current.IsOffscreen) continue;
+                var child = walker.GetFirstChild(element);
+                if (child != null) pending.Push(child);
+                var rect = current.BoundingRectangle;
+                if (rect.IsEmpty || rect.Right <= view.Rect.Left || rect.Bottom <= view.Rect.Top ||
+                    rect.Left >= view.Rect.Right || rect.Top >= view.Rect.Bottom) continue;
+                var left = (int)Math.Max(0, Math.Floor((rect.Left - view.Rect.Left) * view.Scale));
+                var top = (int)Math.Max(0, Math.Floor((rect.Top - view.Rect.Top) * view.Scale));
+                var right = (int)Math.Min(view.Width, Math.Ceiling((rect.Right - view.Rect.Left) * view.Scale));
+                var bottom = (int)Math.Min(view.Height, Math.Ceiling((rect.Bottom - view.Rect.Top) * view.Scale));
+                var item = new Dictionary<string, object>
+                {
+                    { "role", current.ControlType.ProgrammaticName.Replace("ControlType.", "") },
+                    { "name", Limit(current.Name, 256) }, { "enabled", current.IsEnabled },
+                    { "bounds", new { x = left, y = top, width = right - left, height = bottom - top } }
+                };
+                object pattern;
+                if (!current.IsPassword)
+                {
+                    if (element.TryGetCurrentPattern(ValuePattern.Pattern, out pattern))
+                        item.Add("value", Limit(((ValuePattern)pattern).Current.Value, 512));
+                    else if (element.TryGetCurrentPattern(TextPattern.Pattern, out pattern))
+                        item.Add("value", Limit(((TextPattern)pattern).DocumentRange.GetText(512), 512));
+                }
+                controls.Add(item);
+            }
+            incomplete = pending.Count > 0;
+        }
+        catch (ElementNotAvailableException) { incomplete = true; }
+        catch (COMException) { incomplete = true; }
+        return controls;
+    }
+
+    private static string Capture(IntPtr handle, View view)
+    {
+        if ((long)view.Rect.Width * view.Rect.Height > 16777216) return null;
+        using (var bitmap = new Bitmap(view.Rect.Width, view.Rect.Height, PixelFormat.Format32bppRgb))
+        {
+            using (var graphics = Graphics.FromImage(bitmap))
+            {
+                var dc = graphics.GetHdc();
+                // Capture the selected window. Copying desktop pixels could include a different window over it.
+                try { if (!PrintWindow(handle, dc, 2)) return null; } // PW_RENDERFULLCONTENT
+                finally { graphics.ReleaseHdc(dc); }
+            }
+            using (var scaled = new Bitmap(bitmap, view.Width, view.Height))
+            using (var output = new MemoryStream())
+            {
+                scaled.Save(output, ImageFormat.Jpeg);
+                return Convert.ToBase64String(output.ToArray());
+            }
+        }
+    }
+
+    private static void Focus(Window window)
+    {
+        if (IsIconic(window.Handle)) throw new InvalidOperationException("Restore the target window before sending input.");
+        if (GetForegroundWindow() != window.Handle) SetForegroundWindow(window.Handle);
+        if (GetForegroundWindow() != window.Handle)
+            throw new InvalidOperationException("Windows did not give the target focus. Bring it to the foreground before trying again.");
+    }
+
+    private static Window Aim(string id, string frame, int x, int y)
+    {
+        var window = Require(id);
+        var view = new View(window.Handle);
+        view.CheckPoint(frame, x, y);
+        Focus(window);
+        view = new View(window.Handle);
+        view.CheckPoint(frame, x, y);
+        var point = new Point
+        {
+            X = view.Rect.Left + (int)((x + 0.5) * view.Rect.Width / view.Width),
+            Y = view.Rect.Top + (int)((y + 0.5) * view.Rect.Height / view.Height)
+        };
+        if (GetAncestor(WindowFromPoint(point), RootWindow) != window.Handle)
+            throw new InvalidOperationException("The point does not hit the target window. Inspect it again before sending input.");
+        Point cursor;
+        if (!SetCursorPos(point.X, point.Y) || !GetCursorPos(out cursor) || cursor.X != point.X || cursor.Y != point.Y)
+            throw new InvalidOperationException("Windows did not move the pointer to the target point.");
+        return window;
+    }
+
+    private static object Send(Window window, Input[] input)
+    {
+        if (GetAsyncKeyState((int)Keys.ShiftKey) < 0 || GetAsyncKeyState((int)Keys.ControlKey) < 0 || GetAsyncKeyState((int)Keys.Menu) < 0)
+            throw new InvalidOperationException("Release Shift, Control and Alt before sending input.");
+        if (GetForegroundWindow() != window.Handle)
+            throw new InvalidOperationException("The target lost focus before input was sent.");
+        if (SendInput((uint)input.Length, input, Marshal.SizeOf(typeof(Input))) != input.Length)
+            throw new InvalidOperationException("Windows did not accept all input. Inspect the target before trying again.");
+        return new { windowID = window.ID };
+    }
+
+    private static Input KeyInput(ushort key, ushort scan, uint flags)
+    {
+        return new Input { Type = Keyboard, Data = new InputData { Key = new KeyboardData { Key = key, Scan = scan, Flags = flags } } };
+    }
+
+    private static Input MouseInput(uint flags, uint data = 0)
+    {
+        return new Input { Type = Mouse, Data = new InputData { Mouse = new MouseData { Flags = flags, Data = data } } };
+    }
+
+    private static string Limit(string value, int length)
+    {
+        return value == null ? "" : value.Length <= length ? value : value.Substring(0, length);
+    }
+
+    private sealed class Window
+    {
+        public IntPtr Handle;
+        public string ID;
+        public string App;
+        public string Title;
+
+        public object Info()
+        {
+            return new { windowID = ID, app = App, title = Title, foreground = GetForegroundWindow() == Handle, minimized = IsIconic(Handle) };
+        }
+    }
+
+    private sealed class View
+    {
+        public readonly Rect Rect;
+        public readonly double Scale;
+        public readonly int Width;
+        public readonly int Height;
+        public readonly string Frame;
+
+        public View(IntPtr handle)
+        {
+            if (IsIconic(handle) || !GetWindowRect(handle, out Rect) || Rect.Width <= 0 || Rect.Height <= 0)
+                throw new InvalidOperationException("The target window has no visible bounds. Restore it before taking a snapshot.");
+            Scale = Math.Min(1, (double)MaxDimension / Math.Max(Rect.Width, Rect.Height));
+            Width = Math.Max(1, (int)Math.Round(Rect.Width * Scale));
+            Height = Math.Max(1, (int)Math.Round(Rect.Height * Scale));
+            Frame = string.Format(CultureInfo.InvariantCulture, "{0}x{1}", Rect.Width, Rect.Height);
+        }
+
+        public void CheckPoint(string frame, int x, int y)
+        {
+            if (frame != Frame) throw new InvalidOperationException("The window was resized. Take a new snapshot before sending input.");
+            if (x < 0 || y < 0 || x >= Width || y >= Height)
+                throw new InvalidOperationException("The point is outside the snapshot bounds.");
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Rect
+    {
+        public int Left, Top, Right, Bottom;
+        public int Width { get { return Right - Left; } }
+        public int Height { get { return Bottom - Top; } }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Point { public int X, Y; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Input { public uint Type; public InputData Data; }
+
+    [StructLayout(LayoutKind.Explicit)]
+    private struct InputData
+    {
+        [FieldOffset(0)] public KeyboardData Key;
+        [FieldOffset(0)] public MouseData Mouse;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct KeyboardData { public ushort Key, Scan; public uint Flags, Time; public IntPtr Extra; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MouseData { public int X, Y; public uint Data, Flags, Time; public IntPtr Extra; }
+
+    private delegate bool WindowCallback(IntPtr handle, IntPtr parameter);
+
+    [DllImport("user32.dll")] private static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("user32.dll")] private static extern IntPtr OpenInputDesktop(uint flags, bool inherit, uint access);
+    [DllImport("user32.dll")] private static extern bool CloseDesktop(IntPtr desktop);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool GetUserObjectInformation(IntPtr handle, int index, StringBuilder value, uint capacity, out uint size);
+    [DllImport("user32.dll")] private static extern bool EnumWindows(WindowCallback callback, IntPtr parameter);
+    [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr handle);
+    [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr handle);
+    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr handle, int attribute, out int value, int size);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr handle, StringBuilder text, int capacity);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr handle, out uint pid);
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr handle, out Rect rect);
+    [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr handle, uint flags);
+    [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr handle);
+    [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] private static extern bool GetCursorPos(out Point point);
+    [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
+    [DllImport("user32.dll")] private static extern uint SendInput(uint count, Input[] input, int size);
+    [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr handle, IntPtr dc, uint flags);
+}

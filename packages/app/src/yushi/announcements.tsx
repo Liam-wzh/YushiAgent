@@ -1,6 +1,6 @@
 import { Markdown } from "@opencode/session-ui/markdown"
 import { useDialog } from "@opencode/ui/context/dialog"
-import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
+import { Dialog, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Icon } from "@opencode/ui/icon"
 import { For, onMount, Show } from "solid-js"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -73,7 +73,14 @@ export function DialogYushiAnnouncements() {
           description={language.t("yushi.announcements.description")}
         />
       </DialogHeader>
-      <DialogBody class="yushi-announcement-body">
+      <div
+        class="yushi-announcement-body"
+        data-scrollable
+        role="region"
+        aria-label={language.t("yushi.announcements.title")}
+        tabIndex={-1}
+        autofocus
+      >
         <Show
           when={yushi.announcements().length > 0}
           fallback={
@@ -102,7 +109,7 @@ export function DialogYushiAnnouncements() {
             </For>
           </div>
         </Show>
-      </DialogBody>
+      </div>
     </Dialog>
   )
 }

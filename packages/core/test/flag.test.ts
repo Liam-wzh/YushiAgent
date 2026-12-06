@@ -30,10 +30,14 @@ const document = (experimental?: ConstructorParameters<typeof ConfigExperimental
     info: new Info(experimental === undefined ? {} : { experimental: new ConfigExperimental.Info(experimental) }),
   })
 
-// todo is opt-in only, so the build defaults and both wildcards leave it off.
-const every = (state: Flag.State, local: Flag.State = { enabled: false, source: "default" }): Record<Flag.Key, Flag.State> => ({
+// Opt-in-only flags stay off with build defaults and both wildcards.
+const every = (
+  state: Flag.State,
+  local: Flag.State = { enabled: false, source: "default" },
+): Record<Flag.Key, Flag.State> => ({
   ...Record.map(ConfigFlag.registry, () => state),
   todo: { enabled: false, source: "default" },
+  computer_use: { enabled: false, source: "default" },
   opencode_api: local,
   google_ai_plan: local,
 })
@@ -50,17 +54,34 @@ describe("Flag.resolve", () => {
     )
   })
 
-  test.each(["todo"] as const)("%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s", (key) => {
-    expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
+  test.each(["todo", "computer_use"] as const)(
+    "%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s",
+    (key) => {
+      expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
+        enabled: false,
+        source: "default",
+      })
+      expect(Flag.resolve({ entries: [], channel: "latest", overrides: key })[key]).toEqual({
+        enabled: true,
+        source: "env",
+      })
+      expect(Flag.resolve({ entries: [document({ [key]: true })], channel: "latest" })[key]).toEqual({
+        enabled: true,
+        source: "config",
+      })
+    },
+  )
+
+  test("inherits the Computer Use default through unrelated project experiments", () => {
+    const global = document({ computer_use: true })
+    const project = document({ todo: true })
+
+    expect(Flag.resolve({ entries: [global, project], channel: "latest" }).computer_use).toEqual({
+      enabled: true,
+      source: "config",
+    })
+    expect(Flag.resolve({ entries: [global, document({ computer_use: false })], channel: "dev" }).computer_use).toEqual({
       enabled: false,
-      source: "default",
-    })
-    expect(Flag.resolve({ entries: [], channel: "latest", overrides: key })[key]).toEqual({
-      enabled: true,
-      source: "env",
-    })
-    expect(Flag.resolve({ entries: [document({ [key]: true })], channel: "latest" })[key]).toEqual({
-      enabled: true,
       source: "config",
     })
   })

@@ -78,6 +78,7 @@ import { GrepTool } from "../tool/plugin/grep.js"
 import { ImageGenerateTool } from "../tool/plugin/image-generate.js"
 import { VideoGenerateTool } from "../tool/plugin/video-generate.js"
 import { CdTool } from "../tool/plugin/cd.js"
+import { ComputerUse } from "../tool/plugin/computer-use.js"
 import { MachineTools } from "../tool/plugin/machine.js"
 import { McpEventTools } from "../tool/plugin/mcp-events.js"
 import { McpResourceTools } from "../tool/plugin/mcp-resource.js"
@@ -236,6 +237,7 @@ const pre = [
   AutomationTools.Plugin,
   CancelTool.Plugin,
   CdTool.Plugin,
+  ComputerUse.Plugin,
   MachineTools.Plugin,
   SessionInterruptTool.Plugin,
   SessionSearchTools.Plugin,

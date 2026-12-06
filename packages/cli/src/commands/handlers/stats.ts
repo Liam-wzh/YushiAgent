@@ -191,8 +191,7 @@ function renderActivity(
 }
 
 function renderCost(stats: SessionStatsInfo) {
-  const input = stats.tokens.input + stats.tokens.cache.read + stats.tokens.cache.write
-  const cached = input === 0 ? 0 : (stats.tokens.cache.read / input) * 100
+  const cached = (TokenUsage.cachedInputRatio(stats.tokens) ?? 0) * 100
   return [
     "COST & TOKENS",
     row("cost", `$${stats.cost.toFixed(2)}`),

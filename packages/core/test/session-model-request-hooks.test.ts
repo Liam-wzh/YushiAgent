@@ -16,8 +16,9 @@ import { SessionModelTransport } from "@opencode/core/session/model-transport"
 import { SessionRunnerModel } from "@opencode/core/session/runner/model"
 import { SessionUsage } from "@opencode/core/session/usage"
 import { Yushi } from "@opencode/core/yushi"
+import { httpFetch } from "@opencode/util/effect/app-node-platform"
 import { LayerNode } from "@opencode/util/effect/layer-node"
-import { DateTime, Effect, Fiber, Stream } from "effect"
+import { DateTime, Effect, Fiber, Layer, Stream } from "effect"
 import { FetchHttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { TestClock } from "effect/testing"
 import { testEffect } from "./lib/effect"
@@ -129,8 +130,12 @@ describe("SessionModelRequest HTTP hooks", () => {
   it.effect("records the Yushi charge for each request, falling back to the relay catalog when no log matches", () =>
     Effect.gen(function* () {
       const logged = new Map([
-        ["reply", 120_000],
-        ["title", 0],
+        ["reply", { quota: 120_000, other: JSON.stringify({ billing_source: "wallet" }) }],
+        ["title", { quota: 500, other: JSON.stringify({ billing_source: "subscription", subscription_consumed: 0 }) }],
+        [
+          "generate",
+          { quota: 120_000, other: JSON.stringify({ billing_source: "subscription", subscription_consumed: 95_000 }) },
+        ],
       ])
       const lookups: string[] = []
       const fetchLogs = Object.assign(
@@ -141,15 +146,15 @@ describe("SessionModelRequest HTTP hooks", () => {
           expect(url.searchParams.get("type")).toBe("2")
           const id = url.searchParams.get("request_id") ?? ""
           lookups.push(id)
-          const quota = logged.get(id)
-          const log =
-            quota === undefined ? { request_id: "different-request", quota: 900_000 } : { request_id: id, quota }
+          const charge = logged.get(id)
+          const log = charge ? { request_id: id, ...charge } : { request_id: "different-request", quota: 900_000 }
           return Response.json({ success: true, data: { items: [{ ...log, type: 2 }] } })
         },
         { preconnect: fetch.preconnect },
       )
       const yushi = LayerNode.compile(Yushi.node, {
         replacements: [
+          httpFetch.replace(Layer.succeed(FetchHttpClient.Fetch, fetchLogs)),
           KV.node.mock({
             get: () =>
               Effect.succeed({ accessToken: "test-access-token", accessExpiresAt: 4e9, userId: 7, quotaPerUnit: 1_000_000 }),
@@ -159,7 +164,6 @@ describe("SessionModelRequest HTTP hooks", () => {
       const requests = yield* SessionModelRequest.Service.pipe(
         Effect.provide(SessionModelRequest.layer),
         Effect.provide(yushi),
-        Effect.provideService(FetchHttpClient.Fetch, fetchLogs),
       )
       const input = {
         session,
@@ -174,6 +178,7 @@ describe("SessionModelRequest HTTP hooks", () => {
       }
       const primary = yield* requests.primary(input)
       const title = yield* requests.title(input)
+      const generate = yield* requests.generate(input)
       const send = (prepared: SessionModelRequest.Prepared, id: string) => {
         if (!prepared.options.http) throw new Error("Expected relay billing middleware")
         return prepared.options.http(HttpClientRequest.post(`${Yushi.BASE_URL}/v1/chat/completions`), (request) =>
@@ -194,14 +199,16 @@ describe("SessionModelRequest HTTP hooks", () => {
 
       yield* send(primary, "reply")
       yield* send(title, "title")
+      yield* send(generate, "generate")
       expect((yield* record(title)).cost).toBe(Money.USD.zero)
       expect((yield* record(primary)).cost).toBe(Money.USD.make(0.12))
+      expect((yield* record(generate)).cost).toBe(Money.USD.make(0.095))
 
       yield* send(primary, "missing")
       const fallback = yield* record(primary).pipe(Effect.forkChild({ startImmediately: true }))
       yield* TestClock.adjust("200 millis")
       expect((yield* Fiber.join(fallback)).cost).toBe(Money.USD.make(0.25))
-      expect(lookups).toEqual(["title", "reply", "missing", "missing"])
+      expect(lookups).toEqual(["title", "reply", "generate", "missing", "missing"])
     }).pipe(Effect.provideService(SessionModelTransport.Service, transport)),
   )
 

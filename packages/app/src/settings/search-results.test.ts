@@ -19,6 +19,7 @@ function index(input: Partial<Parameters<typeof settingsSearchIndex>[0]> = {}) {
     selected: "local",
     desktop: false,
     linux: false,
+    windows: false,
     browser: false,
     mobile: false,
     translate: (key) => strings.get(key) ?? key,
@@ -60,10 +61,33 @@ describe("settings search index", () => {
     expect(targets({ desktop: true })).toContain("settings-zoom")
     expect(targets({ desktop: true })).not.toContain("settings-smooth-scrolling")
     expect(targets({ desktop: true, linux: true })).toContain("settings-smooth-scrolling")
+    expect(targets({ desktop: true, linux: true })).not.toContain("settings-computer-use")
+    expect(targets({ desktop: true, windows: true })).toContain("settings-computer-use")
     expect(targets({ browser: true })).not.toContain("settings-experimental-browser")
     expect(targets({})).not.toContain("settings-show-project-icon")
     expect(targets({})).not.toContain("settings-mobile-titlebar-bottom")
     expect(targets({ mobile: true })).toContain("settings-mobile-titlebar-bottom")
+  })
+
+  test.each([
+    ["zh", "电脑操作"],
+    ["zht", "電腦操作"],
+  ] as const)("finds the %s Computer Use setting by its Chinese and English names", async (locale, title) => {
+    const { dict } = locale === "zh" ? await import("../runtime/i18n/zh") : await import("../runtime/i18n/zht")
+    const translated = new Map(Object.entries(dict))
+
+    const items = index({
+      desktop: true,
+      windows: true,
+      translate: (key) => translated.get(key) ?? strings.get(key) ?? key,
+    })
+
+    for (const query of [title, "Computer Use", "桌面控制"]) {
+      expect(rankSettings(query, items)[0]).toMatchObject({
+        title,
+        view: { tab: "experimental", target: "settings-computer-use" },
+      })
+    }
   })
 
   test("uses section labels and stable identities independent of translated text", () => {

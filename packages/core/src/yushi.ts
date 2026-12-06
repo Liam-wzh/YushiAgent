@@ -5,6 +5,7 @@ import type { HttpMiddleware } from "@opencode/ai/internal"
 import { Money } from "@opencode/schema/money"
 import { SessionEvent } from "@opencode/schema/session-event"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { httpFetch } from "@opencode/util/effect/app-node-platform"
 import { Context, Duration, Effect, Layer, Option, Schema, Semaphore, Stream } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Bus } from "./bus.js"
@@ -29,10 +30,19 @@ const decodeConsumptionLog = Schema.decodeUnknownEffect(
           type: Schema.Int,
           request_id: Schema.optionalKey(Schema.String),
           quota: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+          other: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
       ),
     }),
   }),
+)
+const decodeSubscriptionCharge = Schema.decodeUnknownOption(
+  Schema.fromJsonString(
+    Schema.Struct({
+      billing_source: Schema.Literal("subscription"),
+      subscription_consumed: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+    }),
+  ),
 )
 
 const EXCLUDED_GROUPS = new Set(["生图", "视频"])
@@ -609,7 +619,11 @@ const layer = Layer.effect(
       if (out.nextState !== current && state === current) yield* persist(out.nextState)
       const page = yield* decodeConsumptionLog(out.json)
       // Check the ID even if the server accepted the filter; a recent charge might belong to another session.
-      return page.data.items.find((log) => log.type === CONSUMPTION_LOG_TYPE && log.request_id === requestID)?.quota
+      const log = page.data.items.find((log) => log.type === CONSUMPTION_LOG_TYPE && log.request_id === requestID)
+      if (!log) return
+      // New API's usage log shows the subscription debit when available and the wallet quota otherwise.
+      const subscription = Option.getOrUndefined(decodeSubscriptionCharge(log.other))
+      return subscription?.subscription_consumed ?? log.quota
     })
 
     const syncEffect = (options?: { readonly full?: boolean }) =>
@@ -847,5 +861,5 @@ const layer = Layer.effect(
 export const node = makeGlobalNode({
   service: Service,
   layer,
-  deps: [KV.node, Bus.node],
+  deps: [KV.node, Bus.node, httpFetch],
 })

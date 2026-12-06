@@ -127,6 +127,9 @@ export const Patch = Schema.Struct({
       model: Schema.NullOr(ConfigModel.Short).pipe(optional),
     }).pipe(optional),
   }).pipe(optional),
+  experimental: Schema.Struct({
+    computer_use: Schema.Boolean.pipe(optional),
+  }).pipe(optional),
 }).annotate({ identifier: "Config.Patch" })
 export interface Patch extends Schema.Schema.Type<typeof Patch> {}
 

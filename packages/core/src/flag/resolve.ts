@@ -28,6 +28,7 @@ const onByDefault = (channel: string) => channel === "local" || channel === "dev
  * block, then on for local and dev builds. `all_flags: false` falls through rather than turning flags off.
  * Opt-in-only flags skip both wildcards and default to off on every channel. Local-only flags are off outside local and
  * dev builds, whatever the environment or config say.
+ * Computer Use inherits the desktop-wide setting unless a later document explicitly overrides that key.
  * A remote kill switch belongs above `OPENCODE_FLAGS` here.
  */
 export function resolve(input: {
@@ -46,6 +47,9 @@ export function resolve(input: {
   const experimental = input.entries.findLast(
     (entry): entry is Document => entry.type === "document" && entry.info.experimental !== undefined,
   )?.info.experimental
+  const computerUse = input.entries.findLast(
+    (entry): entry is Document => entry.type === "document" && entry.info.experimental?.computer_use !== undefined,
+  )?.info.experimental?.computer_use
   const allFlags =
     input.entries.findLast(
       (entry): entry is Document => entry.type === "document" && entry.info.experimental?.all_flags !== undefined,
@@ -54,7 +58,8 @@ export function resolve(input: {
     if (ConfigFlag.localOnly.has(key) && !onByDefault(input.channel)) return { enabled: false, source: "default" }
     const optInOnly = ConfigFlag.optInOnly.has(key)
     const override = env.get(key) ?? (all && !optInOnly ? true : undefined)
-    const configured = experimental?.[key] ?? (allFlags && !optInOnly ? true : undefined)
+    const configured =
+      (key === "computer_use" ? computerUse : experimental?.[key]) ?? (allFlags && !optInOnly ? true : undefined)
     const [enabled, source]: [boolean, State["source"]] =
       override !== undefined
         ? [override, "env"]

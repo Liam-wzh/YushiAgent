@@ -8682,6 +8682,518 @@
         }
       }
     },
+    "/api/yushi/status": {
+      "get": {
+        "tags": ["yushi"],
+        "operationId": "yushi.status",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.Status"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the current Yushi relay authentication state, live balance, and synced model groups.",
+        "summary": "Get Yushi account status"
+      }
+    },
+    "/api/yushi/login": {
+      "post": {
+        "tags": ["yushi"],
+        "operationId": "yushi.login",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.Status"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Authenticate against aixyushi.com, provision hidden group API keys, and sync available models.",
+        "summary": "Sign in to Yushi relay",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Yushi.LoginInput"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/yushi/logout": {
+      "post": {
+        "tags": ["yushi"],
+        "operationId": "yushi.logout",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.Status"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Clear stored Yushi relay credentials and remove synced models.",
+        "summary": "Sign out of Yushi relay"
+      }
+    },
+    "/api/yushi/sync": {
+      "post": {
+        "tags": ["yushi"],
+        "operationId": "yushi.sync",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.Status"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Refresh Yushi balance, or perform a full group token and model catalog sync.",
+        "summary": "Sync Yushi balance and models",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Yushi.SyncInput"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/yushi/topup/info": {
+      "get": {
+        "tags": ["yushi"],
+        "operationId": "yushi.topup.info",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.TopupInfo"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return available online payment methods, preset amounts, and redemption status.",
+        "summary": "Get Yushi topup options"
+      }
+    },
+    "/api/yushi/topup/amount": {
+      "post": {
+        "tags": ["yushi"],
+        "operationId": "yushi.topup.amount",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.AmountResult"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Calculate actual CNY payable amount for a requested topup quota unit.",
+        "summary": "Calculate payable topup amount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Yushi.AmountInput"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/yushi/topup/pay": {
+      "post": {
+        "tags": ["yushi"],
+        "operationId": "yushi.topup.pay",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.PayResult"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Create an online topup order on aixyushi.com and return the direct checkout URL.",
+        "summary": "Create online topup checkout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Yushi.PayInput"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/yushi/topup/redeem": {
+      "post": {
+        "tags": ["yushi"],
+        "operationId": "yushi.topup.redeem",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Yushi.RedeemResult"
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Redeem a Yushi redemption code and return updated account balance.",
+        "summary": "Redeem topup code",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Yushi.RedeemInput"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/form": {
       "get": {
         "tags": ["form"],
@@ -10583,6 +11095,7 @@
                     "provider.updated",
                     "model.updated",
                     "agent.updated",
+                    "yushi.updated",
                     "session.created",
                     "session.agent.selected",
                     "session.model.selected",
@@ -10697,6 +11210,7 @@
                           "provider.updated",
                           "model.updated",
                           "agent.updated",
+                          "yushi.updated",
                           "session.created",
                           "session.agent.selected",
                           "session.model.selected",
@@ -20080,6 +20594,9 @@
               "todo": {
                 "type": "boolean"
               },
+              "computer_use": {
+                "type": "boolean"
+              },
               "media_blob": {
                 "type": "boolean"
               },
@@ -20608,6 +21125,15 @@
                   }
                 },
                 "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "experimental": {
+            "type": "object",
+            "properties": {
+              "computer_use": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -29397,6 +29923,9 @@
             "$ref": "#/components/schemas/agent.updated"
           },
           {
+            "$ref": "#/components/schemas/yushi.updated"
+          },
+          {
             "$ref": "#/components/schemas/session.created"
           },
           {
@@ -30238,6 +30767,472 @@
           }
         },
         "required": ["_tag", "name", "data"],
+        "additionalProperties": false
+      },
+      "Yushi.AmountInput": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          }
+        },
+        "required": ["amount"],
+        "additionalProperties": false
+      },
+      "Yushi.AmountResult": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "payable": {
+            "type": "string"
+          }
+        },
+        "required": ["amount", "payable"],
+        "additionalProperties": false
+      },
+      "Yushi.Announcement": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "publishDate": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "content", "publishDate", "type"],
+        "additionalProperties": false
+      },
+      "Yushi.GroupSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "modelCount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          }
+        },
+        "required": ["id", "name", "description", "ratio", "modelCount"],
+        "additionalProperties": false
+      },
+      "Yushi.LoginInput": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["username", "password"],
+        "additionalProperties": false
+      },
+      "Yushi.PayInput": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "paymentMethod": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["amount", "paymentMethod"],
+        "additionalProperties": false
+      },
+      "Yushi.PayMethod": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        },
+        "required": ["name", "type", "color"],
+        "additionalProperties": false
+      },
+      "Yushi.PayResult": {
+        "type": "object",
+        "properties": {
+          "checkoutURL": {
+            "type": "string"
+          },
+          "orderNo": {
+            "type": "string"
+          },
+          "money": {
+            "type": "string"
+          }
+        },
+        "required": ["checkoutURL", "orderNo", "money"],
+        "additionalProperties": false
+      },
+      "Yushi.RedeemInput": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["key"],
+        "additionalProperties": false
+      },
+      "Yushi.RedeemResult": {
+        "type": "object",
+        "properties": {
+          "addedQuota": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "addedCNY": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/Yushi.Status"
+          }
+        },
+        "required": ["addedQuota", "addedCNY", "status"],
+        "additionalProperties": false
+      },
+      "Yushi.Status": {
+        "type": "object",
+        "properties": {
+          "authenticated": {
+            "type": "boolean"
+          },
+          "baseURL": {
+            "type": "string"
+          },
+          "systemName": {
+            "type": "string"
+          },
+          "quotaPerUnit": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Yushi.User"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Yushi.GroupSummary"
+            }
+          },
+          "totalModels": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "announcements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Yushi.Announcement"
+            }
+          },
+          "syncedAt": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "authenticated",
+          "baseURL",
+          "systemName",
+          "quotaPerUnit",
+          "user",
+          "groups",
+          "totalModels",
+          "announcements",
+          "syncedAt"
+        ],
+        "additionalProperties": false
+      },
+      "Yushi.SyncInput": {
+        "type": "object",
+        "properties": {
+          "full": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Yushi.TopupInfo": {
+        "type": "object",
+        "properties": {
+          "enableOnlineTopup": {
+            "type": "boolean"
+          },
+          "enableRedemption": {
+            "type": "boolean"
+          },
+          "minTopup": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "amountOptions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "enum": ["Infinity", "-Infinity", "NaN"]
+                }
+              ]
+            }
+          },
+          "payMethods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Yushi.PayMethod"
+            }
+          },
+          "discount": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "enum": ["Infinity", "-Infinity", "NaN"]
+                }
+              ]
+            }
+          },
+          "topupLink": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "enableOnlineTopup",
+          "enableRedemption",
+          "minTopup",
+          "amountOptions",
+          "payMethods",
+          "discount",
+          "topupLink"
+        ],
+        "additionalProperties": false
+      },
+      "Yushi.User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "username": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "quota": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "usedQuota": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "balanceCNY": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "usedCNY": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": ["Infinity", "-Infinity", "NaN"]
+              }
+            ]
+          },
+          "affCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "displayName",
+          "email",
+          "group",
+          "quota",
+          "usedQuota",
+          "balanceCNY",
+          "usedCNY",
+          "affCode"
+        ],
         "additionalProperties": false
       },
       "agent.updated": {
@@ -35183,6 +36178,64 @@
         },
         "required": ["id", "created", "type", "data"],
         "additionalProperties": false
+      },
+      "yushi.updated": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Event.ID"
+          },
+          "created": {
+            "type": "number"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["yushi.updated"]
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location.Ref"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "authenticated": {
+                "type": "boolean"
+              },
+              "balanceCNY": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "enum": ["NaN", "Infinity", "-Infinity"]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "enum": ["NaN", "Infinity", "-Infinity"]
+                  }
+                ]
+              }
+            },
+            "required": ["authenticated", "balanceCNY", "revision"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "created", "type", "data"],
+        "additionalProperties": false
       }
     },
     "securitySchemes": {}
@@ -35240,6 +36293,9 @@
     {
       "name": "project",
       "description": "Project routes."
+    },
+    {
+      "name": "yushi"
     },
     {
       "name": "form",

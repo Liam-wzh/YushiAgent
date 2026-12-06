@@ -318,10 +318,21 @@
 }
 
 .yushi-announcement-body {
+  flex: 1;
+  align-self: stretch;
+  min-height: 0;
   overflow-y: auto;
   padding: 0 16px 16px;
-  display: flex;
-  flex-direction: column;
+}
+
+.yushi-announcement-body:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .yushi-announcement-body:not(:hover)::-webkit-scrollbar-thumb {
+    background-color: var(--v2-border-border-muted);
+  }
 }
 
 /* Keep single newlines in existing plain-text announcements. */

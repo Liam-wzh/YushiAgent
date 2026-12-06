@@ -2,7 +2,7 @@ export * as SessionRunnerLLM from "./llm.js"
 
 import { Message } from "@opencode/ai/effect"
 import { and, desc, eq, inArray, sql } from "drizzle-orm"
-import { Cause, Effect, Exit, FiberMap, Layer } from "effect"
+import { Cause, Effect, Exit, FiberMap, Layer, Struct } from "effect"
 import { Database } from "../../database/database.js"
 import { Bus } from "../../bus.js"
 import { CodeModeAgents } from "../../codemode/agents.js"
@@ -299,12 +299,7 @@ const layer = Layer.effect(
             // The hook event holds every message from before images are bounded, screenshots included, and is a separate
             // copy once a plugin hook has rewritten it. The step and its tool callbacks live as long as the slowest tool,
             // so they keep only what they use.
-            Effect.map((prepared) => ({
-              request: prepared.request,
-              options: prepared.options,
-              retry: prepared.retry,
-              executeTool: prepared.executeTool,
-            })),
+            Effect.map((prepared) => Struct.omit(prepared, ["event"])),
           )
         const activeCwd = yield* cwd.current(sessionID)
         const endsTurnTool =

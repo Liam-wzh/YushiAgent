@@ -7,6 +7,7 @@ import { useI18n } from "@opencode/ui/context/i18n"
 import { lastAssistantWithUsage } from "@opencode/client/solid"
 import { usePlugin, type MountedSession } from "@opencode/plugin/gui"
 import { catalogModel, syncCatalog } from "./catalog"
+import { createSessionCostFormatter, formatCacheHitRate } from "./format"
 
 export function SessionContextUsage(props: {
   session: MountedSession
@@ -32,14 +33,7 @@ export function SessionContextUsage(props: {
     props.session.id ? props.session.server.data.session.message.list(props.session.id) : [],
   )
 
-  const cny = createMemo(
-    () =>
-      new Intl.NumberFormat(i18n.locale(), {
-        style: "currency",
-        currency: "CNY",
-        currencyDisplay: "narrowSymbol",
-      }),
-  )
+  const formatCost = createMemo(() => createSessionCostFormatter(i18n.locale()))
 
   const info = createMemo(() =>
     props.session.id ? props.session.server.data.session.get(props.session.id) : undefined,
@@ -74,7 +68,7 @@ export function SessionContextUsage(props: {
   // A root session's cost includes its subagent sessions, as in the TUI.
   const spent = createMemo(() => (props.session.id ? props.session.server.data.session.cost(props.session.id) : 0))
 
-  const cost = createMemo(() => cny().format(spent()))
+  const cost = createMemo(() => formatCost()(spent()))
 
   const showCost = createMemo(() => {
     if (spent() > 0) return true
@@ -125,7 +119,7 @@ export function SessionContextUsage(props: {
   const menuRow = (name: JSX.Element, value: JSX.Element) => (
     <div class="flex h-7 min-w-0 items-center gap-4 px-3 text-[13px] font-[440] leading-[var(--line-height-compact)] tracking-[-0.04px]">
       <span class="shrink-0 text-v2-text-text-muted">{name}</span>
-      <span class="ml-auto min-w-0 truncate text-right tabular-nums text-v2-text-text-base">{value}</span>
+      <span class="ms-auto min-w-0 truncate text-end tabular-nums text-v2-text-text-base">{value}</span>
     </div>
   )
 
@@ -155,6 +149,7 @@ export function SessionContextUsage(props: {
           {menuRow(ctx.t("usage.tokens"), context()?.total.toLocaleString(i18n.locale()) ?? "0")}
           <Show when={showCost()}>{menuRow(ctx.t("usage.cost"), cost())}</Show>
           {menuRow(ctx.t("usage.usage"), `${context()?.usage ?? 0}%`)}
+          {menuRow(ctx.t("usage.cacheHitRate"), <bdi>{formatCacheHitRate(info()?.tokens, i18n.locale())}</bdi>)}
           <Menu.Separator />
           <Menu.Item onSelect={viewContext}>{ctx.t("usage.view")}</Menu.Item>
         </Menu.Content>

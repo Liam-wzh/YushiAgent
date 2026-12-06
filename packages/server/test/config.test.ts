@@ -99,6 +99,50 @@ it.live("updates the global shell without replacing unrelated JSONC", () =>
   }),
 )
 
+it.live("toggles Computer Use while preserving sibling experiments and JSONC comments", () =>
+  Effect.gen(function* () {
+    const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-config-computer-use-")))
+    const global = path.join(tmp.path, "global")
+    const config = path.join(global, "opencode.jsonc")
+    yield* Effect.promise(() => fs.mkdir(global, { recursive: true }))
+    yield* Effect.promise(() =>
+      fs.writeFile(
+        config,
+        `{
+  "experimental": {
+    // keep this experiment
+    "todo": true
+  }
+}
+`,
+      ),
+    )
+    const server = yield* startServer(global)
+
+    for (const enabled of [true, false]) {
+      const response = yield* Effect.promise(() =>
+        fetch(new URL("/api/experimental/config", server.base), {
+          method: "PATCH",
+          headers: { ...server.headers, "content-type": "application/json" },
+          body: JSON.stringify({ experimental: { computer_use: enabled } }),
+        }),
+      )
+      expect(response.status).toBe(204)
+
+      const flags = yield* Effect.promise(() =>
+        fetch(new URL("/api/experimental/flag", server.base), { headers: server.headers }),
+      )
+      expect(flags.status).toBe(200)
+      expect(yield* Effect.promise(() => flags.json())).toMatchObject({ data: { computer_use: enabled } })
+    }
+
+    const text = yield* Effect.promise(() => fs.readFile(config, "utf8"))
+    expect(text).toContain("// keep this experiment")
+    expect(text).toContain('"todo": true')
+    expect(text).toContain('"computer_use": false')
+  }),
+)
+
 it.live("updates and clears the global title agent model without replacing unrelated JSONC", () =>
   Effect.gen(function* () {
     const tmp = yield* Effect.acquireDisposable(Effect.promise(() => tmpdir("opencode-config-title-model-")))

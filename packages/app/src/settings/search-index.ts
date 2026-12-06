@@ -23,6 +23,7 @@ export function settingsSearchIndex(input: {
   selected?: string
   desktop: boolean
   linux: boolean
+  windows: boolean
   browser: boolean
   mobile: boolean
   translate: ReturnType<typeof useLanguage>["t"]
@@ -96,6 +97,8 @@ export function settingsSearchIndex(input: {
     if (entry.available === "desktop" && !input.desktop) return
 
     if (entry.available === "linux" && !input.linux) return
+
+    if (entry.available === "windows" && !input.windows) return
 
     if (entry.available === "browser" && !input.browser) return
 

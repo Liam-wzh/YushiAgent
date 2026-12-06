@@ -15,7 +15,7 @@ import { lastAssistantWithUsage } from "@opencode/client/solid"
 import { createKeyed, usePlugin, type MountedSession } from "@opencode/plugin/gui"
 import { catalogModel, syncCatalog } from "./catalog"
 import { fetchSessionExport, sessionExportFilename } from "./export"
-import { createSessionContextFormatter } from "./format"
+import { createSessionContextFormatter, createSessionCostFormatter, formatCacheHitRate } from "./format"
 import {
   createContextScrollState,
   createSessionExportState,
@@ -106,14 +106,7 @@ export default function SessionContextTab(props: { session: MountedSession }) {
     { equals: same },
   )
 
-  const cny = createMemo(
-    () =>
-      new Intl.NumberFormat(i18n.locale(), {
-        style: "currency",
-        currency: "CNY",
-        currencyDisplay: "narrowSymbol",
-      }),
-  )
+  const formatCost = createMemo(() => createSessionCostFormatter(i18n.locale()))
 
   // Same step as the TUI and the header button: after the last completed compaction and before an undo boundary.
   const context = createMemo(() => {
@@ -153,7 +146,7 @@ export default function SessionContextTab(props: { session: MountedSession }) {
       if (ref?.providerID === "opencode-go") return
     }
 
-    return cny().format(spent)
+    return formatCost()(spent)
   })
 
   const counts = createMemo(() => {
@@ -200,6 +193,7 @@ export default function SessionContextTab(props: { session: MountedSession }) {
       value: () =>
         `${formatter().number(context()?.tokens.cache.read)} / ${formatter().number(context()?.tokens.cache.write)}`,
     },
+    { label: "stats.cacheHitRate", value: () => <bdi>{formatCacheHitRate(info()?.tokens, i18n.locale())}</bdi> },
     { label: "stats.userMessages", value: () => counts().user.toLocaleString(i18n.locale()) },
     { label: "stats.assistantMessages", value: () => counts().assistant.toLocaleString(i18n.locale()) },
     { label: "stats.totalCost", value: cost },

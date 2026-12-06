@@ -38,9 +38,14 @@ import { Plugin } from "@opencode/core/plugin"
 import { PluginHooks } from "@opencode/core/plugin/hooks"
 import { OptimizePlugin } from "@opencode/core/plugin/optimize"
 import { IdentityPlugin } from "@opencode/core/plugin/identity"
+import { KV } from "@opencode/core/kv"
+import { Yushi } from "@opencode/core/yushi"
+import { Money } from "@opencode/schema/money"
+import { httpFetch } from "@opencode/util/effect/app-node-platform"
 import { describe, expect } from "bun:test"
 import { eq } from "drizzle-orm"
 import { Effect, Layer, Option, Tracer } from "effect"
+import { FetchHttpClient } from "effect/http"
 import path from "node:path"
 import { testEffect } from "./lib/effect"
 import { LocationServiceMap } from "@opencode/core/location-service-map"
@@ -100,7 +105,7 @@ const promptModels = Layer.mock(Model.Service, {
   default: () => Effect.undefined,
   small: () => Effect.undefined,
 })
-const runnerLayer = (aiClient: Layer.Layer<AI.Service>) =>
+const runnerLayer = (aiClient: Layer.Layer<AI.Service>, replacements: LayerNode.Replacements) =>
   AppNodeBuilder.build(SessionRunnerLLM.node, [
     Snapshot.node.replace(Snapshot.noopLayer),
     LayerNodePlatform.aiClient.replace(aiClient),
@@ -115,8 +120,9 @@ const runnerLayer = (aiClient: Layer.Layer<AI.Service>) =>
     Permission.node.replace(permission),
     PluginSupervisor.node.replace(Layer.empty),
     Plugin.node.replace(Layer.mock(Plugin.Service, { awaitActivation: Effect.void })),
+    ...replacements,
   ])
-const execution = (aiClient: Layer.Layer<AI.Service>) =>
+const execution = (aiClient: Layer.Layer<AI.Service>, replacements: LayerNode.Replacements) =>
   Layer.effect(
     SessionExecution.Service,
     Effect.gen(function* () {
@@ -134,8 +140,8 @@ const execution = (aiClient: Layer.Layer<AI.Service>) =>
         awaitIdle: coordinator.awaitIdle,
       })
     }),
-  ).pipe(Layer.provide(runnerLayer(aiClient)), Layer.orDie)
-const testLayer = (aiClient: Layer.Layer<AI.Service>) =>
+  ).pipe(Layer.provide(runnerLayer(aiClient, replacements)), Layer.orDie)
+const testLayer = (aiClient: Layer.Layer<AI.Service>, replacements: LayerNode.Replacements = []) =>
   AppNodeBuilder.build(
     LayerNode.group([
       Database.node,
@@ -172,7 +178,8 @@ const testLayer = (aiClient: Layer.Layer<AI.Service>) =>
       Snapshot.node.replace(Snapshot.noopLayer),
       PluginSupervisor.node.replace(Layer.empty),
       Plugin.node.replace(Layer.mock(Plugin.Service, { awaitActivation: Effect.void })),
-      SessionExecution.node.replace(execution(aiClient)),
+      SessionExecution.node.replace(execution(aiClient, replacements)),
+      ...replacements,
     ],
   )
 const spans: Tracer.NativeSpan[] = []
@@ -185,6 +192,31 @@ const tracer = Tracer.make({
 })
 const it = testEffect(testLayer(client).pipe(Layer.provide(Layer.succeed(Tracer.Tracer, tracer))))
 const sessionID = Session.ID.make("ses_runner_recorded")
+
+function seedSession(sessionID: Session.ID) {
+  return Effect.gen(function* () {
+    const { db } = yield* Database.Service
+    yield* db
+      .insert(ProjectTable)
+      .values({ id: Project.ID.global, worktree: AbsolutePath.make("/project"), sandboxes: [] })
+      .onConflictDoNothing()
+      .run()
+      .pipe(Effect.orDie)
+    yield* db
+      .insert(SessionTable)
+      .values({
+        id: sessionID,
+        project_id: Project.ID.global,
+        slug: "test",
+        directory: "/project",
+        title: "test",
+        version: "test",
+      })
+      .onConflictDoNothing()
+      .run()
+      .pipe(Effect.orDie)
+  })
+}
 
 describe("SessionRunnerLLM recorded", () => {
   it.effect("executes one recorded prompt through the recorded HTTP transport", () =>
@@ -207,25 +239,7 @@ describe("SessionRunnerLLM recorded", () => {
       yield* Effect.forEach(OptimizePlugin.Plugins, (plugin) => plugin.effect(pluginHost), { discard: true })
       yield* IdentityPlugin.Plugin.effect(pluginHost)
       const { db } = yield* Database.Service
-      yield* db
-        .insert(ProjectTable)
-        .values({ id: Project.ID.global, worktree: AbsolutePath.make("/project"), sandboxes: [] })
-        .onConflictDoNothing()
-        .run()
-        .pipe(Effect.orDie)
-      yield* db
-        .insert(SessionTable)
-        .values({
-          id: sessionID,
-          project_id: Project.ID.global,
-          slug: "test",
-          directory: "/project",
-          title: "test",
-          version: "test",
-        })
-        .onConflictDoNothing()
-        .run()
-        .pipe(Effect.orDie)
+      yield* seedSession(sessionID)
       const session = yield* Session.Service
       const prompt = yield* session.prompt({
         sessionID,
@@ -291,3 +305,90 @@ describe("SessionRunnerLLM recorded", () => {
     }).pipe(Effect.withSpan("fixture.request")),
   )
 })
+
+const relayFetch = Object.assign(
+  async (input: string | URL | Request) => {
+    const url = new URL(input instanceof Request ? input.url : input)
+    expect(url.origin).toBe(Yushi.BASE_URL)
+    if (url.pathname === "/api/log/self") {
+      expect(url.searchParams.get("request_id")).toBe("relay-step")
+      return Response.json({ success: true, data: { items: [{ type: 2, request_id: "relay-step", quota: 7676 }] } })
+    }
+    expect(url.pathname).toBe("/v1/chat/completions")
+    const header = { id: "chat-fixture", object: "chat.completion.chunk", created: 0, model: model.id }
+    const chunks = [
+      { ...header, choices: [{ index: 0, delta: { role: "assistant", content: "Hello!" }, finish_reason: "stop" }] },
+      {
+        ...header,
+        choices: [],
+        usage: {
+          prompt_tokens: 476_462,
+          completion_tokens: 1173,
+          total_tokens: 477_635,
+          prompt_tokens_details: { cached_tokens: 475_392 },
+        },
+      },
+    ]
+    return new Response(`${chunks.map((chunk) => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n`, {
+      headers: { "Content-Type": "text/event-stream", "X-Oneapi-Request-Id": "relay-step" },
+    })
+  },
+  { preconnect: fetch.preconnect },
+)
+
+const relay = testEffect(
+  testLayer(AI.layer.pipe(Layer.provide(RequestExecutor.fetchLayerWith(relayFetch))), [
+    httpFetch.replace(Layer.succeed(FetchHttpClient.Fetch, relayFetch)),
+    KV.node.mock({
+      get: (key) =>
+        Effect.succeed(
+          key === "yushi.auth.v1"
+            ? { accessToken: "fixture", accessExpiresAt: 4e9, userId: 7, quotaPerUnit: 500_000 }
+            : undefined,
+        ),
+    }),
+    SessionRunnerModel.node.mock({
+      select: (session) => Effect.fail(new SessionRunnerModel.ModelNotSelectedError({ sessionID: session.id })),
+      resolve: () =>
+        Effect.succeed(
+          SessionRunnerModel.resolved(
+            LanguageModel.update(model, {
+              provider: Yushi.providerIDForGroup("fixture"),
+              api: OpenAIChat.api.with({ baseURL: `${Yushi.BASE_URL}/v1`, auth: Auth.bearer("fixture") }),
+            }),
+            {
+              capabilities: { tools: true, input: ["text"], output: ["text"] },
+              cost: [
+                {
+                  input: Money.USDPerMillionTokens.make(18.75),
+                  output: Money.USDPerMillionTokens.make(37.5),
+                  cache: { read: Money.USDPerMillionTokens.make(18.75), write: Money.USDPerMillionTokens.zero },
+                },
+              ],
+              limit: { context: 1_000_000, output: 20 },
+            },
+          ),
+        ),
+    }),
+  ]),
+)
+
+relay.effect("stores the relay charge on the normal response and session total", () =>
+  Effect.gen(function* () {
+    const sessionID = Session.ID.make("ses_runner_relay_charge")
+    const agents = yield* Agent.Service
+    yield* agents.transform((editor) =>
+      editor.update(Agent.ID.make("build"), (agent) => {
+        agent.mode = "primary"
+      }),
+    )
+    yield* seedSession(sessionID)
+    const session = yield* Session.Service
+    yield* session.prompt({ sessionID, text: "Hello", resume: false })
+    yield* session.resume(sessionID)
+
+    const messages = yield* session.context(sessionID)
+    expect(messages.findLast((message) => message.type === "assistant")).toMatchObject({ cost: 0.015352 })
+    expect((yield* session.get(sessionID)).cost).toBe(Money.USD.make(0.015352))
+  }),
+)

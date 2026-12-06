@@ -5,6 +5,10 @@ import { useLanguage } from "@/runtime/i18n/language"
 import { SettingsList } from "@/settings/list"
 import { useSettings } from "@/settings/model"
 import { SettingsRow } from "@/settings/row"
+import { createOptimisticSetting, notifyServerSettingError } from "@/settings/general/controllers"
+import { usePlatform } from "@/runtime/platform/platform"
+import { ServerConnection, useServers } from "@/runtime/server/registry"
+import { useServerCtx, type ServerCtx } from "@/runtime/server/runtime"
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
 import { Persist, persisted } from "@/runtime/persistence/storage"
@@ -69,6 +73,7 @@ function createNavigationMigration() {
 
 export const SettingsExperimental: Component = () => {
   const language = useLanguage()
+  const platform = usePlatform()
   const settings = useSettings()
 
   const customizedSubagents = createCustomizedSubagents()
@@ -114,6 +119,9 @@ export const SettingsExperimental: Component = () => {
       <div class="settings-tab-body">
         <div class="settings-section">
           <SettingsList>
+            <Show when={platform.platform === "desktop" && platform.os === "windows"}>
+              <ComputerUseSetting />
+            </Show>
             <Show when={settings.general.newNavigationAvailable}>
               <SettingsRow
                 title={language.t("navigation.experiment.title")}
@@ -205,5 +213,60 @@ export const SettingsExperimental: Component = () => {
         </div>
       </div>
     </>
+  )
+}
+
+function ComputerUseSetting() {
+  const language = useLanguage()
+  const servers = useServers()
+  const local = useServerCtx(() => servers.list.find(ServerConnection.builtin))
+
+  const read = async (context: ServerCtx) => (await context.sdk.api.experimental.flag.get()).data.computer_use
+
+  const setting = createOptimisticSetting({
+    source: local,
+    initial: false,
+    initialMeta: undefined,
+    load: async (context) => {
+      const enabled = await read(context).catch(() => undefined)
+
+      return { value: enabled ?? false, meta: { context, supported: enabled !== undefined } }
+    },
+    write: async (enabled, context) => {
+      await context.sdk.api.experimental.config.update({ experimental: { computer_use: enabled } })
+
+      if ((await read(context)) !== enabled) {
+        throw new Error(language.t("settings.experimental.row.computerUse.overridden"))
+      }
+    },
+    onError: (failure) => notifyServerSettingError(language, failure),
+  })
+
+  const support = () => {
+    const context = local()
+    const meta = setting.meta()
+
+    if (!context) return "unavailable"
+
+    if (meta?.context !== context) return "loading"
+
+    return meta.supported ? "available" : "unavailable"
+  }
+
+  return (
+    <SettingsRow
+      title={language.t("settings.experimental.row.computerUse.title")}
+      description={language.t(
+        support() === "unavailable"
+          ? "settings.experimental.row.computerUse.unavailable"
+          : "settings.experimental.row.computerUse.description",
+      )}
+    >
+      <div data-action="settings-computer-use">
+        <Switch checked={setting.value()} onChange={setting.select} disabled={support() !== "available"} hideLabel>
+          {language.t("settings.experimental.row.computerUse.title")}
+        </Switch>
+      </div>
+    </SettingsRow>
   )
 }

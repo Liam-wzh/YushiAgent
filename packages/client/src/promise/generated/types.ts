@@ -2913,6 +2913,7 @@ export type ConfigEntry =
           codemode_vm?: boolean
           all_flags?: boolean
           todo?: boolean
+          computer_use?: boolean
           media_blob?: boolean
           artifacts?: boolean
           console_watches?: boolean
@@ -5491,6 +5492,7 @@ export type ConfigShellsOutput = Array<ConfigShellOption>
 export type ExperimentalConfigUpdateInput = {
   readonly shell?: string | null | undefined
   readonly agents?: { readonly title?: { readonly model?: string | null } } | undefined
+  readonly experimental?: { readonly computer_use?: boolean } | undefined
 }
 
 export type ExperimentalConfigUpdateOutput = void

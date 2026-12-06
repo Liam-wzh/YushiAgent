@@ -12,7 +12,7 @@ type Entry<Tab> = {
   description?: Label
   section?: Label
   subtab?: "mcps" | "plugins" | "skills" | "lsps"
-  available?: "desktop" | "linux" | "browser" | "mobile"
+  available?: "desktop" | "linux" | "windows" | "browser" | "mobile"
 }
 
 export const clientSettings: Entry<SettingsRootTab>[] = [
@@ -28,6 +28,14 @@ export const clientSettings: Entry<SettingsRootTab>[] = [
   { tab: "shortcuts", label: "settings.shortcuts.title", keywords: "keybind keyboard hotkey" },
   { tab: "about", label: "settings.tab.about", keywords: "version license credits" },
   { tab: "experimental", label: "settings.tab.experimental", keywords: "experiments preview beta" },
+  {
+    tab: "experimental",
+    label: "settings.experimental.row.computerUse.title",
+    description: "settings.experimental.row.computerUse.description",
+    target: "settings-computer-use",
+    keywords: "computer use windows desktop automation screenshot mouse keyboard control 桌面控制 截图 截圖 鼠标 滑鼠 键盘 鍵盤",
+    available: "windows",
+  },
   { tab: "general", label: "settings.general.row.language.title", target: "settings-language" },
   {
     tab: "general",

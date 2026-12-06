@@ -1005,6 +1005,11 @@ export const dict = {
   "settings.tab.extensions": "Extensions",
   "settings.tab.experimental": "Experimental",
   "settings.experimental.description": "Try experimental features",
+  "settings.experimental.row.computerUse.title": "Computer Use",
+  "settings.experimental.row.computerUse.description":
+    "Let the agent view and control Windows apps on this PC. Permission rules still apply.",
+  "settings.experimental.row.computerUse.unavailable": "Computer Use requires a compatible local Windows server.",
+  "settings.experimental.row.computerUse.overridden": "A server configuration override is controlling Computer Use.",
   "settings.experimental.row.newTimeline.title": "New timeline",
   "settings.experimental.row.newTimeline.description":
     "A redesigned session timeline that groups what the agent did, with one status line below the turn",
@@ -1628,6 +1633,8 @@ export const dict = {
   "settings.permissions.tool.bash.description": "Run shell commands",
   "settings.permissions.tool.shell.title": "Shell",
   "settings.permissions.tool.shell.description": "Run shell commands",
+  "settings.permissions.tool.computer.description":
+    "Computer Use. For a mouse or keyboard request, Always allow saves permission for all input in that window. Viewing the window is approved separately.",
   "settings.permissions.tool.task.title": "Task",
   "settings.permissions.tool.task.description": "Launch sub-agents",
   "settings.permissions.tool.subagent.title": "Subagent",

@@ -275,6 +275,7 @@ export function createSettingsSearchCatalog() {
       selected: surface.server()?.key,
       desktop: platform.platform === "desktop",
       linux: platform.platform === "desktop" && platform.os === "linux",
+      windows: platform.platform === "desktop" && platform.os === "windows",
       browser: platform.platform === "desktop",
       mobile: mobile(),
       translate: language.t,
