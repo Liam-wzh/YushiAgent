@@ -34,21 +34,30 @@ test("remembers the first startup failure and reports it once no attempt is left
 
 test("reports a startup failure while a descendant keeps stderr open", async () => {
   const pool = contenderPool({ ...defaultEnsureTiming, spawnDelay: 0 })
+
+  // The descendant must outlive its parent and keep the parent's stderr pipe open on Windows too.
   const failed = spawn(
-    `const descendant = require("node:child_process").spawn(process.execPath, ["-e", "setTimeout(() => {}, 60_000)"], { stdio: ["ignore", "ignore", "inherit"] })
+    `const descendant = require("node:child_process").spawn(process.execPath, ["-e", "setTimeout(() => {}, 60_000)"], { detached: true, stdio: ["ignore", "ignore", "inherit"] })
     console.error("descendant " + descendant.pid)
     console.error("storage initialization denied")
     process.exit(17)`,
   )
   pool.add(failed)
-  await finished(failed)
-  const descendant = Number(failed.stderr().match(/descendant (\d+)/)?.[1])
+  const descendantPid = () => Number(failed.stderr().match(/descendant (\d+)/)?.[1])
+
   try {
+    await finished(failed)
+    const pid = descendantPid()
+    expect(pid).toBeGreaterThan(0)
+    expect(() => process.kill(pid, 0)).not.toThrow()
+
     const error = pool.reap()
     expect(error?.message).toContain("Server process exited with code 17")
     expect(error?.message).toContain("storage initialization denied")
   } finally {
-    if (descendant) process.kill(descendant, "SIGKILL")
+    const pid = descendantPid()
+
+    if (pid) process.kill(pid, "SIGKILL")
   }
 })
 
@@ -142,5 +151,10 @@ function clean() {
 }
 
 async function finished(contender: ServiceContender) {
-  while (!contenderFinished(contender)) await Bun.sleep(5)
+  const deadline = Date.now() + 4_000
+
+  while (!contenderFinished(contender)) {
+    if (Date.now() >= deadline) throw new Error(`Contender did not finish: ${contender.stderr()}`)
+    await Bun.sleep(5)
+  }
 }

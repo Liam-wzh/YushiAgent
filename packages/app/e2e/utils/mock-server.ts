@@ -627,6 +627,32 @@ function mockHandlers(
   const noContent = Effect.succeed(HttpApiSchema.NoContent.make())
   const configEntries = config.configEntries ?? []
 
+  // The built app opens its login gate until the local server reports an authenticated Yushi account.
+  const yushiStatus = Effect.succeed({
+    data: {
+      authenticated: true,
+      baseURL: "https://yushi.example.test",
+      systemName: "Yushi",
+      quotaPerUnit: 500_000,
+      user: {
+        id: 1,
+        username: "test",
+        displayName: "Test User",
+        email: "test@example.test",
+        group: "default",
+        quota: 5_000_000,
+        usedQuota: 0,
+        balanceCNY: 10,
+        usedCNY: 0,
+        affCode: "test",
+      },
+      groups: [],
+      totalModels: 0,
+      announcements: [],
+      syncedAt: null,
+    },
+  })
+
   // Without a persistent PTY config the mock is a server with a working daemon and no terminals, since the desktop
   // lists a session's terminals whenever its side panel renders.
   const persistentPtyEnabled = Effect.suspend(() =>
@@ -679,6 +705,8 @@ function mockHandlers(
 
   return HttpApiBuilder.group(MockApi, "mock", (handlers) =>
     handlers
+      .handle("yushiStatus", () => yushiStatus)
+      .handle("yushiSync", () => yushiStatus)
       .handleRaw("event", () => {
         const events = config.events?.()
         const retry = config.eventRetry === undefined ? "" : `retry: ${config.eventRetry}\n\n`

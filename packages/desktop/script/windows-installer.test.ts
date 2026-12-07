@@ -282,7 +282,7 @@ windows(
     const payload = path.join(installer.dir, "payload")
 
     try {
-      await Bun.write(path.join(payload, "OpenCode.exe"), "new")
+      await Bun.write(path.join(payload, "Yushi.exe"), "new")
       await Bun.write(path.join(payload, "resources/app.asar"), "new")
 
       // Git Bash puts GNU tar first on PATH in CI, and only Windows' bsdtar writes 7z.
@@ -297,7 +297,7 @@ windows(
         "7zip:compression=store",
         "-C",
         payload,
-        "OpenCode.exe",
+        "Yushi.exe",
         "resources",
       ])
 
@@ -314,10 +314,10 @@ windows(
       for (const item of stageCases) {
         const root = path.join(installer.dir, item.name.replaceAll(" ", "-"))
         const install = path.join(root, item.install)
-        await Bun.write(path.join(install, "OpenCode.exe"), "old")
+        await Bun.write(path.join(install, "Yushi.exe"), "old")
         await Promise.all(
           Object.entries(item.staged).map(([name, content]) =>
-            Bun.write(path.join(root, name, "OpenCode.exe"), content),
+            Bun.write(path.join(root, name, "Yushi.exe"), content),
           ),
         )
 
@@ -329,7 +329,7 @@ windows(
         )
 
         for (const [name, content] of Object.entries(item.expected))
-          expect(await Bun.file(path.join(root, name, "OpenCode.exe")).text(), item.name).toBe(content)
+          expect(await Bun.file(path.join(root, name, "Yushi.exe")).text(), item.name).toBe(content)
       }
     } finally {
       await installer.run(["reg.exe", "delete", `HKCU\\${uninstallKey}`, "/f"])

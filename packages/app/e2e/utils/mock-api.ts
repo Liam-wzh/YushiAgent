@@ -3,6 +3,7 @@ import { HttpApi, HttpApiEndpoint, HttpApiGroup, HttpApiSchema } from "effect/ht
 import { PersistentPty } from "@opencode/schema/persistent-pty"
 import { Pty } from "@opencode/schema/pty"
 import { Worktree } from "@opencode/schema/worktree"
+import { Yushi } from "@opencode/schema/yushi"
 
 // Handlers answer plain fixture data: undefined properties are dropped, and other non-JSON values become null.
 const Json = Schema.Json.pipe(
@@ -107,8 +108,12 @@ const PersistentPtyUpdate = Schema.Struct({
   title: Schema.optional(Schema.NullOr(Schema.String)),
 })
 
+const YushiStatus = Schema.Struct({ data: Yushi.Status })
+
 const Group = HttpApiGroup.make("mock")
   .add(HttpApiEndpoint.get("info", "/api/info", { success: Json }))
+  .add(HttpApiEndpoint.get("yushiStatus", "/api/yushi/status", { success: YushiStatus }))
+  .add(HttpApiEndpoint.post("yushiSync", "/api/yushi/sync", { payload: Yushi.SyncInput, success: YushiStatus }))
   .add(
     HttpApiEndpoint.get("event", "/api/event", {
       success: Schema.String.pipe(HttpApiSchema.asText({ contentType: "text/event-stream" })),
