@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { keptStages, serviceVersion, shouldRetryEnsure } from "./cli-version"
+import { keptStages, serviceVersion, shouldRetryEnsure, stageName } from "./cli-version"
 
 describe("cli-version", () => {
   test.each([
@@ -16,6 +16,14 @@ describe("cli-version", () => {
     { bundled: "2.0.32", running: undefined, expected: ["2.0.32-arm64"] },
   ])("keptStages($bundled, $running)", (input) => {
     expect(keptStages(input.bundled, input.running, "arm64")).toEqual(input.expected)
+  })
+
+  test.each([
+    { digest: undefined, expected: "1.0.2-x64" },
+    { digest: "a".repeat(64), expected: "1.0.2-x64+aaaaaaaaaaaaaaaa" },
+    { digest: "b".repeat(64), expected: "1.0.2-x64+bbbbbbbbbbbbbbbb" },
+  ])("stages each build of the same version at $expected", (input) => {
+    expect(stageName("1.0.2", "x64", input.digest)).toBe(input.expected)
   })
 
   test.each([

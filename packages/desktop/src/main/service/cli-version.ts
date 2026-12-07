@@ -30,8 +30,10 @@ export function shouldRetryEnsure(version: string | undefined, message: string) 
   )
 }
 
-export function stageName(version: string, arch = process.arch) {
-  return `${version}-${arch}`.replace(/[^a-zA-Z0-9._-]/g, "-")
+export function stageName(version: string, arch = process.arch, digest?: string) {
+  const prefix = `${version}-${arch}`.replace(/[^a-zA-Z0-9._-]/g, "-")
+
+  return digest && /^[a-f0-9]{64}$/.test(digest) ? `${prefix}+${digest.slice(0, 16)}` : prefix
 }
 
 export function keptStages(bundledVersion: string, runningVersion?: string, arch = process.arch) {

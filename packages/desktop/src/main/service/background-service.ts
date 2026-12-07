@@ -77,6 +77,9 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
   const runFork = Effect.runForkWith(yield* Effect.context<FileSystem.FileSystem | Path.Path>())
   const setup = yield* prepare(mode)
 
+  if (mode === "initial" && app.isPackaged && CHANNEL === "prod" && setup.file === undefined)
+    yield* retireLegacyService(setup.client)
+
   const run = (version = setup.version) =>
     setup.client.Service.ensure({
       file: setup.file,
@@ -126,6 +129,38 @@ const stop = Effect.fn("BackgroundService.stop")(function* () {
   yield* Effect.logInfo("stopping v2 background service on quit")
   yield* Effect.tryPromise(() => client.Service.stop({ file: serviceFile(path, false), pty: "clear" })).pipe(
     Effect.catch((error) => Effect.logError("failed to stop v2 background service on quit", { error })),
+  )
+})
+
+const retireLegacyService = Effect.fn("BackgroundService.retireLegacyService")(function* (
+  client: Effect.Success<ReturnType<typeof prepare>>["client"],
+) {
+  const fs = yield* FileSystem.FileSystem
+  const path = yield* Path.Path
+  const file = client.fallback()
+  const legacy = path.join(path.dirname(file), "service-prod.json")
+  const text = yield* fs.readFileString(legacy).pipe(Effect.option)
+
+  if (Option.isNone(text)) return
+
+  const { Service } = yield* Effect.promise(() => import("@opencode/client/effect/service"))
+  const info = Schema.decodeUnknownOption(Schema.fromJsonString(Service.Info))(text.value)
+
+  if (Option.isNone(info) || !URL.canParse(info.value.url)) return
+
+  // The affected build still uses the stable database. Stop its verified owner before a replacement starts.
+  const owner = yield* Service.incumbent({ file: legacy, url: info.value.url })
+
+  if (!owner) return
+
+  yield* Effect.logInfo("stopping the background service registered under the old production channel")
+  yield* Service.stop({ file: legacy, pty: owner.state === "ready" ? "handoff" : "clear" })
+
+  if (owner.state !== "ready") return
+
+  yield* fs.rename(`${legacy}.pty-handoff`, `${file}.pty-handoff`).pipe(
+    Effect.catchReason("PlatformError", "NotFound", () => Effect.void),
+    Effect.catch((error) => Effect.logWarning("failed to move terminal handoff", { error })),
   )
 })
 

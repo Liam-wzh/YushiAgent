@@ -13,6 +13,13 @@ describe("cleanStages", () => {
     { name: "downgrade", staged: ["2.0.18", "2.0.19", "2.0.20"], current: "2.0.18" },
     { name: "prerelease", staged: ["2.0.20", "2.1.0-beta.1", "local"], current: "2.1.0-beta.1" },
     { name: "adopted server", staged: ["2.0.18", "2.0.19", "2.0.20"], current: "2.0.20", keep: ["2.0.19"] },
+    {
+      name: "adopted server from a rebuilt CLI",
+      staged: ["2.0.18-x64+aaaaaaaaaaaaaaaa", "2.0.19-x64+aaaaaaaaaaaaaaaa", "2.0.20-x64+bbbbbbbbbbbbbbbb"],
+      current: "2.0.20-x64+bbbbbbbbbbbbbbbb",
+      keep: ["2.0.19-x64"],
+      retained: ["2.0.19-x64+aaaaaaaaaaaaaaaa"],
+    },
   ])("keeps only the current and adopted staged CLIs after $name", async (input) => {
     const root = mkdtempSync(path.join(tmpdir(), "opencode-cli-stages-"))
 
@@ -29,7 +36,7 @@ describe("cleanStages", () => {
         ),
       )
 
-      expect(readdirSync(root).sort()).toEqual([input.current, ...(input.keep ?? []), "unrelated"].sort())
+      expect(readdirSync(root).sort()).toEqual([input.current, ...(input.retained ?? input.keep ?? []), "unrelated"].sort())
       expect(readdirSync(path.join(root, input.current))).toEqual(["opencode-cli"])
     } finally {
       rmSync(root, { recursive: true, force: true })

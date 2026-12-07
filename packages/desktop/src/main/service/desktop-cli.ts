@@ -170,8 +170,9 @@ const ExecFailure = Schema.Struct({ stdout: Schema.optional(Schema.String), stde
 const installCli = Effect.fn("DesktopCli.install")(function* (source: string, version: string) {
   const fs = yield* FileSystem.FileSystem
   const path = yield* Path.Path
-  // x64 and ARM64 installers share userData on Windows ARM64, so a same-version switch must not reuse the other copy.
-  const stage = stageName(version)
+  // A reinstall can ship new bytes at the same version, and Windows can keep the previous copy locked while it runs.
+  const digest = yield* fs.readFileString(path.join(path.dirname(source), "opencode-cli.sha256")).pipe(Effect.option)
+  const stage = stageName(version, process.arch, Option.getOrUndefined(digest))
   const directory = path.join(app.getPath("userData"), "cli", stage)
   const destination = path.join(directory, executableName())
 

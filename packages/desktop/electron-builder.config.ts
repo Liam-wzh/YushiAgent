@@ -1,4 +1,4 @@
-import { copyFile, readdir, stat } from "node:fs/promises"
+import { copyFile, readdir, readFile, stat } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -109,7 +109,7 @@ const getBase = (appId: string): Configuration => {
       {
         from: "resources/",
         to: "",
-        filter: ["opencode-cli", "opencode-cli.exe", "opencode-cli.version"],
+        filter: ["opencode-cli", "opencode-cli.exe", "opencode-cli.version", "opencode-cli.sha256"],
       },
     ],
     // Electron stores cookies in plain text by default. The browser pane keeps sign-ins, so encrypt them with the OS
@@ -147,6 +147,10 @@ const getBase = (appId: string): Configuration => {
       const version = path.join(path.dirname(cli), "opencode-cli.version")
 
       if ((await stat(version)).size === 0) throw new Error(`Bundled CLI version must be a non-empty file: ${version}`)
+
+      const hash = path.join(resources, "opencode-cli.sha256")
+
+      if (!/^[a-f0-9]{64}$/.test(await readFile(hash, "utf8"))) throw new Error(`Invalid bundled CLI hash: ${hash}`)
 
       // With an Icon Composer mac.icon, electron-builder bundles the ICNS that actool generates as the pre-macOS 26
       // fallback. That one tops out at 256px and draws a light ring around the squircle, so ship ours instead.
@@ -277,7 +281,12 @@ export function getConfig() {
 
     case "prod": {
       const target = getCurrentCli()
-      const platform = target.os === "win32" ? "windows" : target.os === "darwin" ? "mac" : "linux"
+
+      const platform = new Map([
+        ["win32", "windows"],
+        ["darwin", "mac"],
+      ]).get(target.os) ?? "linux"
+
       return {
         ...base,
         appId,

@@ -118,6 +118,12 @@ async function copyCliToResources(pkg: string, dest: string) {
 
   if (!manifest) throw new Error(`Bundled CLI package has no version: ${pkg}`)
   await Bun.write(versionFile(dest), manifest.version)
+
+  const hash = new Bun.CryptoHasher("sha256")
+
+  for await (const chunk of Bun.file(dest).stream()) hash.update(chunk)
+
+  await Bun.write(join(dirname(dest), "opencode-cli.sha256"), hash.digest("hex"))
 }
 
 export function versionFile(cli: string) {
