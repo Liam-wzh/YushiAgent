@@ -99,6 +99,7 @@ describe("normalizeProviderList", () => {
     ["reasoningField without variants", [], { reasoningField: "reasoning_content" }, true],
     ["no variants or reasoningField", [], undefined, false],
     ["disabled-only none variant", [{ id: "none" }], undefined, false],
+    ["prompt-guided effort", [{ id: "yushi-prompt-high" }], undefined, false],
   ] as const)("derives reasoning capability from %s", (_, variants, compatibility, expected) => {
     const providers: ProviderListOutput["data"] = [
       { id: "opencode", name: "OpenCode", activation: "auto", package: "@opencode/ai/providers/openai-compatible" },

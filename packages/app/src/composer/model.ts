@@ -11,6 +11,7 @@ import { useComments } from "@/composer/comments"
 import { useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { orderedSpeeds } from "@/providers/models/speed"
+import { variantLabel } from "@/providers/models/variant"
 import { usePluginHost } from "@/runtime/plugin/host"
 import { usePluginAttachment } from "@/runtime/plugin/host-apis"
 import { usePlatform } from "@/runtime/platform/platform"
@@ -533,7 +534,10 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
         options: () => {
           const preview = adapter.controls().model.preview
 
-          return (preview ? ["default", ...preview.variants] : variants()).map((value) => ({ id: value, label: value }))
+          return (preview ? ["default", ...preview.variants] : variants()).map((id) => ({
+            id,
+            label: variantLabel(id, language.t),
+          }))
         },
         current: () =>
           adapter.controls().model.preview?.variant ??

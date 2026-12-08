@@ -27,6 +27,7 @@ import { Integration } from "./integration.js"
 import { ModelResolver } from "./model-resolver.js"
 import { Model } from "./model.js"
 import { ModelRetry } from "./model-retry.js"
+import { Yushi } from "./yushi.js"
 
 export interface TextInput {
   readonly prompt: string
@@ -154,6 +155,7 @@ export const layer = Layer.effect(
           ai.request({
             model: resolved.model,
             prompt: input.prompt,
+            system: Yushi.reasoningPrompt(resolved.ref.providerID, resolved.ref.variant),
             // Gateways require session attribution even for a stateless call; no Session is stored.
             http: { headers: { "x-opencode-session": SessionID.create() } },
           }),

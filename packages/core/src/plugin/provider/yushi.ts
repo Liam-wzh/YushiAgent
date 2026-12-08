@@ -14,6 +14,11 @@ import type { PluginInternal } from "../internal.js"
 const OPENAI_BASE_URL = `${Yushi.BASE_URL}/v1`
 const GEMINI_BASE_URL = `${Yushi.BASE_URL}/v1beta`
 
+const OPENAI_COMPATIBLE = "@opencode/ai/providers/openai-compatible"
+const OPENAI_TRANSPORTS = new Set(["@opencode/ai/providers/openai/chat", "@opencode/ai/providers/openai/responses"])
+
+const promptVariants = YushiSchema.PromptEffort.literals.map((id) => ({ id: Model.VariantID.make(id) }))
+
 function selectTransport(modelName: string, endpoints: readonly string[]): {
   readonly pkg: string
   readonly baseURL: string
@@ -37,7 +42,7 @@ function selectTransport(modelName: string, endpoints: readonly string[]): {
       }
     }
     return {
-      pkg: "@opencode/ai/providers/openai-compatible",
+      pkg: OPENAI_COMPATIBLE,
       baseURL: OPENAI_BASE_URL,
       family: "claude",
     }
@@ -70,7 +75,7 @@ function selectTransport(modelName: string, endpoints: readonly string[]): {
       }
     }
     return {
-      pkg: "@opencode/ai/providers/openai-compatible",
+      pkg: OPENAI_COMPATIBLE,
       baseURL: OPENAI_BASE_URL,
       family: "gemini",
     }
@@ -91,7 +96,7 @@ function selectTransport(modelName: string, endpoints: readonly string[]): {
               : lower.split(/[-_]/)[0] || "yushi"
 
   return {
-    pkg: "@opencode/ai/providers/openai-compatible",
+    pkg: OPENAI_COMPATIBLE,
     baseURL: OPENAI_BASE_URL,
     family,
   }
@@ -170,18 +175,44 @@ function buildModelsForGroup(
       limit: ref?.limit ?? fallbackLimits,
     } satisfies Model.Info
 
-    if (!ref || ref.package === transport.pkg)
-      return { ...model, variants: ref?.variants ?? [] }
-    const openAITransports = ["@opencode/ai/providers/openai/chat", "@opencode/ai/providers/openai/responses"]
-    if (!ref.package || !openAITransports.includes(ref.package) || !openAITransports.includes(transport.pkg))
-      return model
+    // Keep prompt-guided selections valid across catalog refreshes that add native levels.
+    return { ...model, variants: [...nativeVariants(model, ref), ...promptVariants] }
+  })
+}
 
-    // Rebuild known effort settings for the gateway's endpoint rather than copying another protocol's options.
+function nativeVariants(model: Model.Info, ref: Model.Info | undefined): Model.Info["variants"] {
+  // Chat-compatible endpoints do not imply support for a vendor's reasoning parameters.
+  if (!ref?.package || !model.package || model.package === OPENAI_COMPATIBLE) return []
+  // Both Anthropic packages use the same Messages request settings.
+  if (
+    ref.package === model.package ||
+    (ref.package === "@opencode/ai/providers/anthropic" &&
+      model.package === "@opencode/ai/providers/anthropic-compatible")
+  ) {
+    return ref.variants
+  }
+
+  // The relay serves GenerateContent, which nests these levels under thinkingConfig.
+  if (
+    ref.package === "@opencode/ai/providers/google/interactions" &&
+    model.package === "@opencode/ai/providers/google"
+  ) {
+    // Named levels come from the model catalog. Interactions-only toggle aliases have different IDs.
+    const levels = ref.variants
+      .filter((variant) => variant.settings?.thinkingLevel === variant.id)
+      .map((variant) => variant.id)
+    return Variant.resolve(model, [{ type: "effort", values: levels }])
+  }
+
+  // Rebuild OpenAI effort settings for the relay's API instead of copying them across protocols.
+  if (OPENAI_TRANSPORTS.has(ref.package) && OPENAI_TRANSPORTS.has(model.package)) {
     const efforts = ref.variants.flatMap((variant) =>
       typeof variant.settings?.reasoningEffort === "string" ? [variant.settings.reasoningEffort] : [],
     )
-    return { ...model, variants: Variant.resolve(model, [{ type: "effort", values: efforts }]) }
-  })
+    return Variant.resolve(model, [{ type: "effort", values: efforts }])
+  }
+
+  return []
 }
 
 function indexCatalogModels(snapshots: readonly ModelsDev.Snapshot[]): Map<string, Model.Info> {
@@ -222,7 +253,7 @@ export const YushiProviderPlugin = define({
             id: providerID,
             name: displayName,
             activation: "enabled",
-            package: "@opencode/ai/providers/openai-compatible",
+            package: OPENAI_COMPATIBLE,
             settings: {
               baseURL: OPENAI_BASE_URL,
             },

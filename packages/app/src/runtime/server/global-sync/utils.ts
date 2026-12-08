@@ -1,6 +1,7 @@
 import type { AgentListOutput, ModelListOutput, ProviderListOutput } from "@opencode/client/promise"
 import type { Agent, Project, Provider, ProviderListResponse } from "@/runtime/server/types"
 import type { Project as CurrentProject } from "@opencode/client/promise"
+import { Yushi } from "@opencode/schema/yushi"
 import { unwrap } from "solid-js/store"
 
 export { pathKey as directoryKey, type PathKey as DirectoryKey } from "@/workspaces/path-key"
@@ -84,10 +85,10 @@ export function normalizeProviderList(
       family: model.family,
       capabilities: {
         temperature: false,
-        // Always-on reasoning models may expose no selectable variants yet still stream reasoning via reasoningField;
-        // a disabled-only `none` variant does not count as reasoning support.
+        // Prompt guidance and `none` do not indicate native reasoning support.
         reasoning:
-          model.compatibility?.reasoningField !== undefined || model.variants.some((variant) => variant.id !== "none"),
+          model.compatibility?.reasoningField !== undefined ||
+          model.variants.some((variant) => variant.id !== "none" && !Yushi.isPromptEffort(variant.id)),
         attachment: model.capabilities.input.some((item) => item !== "text"),
         toolcall: model.capabilities.tools,
         input: {

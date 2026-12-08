@@ -6,6 +6,13 @@ import { optional } from "./schema.js"
 
 export const BASE_URL = "https://aixyushi.com"
 
+/** Stable variant IDs for Yushi's prompt-guided reasoning levels. */
+export const PromptEffort = Schema.Literals(["yushi-prompt-low", "yushi-prompt-medium", "yushi-prompt-high"]).annotate({
+  identifier: "Yushi.PromptEffort",
+})
+export type PromptEffort = typeof PromptEffort.Type
+export const isPromptEffort = Schema.is(PromptEffort)
+
 export const Announcement = Schema.Struct({
   id: Schema.Number,
   content: Schema.String,

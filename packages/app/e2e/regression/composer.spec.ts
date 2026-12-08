@@ -1679,13 +1679,21 @@ test("lists each Console provider as its own section under the name the server s
   await expect(headings).toHaveText(["Foo / OpenCode", "Google", "Foo / Google", "xyz"], { useInnerText: true })
 })
 
-test("shows thinking on hover or a non-default selection while preserving keyboard access", async ({ page }) => {
+test("shows prompt-guided thinking on hover or a non-default selection while preserving keyboard access", async ({
+  page,
+}) => {
   const { editor: input } = await openSession(page, {
     name: "ComposerThinking",
-    provider: provider({ id: "thinking-model", name: "Thinking Model", variants: { high: {} } }),
+    provider: provider({
+      id: "thinking-model",
+      name: "Thinking Model",
+      cost: { input: 1, output: 1 },
+      variants: { "yushi-prompt-low": {}, "yushi-prompt-medium": {}, "yushi-prompt-high": {} },
+    }),
   })
 
   const composer = page.locator('[data-component="composer"]')
+  const model = composer.getByRole("button", { name: "Thinking Model", exact: true })
   const control = composer.getByRole("button", { name: "Choose model variant" })
   const option = (name: string) => page.getByRole("menuitemradio", { name, exact: true })
 
@@ -1699,15 +1707,15 @@ test("shows thinking on hover or a non-default selection while preserving keyboa
 
   // The menu keeps the control visible after the pointer leaves.
   await control.click()
-  await expect(option("high")).toBeVisible()
+  await expect(page.getByRole("menuitemradio")).toHaveText(["default", "Prompt: Low", "Prompt: Medium", "Prompt: High"])
   await page.mouse.move(0, 0)
   await expect(control).toHaveAttribute("aria-expanded", "true")
   await expect(control).toHaveCSS("opacity", "1")
-  await option("high").click()
+  await option("Prompt: High").click()
 
   await input.click()
   await page.mouse.move(0, 0)
-  await expect(control).toHaveText("high")
+  await expect(control).toHaveText("Prompt: High")
   await expect(control).toHaveCSS("opacity", "1")
 
   await control.click()
@@ -1723,7 +1731,7 @@ test("shows thinking on hover or a non-default selection while preserving keyboa
   await page.keyboard.press("Tab")
   await expect(composer.getByRole("button", { name: "Choose agent" })).toBeFocused()
   await page.keyboard.press("Tab")
-  await expect(composer.getByRole("button", { name: "Thinking Model" })).toBeFocused()
+  await expect(model).toBeFocused()
   await page.keyboard.press("Tab")
   await expect(control).toBeFocused()
   await expect(control).toHaveCSS("opacity", "1")
@@ -1734,6 +1742,14 @@ test("shows thinking on hover or a non-default selection while preserving keyboa
   await expect(control).toBeFocused()
   await page.keyboard.press("Tab")
   await expect(control).toHaveCSS("opacity", "0")
+
+  await model.click()
+  const picker = page.getByRole("dialog", { name: "Select model", exact: true })
+  await picker.getByRole("menuitemradio", { name: "Prompt: Medium", exact: true }).click()
+  await expect(picker).toBeHidden()
+  await expect(control).toHaveText("Prompt: Medium")
+  await model.click()
+  await expect(picker.getByRole("option", { name: "Thinking Model OpenCode Prompt: Medium", exact: true })).toBeVisible()
 })
 
 test("pastes into the composer from the session view but not into other inputs", async ({ page }) => {
