@@ -316,18 +316,24 @@ test("a failed session list says so and loads again on Try again, instead of sho
   await expect(alert).toHaveCount(0)
 })
 
-test("tabbing out of session search closes its results, and tabbing back reopens them", async ({ page }) => {
+test("tabbing out of a search for an older session closes its results, and tabbing back reopens them", async ({
+  page,
+}) => {
   const earlier = { id: "ses_home_search_tab", title: "Finished earlier" }
-  await mockWorkspace(page, { name: "HomeSearch", sessions: [earlier] })
+  const newest = { id: "ses_home_search_newest", title: "Current work", created: T0 + 1 }
+  // The initial session list is capped at 500; the older session only comes back from title search.
+  const recent = Array.from({ length: 499 }, (_, index) => ({ id: `ses_home_search_recent_${index}` }))
+  await mockWorkspace(page, { name: "HomeSearch", sessions: [earlier, ...recent, newest], seed: { tabs: [] } })
   await page.goto("/")
   const search = page.getByRole("textbox", { name: /Search sessions/ })
   const panel = page.locator('[data-component="home-session-search-panel"]')
-  await expect(row(page, earlier.title)).toBeVisible()
+  await expect(row(page, newest.title)).toBeVisible()
+  await expect(row(page, earlier.title)).toHaveCount(0)
 
-  await search.click()
-  await page.keyboard.type("Finished")
+  await search.fill("Finished")
   await expect(panel.getByRole("option")).toHaveCount(1)
   await expect(panel.getByRole("option")).toContainText(earlier.title)
+  await expect(search).toBeFocused()
 
   // The clear button is part of the search; the next stop is outside it.
   await page.keyboard.press("Tab")
@@ -351,6 +357,8 @@ test("tabbing out of session search closes its results, and tabbing back reopens
   await page.keyboard.press(`${modifier}+f`)
   await expect(search).toBeFocused()
   await expect(panel.getByRole("option")).toContainText(earlier.title)
+  await panel.getByRole("option").click()
+  await expectPath(page, sessionHref(earlier.id))
 })
 
 test("picking a project from the picker in session search clears the search", async ({ page }) => {
