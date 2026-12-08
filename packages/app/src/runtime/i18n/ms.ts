@@ -153,7 +153,7 @@ export const dict = {
   "provider.connect.status.waiting": "Menunggu kebenaran",
   "provider.connect.status.failed": "Kebenaran gagal: {{error}}",
   "provider.connect.apiKey.description":
-    "Masukkan kunci API {{provider}} anda untuk menghubungkan akaun anda dan menggunakan model {{provider}} dalam OpenCode.",
+    "Masukkan kunci API {{provider}} anda untuk menghubungkan akaun anda dan menggunakan model {{provider}} dalam Yushi.",
   "provider.connect.apiKey.label": "Kunci API {{provider}}",
   "provider.connect.apiKey.placeholder": "Kunci API",
   "provider.connect.apiKey.required": "Kunci API diperlukan",
@@ -274,8 +274,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Semak kemas kini",
   "error.page.action.updateTo": "Kemas kini ke {{version}}",
   "error.page.circular": "[Bersepusing]",
-  "error.page.report.prefix": "Sila laporkan ralat ini kepada pasukan Yushi",
-  "error.page.report.discord": "di Discord",
   "error.page.version": "Versi: {{version}}",
   "error.dev.rootNotFound":
     "Elemen root tidak ditemui. Adakah anda terlupa menambahnya ke index.html anda? Atau mungkin atribut id telah tersalah eja?",
@@ -995,7 +993,7 @@ export const dict = {
     "Kami tidak dapat membuka pelayar anda. Pilih Buka pelayar untuk mencuba lagi.",
   "provider.connect.oauth.paste.toggle": "Log masuk daripada peranti lain?",
   "provider.connect.oauth.paste.description":
-    "Jika pelayar anda tidak dapat mencapai mesin yang menjalankan OpenCode, tampal URL yang menjadi destinasi ubah halanya.",
+    "Jika pelayar anda tidak dapat mencapai mesin yang menjalankan Yushi, tampal URL yang menjadi destinasi ubah halanya.",
   "provider.connect.oauth.expired": "Kebenaran tamat tempoh",
   "model.details.input.text": "Teks",
   "model.details.input.image": "Imej",
@@ -1032,7 +1030,7 @@ export const dict = {
   "dialog.mcp.signIn": "Log masuk",
   "dialog.mcp.signIn.open": "Log masuk ke {{name}}",
   "dialog.mcp.signIn.description":
-    "Pelayar anda akan dibuka supaya anda boleh log masuk ke {{name}}. Jika ia tidak dapat mencapai mesin yang menjalankan OpenCode, tampal URL yang menjadi destinasi ubah halanya di bawah.",
+    "Pelayar anda akan dibuka supaya anda boleh log masuk ke {{name}}. Jika ia tidak dapat mencapai mesin yang menjalankan Yushi, tampal URL yang menjadi destinasi ubah halanya di bawah.",
   "dialog.mcp.signIn.syncFailed": "Telah log masuk, tetapi tidak dapat memuat semula {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Pelayan MCP: {{name}}\nStatus: gagal\nKonfigurasi: mcp.servers.{{name}}\nRalat: {{error}}",

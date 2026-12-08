@@ -10,6 +10,7 @@ import { Persist, persisted } from "@/runtime/persistence/storage"
 import { createResource } from "solid-js"
 import { Schema } from "effect"
 import { Persistence } from "@/runtime/persistence/schema"
+import { YUSHI_FEEDBACK_URL } from "@/yushi/links"
 import type { HomeController } from "../model"
 import { createProjectActions } from "./actions"
 import type { HomeAutomationsEntry } from "./view"
@@ -53,7 +54,7 @@ export function createHomeProjectsController(home: HomeController, options?: { a
 
   const utility: HomeProjectsUtility = {
     settings: openSettings,
-    help: () => platform.openExternal("https://opencode.ai/desktop-feedback"),
+    help: () => platform.openExternal(YUSHI_FEEDBACK_URL),
   }
 
   if (options?.automations) utility.automations = options.automations

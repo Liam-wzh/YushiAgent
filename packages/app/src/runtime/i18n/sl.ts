@@ -177,7 +177,7 @@ export const dict = {
   "provider.connect.status.waiting": "Čakanje na avtorizacijo",
   "provider.connect.status.failed": "Avtorizacija ni uspela: {{error}}",
   "provider.connect.apiKey.description":
-    "Vnesite ključ API ponudnika {{provider}}, da povežete račun in uporabljate modele {{provider}} v OpenCode.",
+    "Vnesite ključ API ponudnika {{provider}}, da povežete račun in uporabljate modele {{provider}} v Yushi.",
   "provider.connect.apiKey.label": "Ključ {{provider}} API",
   "provider.connect.apiKey.placeholder": "Ključ API",
   "provider.connect.apiKey.required": "Potreben je ključ API",
@@ -291,8 +291,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Preverite posodobitve",
   "error.page.action.updateTo": "Posodobite na {{version}}",
   "error.page.circular": "[Okrožnica]",
-  "error.page.report.prefix": "Prosimo, prijavite to napako ekipi Yushi",
-  "error.page.report.discord": "na Discordu",
   "error.page.version": "Različica: {{version}}",
   "error.dev.rootNotFound":
     "Korenski element ni bil najden. Ste ga pozabili dodati v svoj index.html? Ali pa je morda atribut id narobe črkovan?",
@@ -1024,7 +1022,7 @@ export const dict = {
     "Brskalnika ni bilo mogoče odpreti. Za ponovni poskus izberite Odpri brskalnik.",
   "provider.connect.oauth.paste.toggle": "Se prijavljate z druge naprave?",
   "provider.connect.oauth.paste.description":
-    "Če brskalnik ne more doseči računalnika, na katerem teče OpenCode, prilepite URL, na katerega je bil preusmerjen.",
+    "Če brskalnik ne more doseči računalnika, na katerem teče Yushi, prilepite URL, na katerega je bil preusmerjen.",
   "provider.connect.oauth.expired": "Avtorizacija je potekla",
   "model.details.input.text": "Besedilo",
   "model.details.input.image": "Slika",
@@ -1061,7 +1059,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prijava",
   "dialog.mcp.signIn.open": "Prijava v {{name}}",
   "dialog.mcp.signIn.description":
-    "Odprl se bo brskalnik, da se lahko prijavite v {{name}}. Če ne more doseči računalnika, na katerem teče OpenCode, spodaj prilepite URL, na katerega je bil preusmerjen.",
+    "Odprl se bo brskalnik, da se lahko prijavite v {{name}}. Če ne more doseči računalnika, na katerem teče Yushi, spodaj prilepite URL, na katerega je bil preusmerjen.",
   "dialog.mcp.signIn.syncFailed": "Prijava je uspela, vendar {{name}} ni bilo mogoče osvežiti: {{error}}",
   "dialog.mcp.error.details":
     "MCP strežnik: {{name}}\nStanje: ni uspelo\nKonfiguracija: mcp.servers.{{name}}\nNapaka: {{error}}",

@@ -302,7 +302,7 @@ export const dict = {
   "provider.connect.status.waiting": "Warten auf Autorisierung",
   "provider.connect.status.failed": "Autorisierung fehlgeschlagen: {{error}}",
   "provider.connect.apiKey.description":
-    "Geben Sie Ihren API-Schlüssel für {{provider}} ein, um Ihr Konto zu verbinden und {{provider}}-Modelle in OpenCode zu nutzen.",
+    "Geben Sie Ihren API-Schlüssel für {{provider}} ein, um Ihr Konto zu verbinden und {{provider}}-Modelle in Yushi zu nutzen.",
   "provider.connect.apiKey.label": "API-Schlüssel für {{provider}}",
   "provider.connect.apiKey.placeholder": "API-Schlüssel",
   "provider.connect.apiKey.required": "API-Schlüssel ist erforderlich",
@@ -416,8 +416,6 @@ export const dict = {
   "error.page.action.checking": "Prüfen…",
   "error.page.action.checkUpdates": "Nach Updates suchen",
   "error.page.action.updateTo": "Auf {{version}} aktualisieren",
-  "error.page.report.prefix": "Bitte melden Sie diesen Fehler dem Yushi-Team",
-  "error.page.report.discord": "auf Discord",
   "error.page.version": "Version: {{version}}",
   "error.dev.rootNotFound":
     "Wurzelelement nicht gefunden. Haben Sie vergessen, es in Ihre index.html aufzunehmen? Oder wurde das ID-Attribut falsch geschrieben?",
@@ -1025,7 +1023,7 @@ export const dict = {
     "Ihr Browser konnte nicht geöffnet werden. Wählen Sie Browser öffnen, um es erneut zu versuchen.",
   "provider.connect.oauth.paste.toggle": "Anmeldung von einem anderen Gerät?",
   "provider.connect.oauth.paste.description":
-    "Wenn Ihr Browser den Rechner, auf dem OpenCode läuft, nicht erreicht, fügen Sie die URL ein, zu der er weitergeleitet wurde.",
+    "Wenn Ihr Browser den Rechner, auf dem Yushi läuft, nicht erreicht, fügen Sie die URL ein, zu der er weitergeleitet wurde.",
   "provider.connect.oauth.expired": "Autorisierung abgelaufen",
   "model.details.input.text": "Text",
   "model.details.input.image": "Bild",
@@ -1062,7 +1060,7 @@ export const dict = {
   "dialog.mcp.signIn": "Anmelden",
   "dialog.mcp.signIn.open": "Bei {{name}} anmelden",
   "dialog.mcp.signIn.description":
-    "Ihr Browser wird geöffnet, damit Sie sich bei {{name}} anmelden können. Wenn er den Rechner, auf dem OpenCode läuft, nicht erreicht, fügen Sie unten die URL ein, zu der er weitergeleitet wurde.",
+    "Ihr Browser wird geöffnet, damit Sie sich bei {{name}} anmelden können. Wenn er den Rechner, auf dem Yushi läuft, nicht erreicht, fügen Sie unten die URL ein, zu der er weitergeleitet wurde.",
   "dialog.mcp.signIn.syncFailed": "Angemeldet, aber {{name}} konnte nicht aktualisiert werden: {{error}}",
   "dialog.mcp.error.details":
     "MCP-Server: {{name}}\nStatus: fehlgeschlagen\nKonfiguration: mcp.servers.{{name}}\nFehler: {{error}}",

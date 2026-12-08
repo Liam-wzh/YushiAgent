@@ -177,7 +177,7 @@ export const dict = {
   "provider.connect.status.waiting": "Čaká sa na autorizáciu",
   "provider.connect.status.failed": "Autorizácia zlyhala: {{error}}",
   "provider.connect.apiKey.description":
-    "Zadajte svoj API kľúč {{provider}}, aby ste prepojili svoj účet a mohli používať modely {{provider}} v OpenCode.",
+    "Zadajte svoj API kľúč {{provider}}, aby ste prepojili svoj účet a mohli používať modely {{provider}} v Yushi.",
   "provider.connect.apiKey.label": "API kľúč {{provider}}",
   "provider.connect.apiKey.placeholder": "API kľúč",
   "provider.connect.apiKey.required": "API kľúč je povinný",
@@ -291,8 +291,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Skontrolovať aktualizácie",
   "error.page.action.updateTo": "Aktualizovať na {{version}}",
   "error.page.circular": "[Cyklické]",
-  "error.page.report.prefix": "Nahláste túto chybu tímu Yushi",
-  "error.page.report.discord": "na Discorde",
   "error.page.version": "Verzia: {{version}}",
   "error.dev.rootNotFound":
     "Koreňový prvok sa nenašiel. Pridali ste ho do index.html? Alebo je atribút id napísaný nesprávne?",
@@ -1024,7 +1022,7 @@ export const dict = {
     "Nepodarilo sa otvoriť prehliadač. Ak to chcete skúsiť znova, vyberte Otvoriť prehliadač.",
   "provider.connect.oauth.paste.toggle": "Prihlasujete sa z iného zariadenia?",
   "provider.connect.oauth.paste.description":
-    "Ak sa prehliadač nedostane k počítaču, na ktorom beží OpenCode, vložte URL, na ktorú bol presmerovaný.",
+    "Ak sa prehliadač nedostane k počítaču, na ktorom beží Yushi, vložte URL, na ktorú bol presmerovaný.",
   "provider.connect.oauth.expired": "Platnosť autorizácie vypršala",
   "model.details.input.text": "Text",
   "model.details.input.image": "Obrázok",
@@ -1061,7 +1059,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prihlásiť sa",
   "dialog.mcp.signIn.open": "Prihlásiť sa do {{name}}",
   "dialog.mcp.signIn.description":
-    "Otvorí sa prehliadač, aby ste sa mohli prihlásiť do {{name}}. Ak sa nedostane k počítaču, na ktorom beží OpenCode, vložte nižšie URL, na ktorú bol presmerovaný.",
+    "Otvorí sa prehliadač, aby ste sa mohli prihlásiť do {{name}}. Ak sa nedostane k počítaču, na ktorom beží Yushi, vložte nižšie URL, na ktorú bol presmerovaný.",
   "dialog.mcp.signIn.syncFailed": "Prihlásenie prebehlo, ale {{name}} sa nepodarilo obnoviť: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStav: zlyhal\nKonfigurácia: mcp.servers.{{name}}\nChyba: {{error}}",

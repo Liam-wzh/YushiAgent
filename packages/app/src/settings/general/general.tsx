@@ -7,6 +7,7 @@ import { TimelineDetailControl } from "@/settings/timeline-detail"
 import { useLanguage } from "@/runtime/i18n/language"
 import { usePlatform } from "@/runtime/platform/platform"
 import { ExternalLink } from "@/runtime/platform/external-link"
+import { YUSHI_FEEDBACK_URL } from "@/yushi/links"
 import { PluginSettingsSections } from "@/runtime/plugin/settings-page-view"
 import {
   type BackgroundActivity,
@@ -408,7 +409,7 @@ export const SettingsGeneral: Component = () => {
           <div class="settings-tab-header-actions">
             <ExternalLink
               data-action="settings-help-feedback"
-              href="https://opencode.ai/desktop-feedback"
+              href={YUSHI_FEEDBACK_URL}
               class="inline-flex items-center gap-1.5 text-13-regular text-v2-text-text-muted no-underline hover:text-v2-text-text-base hover:underline"
             >
               {language.t("settings.helpFeedback")}

@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Ygtyýarnama garaşýarys",
   "provider.connect.status.failed": "Ygtyýarnama şowsuz: {{error}}",
   "provider.connect.apiKey.description":
-    "Hasabyňyzy birikdirmek we OpenCode-da {{provider}} modellerini ulanmak üçin {{provider}} API açaryňyzy giriziň.",
+    "Hasabyňyzy birikdirmek we Yushi-de {{provider}} modellerini ulanmak üçin {{provider}} API açaryňyzy giriziň.",
   "provider.connect.apiKey.label": "{{provider}} API açary",
   "provider.connect.apiKey.placeholder": "API açary",
   "provider.connect.apiKey.required": "API açary talap edilýär",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Täzelenmeleri barlaň",
   "error.page.action.updateTo": "{{version}} täzeläň",
   "error.page.circular": "[Tegelek]",
-  "error.page.report.prefix": "Bu ýalňyşlygy Yushi toparyna habar bermegiňizi haýyş edýäris",
-  "error.page.report.discord": "Diskord",
   "error.page.version": "Wersiýa: {{version}}",
   "error.dev.rootNotFound":
     "Kök elementi tapylmady index.html-e goşmagy ýatdan çykardyňyzmy? Ora-da id atributynyň ýalňyş ýazylan bolmagy mümkin?",
@@ -988,7 +986,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Brauzeriňizi açyp bolmady. Täzeden synanyşmak üçin «Brauzeri açyň» saýlaň.",
   "provider.connect.oauth.paste.toggle": "Başga enjamdan girýärsiňizmi?",
   "provider.connect.oauth.paste.description":
-    "Brauzeriňiz OpenCode işleýän kompýutere ýetip bilmese, onuň gönükdirilen URL-ini ýelmäň.",
+    "Brauzeriňiz Yushi işleýän kompýutere ýetip bilmese, onuň gönükdirilen URL-ini ýelmäň.",
   "provider.connect.oauth.expired": "Ygtyýarlandyrmanyň möhleti geçdi",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Şekil",
@@ -1025,7 +1023,7 @@ export const dict = {
   "dialog.mcp.signIn": "Giriň",
   "dialog.mcp.signIn.open": "{{name}} ulgamyna giriň",
   "dialog.mcp.signIn.description":
-    "{{name}} ulgamyna girmegiňiz üçin brauzeriňiz açylýar. Eger ol OpenCode işleýän kompýutere ýetip bilmese, gönükdirilen URL-i aşakda ýelmäň.",
+    "{{name}} ulgamyna girmegiňiz üçin brauzeriňiz açylýar. Eger ol Yushi işleýän kompýutere ýetip bilmese, gönükdirilen URL-i aşakda ýelmäň.",
   "dialog.mcp.signIn.syncFailed": "Girildi, emma {{name}} täzeläp bolmady: {{error}}",
   "dialog.mcp.error.details":
     "MCP serweri: {{name}}\nÝagdaýy: şowsuz\nKonfigurasiýa: mcp.servers.{{name}}\nÝalňyşlyk: {{error}}",

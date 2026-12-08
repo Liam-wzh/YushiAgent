@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Esperant l'autorització",
   "provider.connect.status.failed": "L'autorització ha fallat: {{error}}",
   "provider.connect.apiKey.description":
-    "Introduïu la clau API de {{provider}} per connectar el compte i utilitzar els models de {{provider}} a OpenCode.",
+    "Introduïu la clau API de {{provider}} per connectar el compte i utilitzar els models de {{provider}} a Yushi.",
   "provider.connect.apiKey.label": "Tecla {{provider}} API.",
   "provider.connect.apiKey.placeholder": "tecla API.",
   "provider.connect.apiKey.required": "La clau API és necessària",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Comproveu si hi ha actualitzacions",
   "error.page.action.updateTo": "Actualitza a {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Informeu aquest error a l'equip Yushi.",
-  "error.page.report.discord": "a Discord",
   "error.page.version": "Versió: {{version}}",
   "error.dev.rootNotFound":
     "No s'ha trobat l'element arrel. T'has oblidat d'afegir-lo al teu index.html? O potser l'atribut id s'ha escrit malament?",
@@ -1024,7 +1022,7 @@ export const dict = {
     "No hem pogut obrir el navegador. Seleccioneu Obre el navegador per tornar-ho a provar.",
   "provider.connect.oauth.paste.toggle": "Inicieu la sessió des d'un altre dispositiu?",
   "provider.connect.oauth.paste.description":
-    "Si el navegador no pot accedir a la màquina on s'executa OpenCode, enganxeu l'URL al qual s'ha redirigit.",
+    "Si el navegador no pot accedir a la màquina on s'executa Yushi, enganxeu l'URL al qual s'ha redirigit.",
   "provider.connect.oauth.expired": "L'autorització ha caducat",
   "model.details.input.text": "Text",
   "model.details.input.image": "Imatge",
@@ -1061,7 +1059,7 @@ export const dict = {
   "dialog.mcp.signIn": "Inicia la sessió",
   "dialog.mcp.signIn.open": "Inicia la sessió a {{name}}",
   "dialog.mcp.signIn.description":
-    "S'obrirà el navegador perquè inicieu la sessió a {{name}}. Si no pot accedir a la màquina on s'executa OpenCode, enganxeu a sota l'URL al qual s'ha redirigit.",
+    "S'obrirà el navegador perquè inicieu la sessió a {{name}}. Si no pot accedir a la màquina on s'executa Yushi, enganxeu a sota l'URL al qual s'ha redirigit.",
   "dialog.mcp.signIn.syncFailed": "S'ha iniciat la sessió, però no s'ha pogut actualitzar {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Servidor MCP: {{name}}\nEstat: ha fallat\nConfiguració: mcp.servers.{{name}}\nError: {{error}}",

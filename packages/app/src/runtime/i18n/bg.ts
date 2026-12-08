@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Чака се оторизация",
   "provider.connect.status.failed": "Упълномощаването е неуспешно: {{error}}",
   "provider.connect.apiKey.description":
-    "Въведете своя {{provider}} API ключ, за да свържете акаунта си и да използвате {{provider}} модели в OpenCode.",
+    "Въведете своя {{provider}} API ключ, за да свържете акаунта си и да използвате {{provider}} модели в Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API ключ",
   "provider.connect.apiKey.placeholder": "API ключ",
   "provider.connect.apiKey.required": "Изисква се ключ API",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Проверете за актуализации",
   "error.page.action.updateTo": "Актуализиране до {{version}}",
   "error.page.circular": "[Кръгло]",
-  "error.page.report.prefix": "Моля, докладвайте тази грешка на екипа на Yushi",
-  "error.page.report.discord": "на Discord",
   "error.page.version": "Версия: {{version}}",
   "error.dev.rootNotFound":
     "Основният елемент не е намерен. Забравихте ли да го добавите към вашия index.html? Или може би атрибутът id е изписан неправилно?",
@@ -1005,7 +1003,7 @@ export const dict = {
     "Браузърът не можа да бъде отворен. Изберете „Отваряне на браузъра“, за да опитате отново.",
   "provider.connect.oauth.paste.toggle": "Влизате от друго устройство?",
   "provider.connect.oauth.paste.description":
-    "Ако браузърът ви няма достъп до машината, на която работи OpenCode, поставете URL адреса, към който е бил пренасочен.",
+    "Ако браузърът ви няма достъп до машината, на която работи Yushi, поставете URL адреса, към който е бил пренасочен.",
   "provider.connect.oauth.expired": "Оторизацията е изтекла",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Изображение",
@@ -1042,7 +1040,7 @@ export const dict = {
   "dialog.mcp.signIn": "Вход",
   "dialog.mcp.signIn.open": "Вход в {{name}}",
   "dialog.mcp.signIn.description":
-    "Браузърът ви ще се отвори, за да влезете в {{name}}. Ако няма достъп до машината, на която работи OpenCode, поставете по-долу URL адреса, към който е бил пренасочен.",
+    "Браузърът ви ще се отвори, за да влезете в {{name}}. Ако няма достъп до машината, на която работи Yushi, поставете по-долу URL адреса, към който е бил пренасочен.",
   "dialog.mcp.signIn.syncFailed": "Влязохте, но {{name}} не можа да бъде обновен: {{error}}",
   "dialog.mcp.error.details":
     "MCP сървър: {{name}}\nСъстояние: неуспешно\nКонфигурация: mcp.servers.{{name}}\nГрешка: {{error}}",

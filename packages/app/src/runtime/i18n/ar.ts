@@ -156,7 +156,7 @@ export const dict = {
   "provider.connect.status.waiting": "في انتظار التفويض",
   "provider.connect.status.failed": "فشل التفويض: {{error}}",
   "provider.connect.apiKey.description":
-    "أدخل مفتاح API الخاص بـ {{provider}} لتوصيل حسابك واستخدام نماذج {{provider}} في OpenCode.",
+    "أدخل مفتاح API الخاص بـ {{provider}} لتوصيل حسابك واستخدام نماذج {{provider}} في Yushi.",
   "provider.connect.apiKey.label": "مفتاح API لـ {{provider}}",
   "provider.connect.apiKey.placeholder": "مفتاح API",
   "provider.connect.apiKey.required": "مفتاح API مطلوب",
@@ -278,8 +278,6 @@ export const dict = {
   "error.page.action.checking": "جارٍ التحقق…",
   "error.page.action.checkUpdates": "التحقق من وجود تحديثات",
   "error.page.action.updateTo": "تحديث إلى {{version}}",
-  "error.page.report.prefix": "يرجى الإبلاغ عن هذا الخطأ لفريق Yushi",
-  "error.page.report.discord": "على Discord",
   "error.page.version": "الإصدار: {{version}}",
   "error.dev.rootNotFound":
     "لم يتم العثور على العنصر الجذري. هل نسيت إضافته إلى index.html؟ أو ربما تمت كتابة سمة id بشكل خاطئ؟",
@@ -1043,7 +1041,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "تعذر فتح المتصفح. اختر «فتح المتصفح» للمحاولة مرة أخرى.",
   "provider.connect.oauth.paste.toggle": "هل تسجّل الدخول من جهاز آخر؟",
   "provider.connect.oauth.paste.description":
-    "إذا تعذر على المتصفح الوصول إلى الجهاز الذي يشغّل OpenCode، فالصق عنوان URL الذي أُعيد توجيهه إليه.",
+    "إذا تعذر على المتصفح الوصول إلى الجهاز الذي يشغّل Yushi، فالصق عنوان URL الذي أُعيد توجيهه إليه.",
   "provider.connect.oauth.expired": "انتهت صلاحية التفويض",
   "model.details.input.text": "نص",
   "model.details.input.image": "صورة",
@@ -1080,7 +1078,7 @@ export const dict = {
   "dialog.mcp.signIn": "تسجيل الدخول",
   "dialog.mcp.signIn.open": "تسجيل الدخول إلى {{name}}",
   "dialog.mcp.signIn.description":
-    "سيُفتح المتصفح لتسجيل الدخول إلى {{name}}. إذا تعذر عليه الوصول إلى الجهاز الذي يشغّل OpenCode، فالصق أدناه عنوان URL الذي أُعيد توجيهه إليه.",
+    "سيُفتح المتصفح لتسجيل الدخول إلى {{name}}. إذا تعذر عليه الوصول إلى الجهاز الذي يشغّل Yushi، فالصق أدناه عنوان URL الذي أُعيد توجيهه إليه.",
   "dialog.mcp.signIn.syncFailed": "تم تسجيل الدخول، لكن تعذر تحديث {{name}}: {{error}}",
   "dialog.mcp.error.details": "خادم MCP: {{name}}\nالحالة: فشل\nالتكوين: mcp.servers.{{name}}\nالخطأ: {{error}}",
   "dialog.fork.search.empty": "لم يتم العثور على رسائل",

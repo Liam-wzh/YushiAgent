@@ -91,7 +91,7 @@ export const dict = {
   "provider.connect.status.waiting": "인증 대기 중",
   "provider.connect.status.failed": "인증 실패: {{error}}",
   "provider.connect.apiKey.description":
-    "{{provider}} API 키를 입력하여 계정을 연결하고 OpenCode에서 {{provider}} 모델을 사용하세요.",
+    "{{provider}} API 키를 입력하여 계정을 연결하고 Yushi에서 {{provider}} 모델을 사용하세요.",
   "provider.connect.apiKey.label": "{{provider}} API 키",
   "provider.connect.apiKey.placeholder": "API 키",
   "provider.connect.apiKey.required": "API 키가 필요합니다",
@@ -198,8 +198,6 @@ export const dict = {
   "error.page.action.checking": "확인 중…",
   "error.page.action.checkUpdates": "업데이트 확인",
   "error.page.action.updateTo": "{{version}} 버전으로 업데이트",
-  "error.page.report.prefix": "이 오류를 Yushi 팀에 제보해 주세요: ",
-  "error.page.report.discord": "Discord",
   "error.page.version": "버전: {{version}}",
   "error.dev.rootNotFound":
     "루트 요소를 찾을 수 없습니다. index.html에 추가하는 것을 잊으셨나요? 또는 id 속성의 철자가 틀렸을 수 있습니다.",
@@ -996,7 +994,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "브라우저를 열 수 없습니다. 다시 시도하려면 “브라우저 열기”를 선택하세요.",
   "provider.connect.oauth.paste.toggle": "다른 기기에서 로그인하시나요?",
   "provider.connect.oauth.paste.description":
-    "브라우저가 OpenCode를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 붙여넣으세요.",
+    "브라우저가 Yushi를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 붙여넣으세요.",
   "provider.connect.oauth.expired": "인증이 만료되었습니다",
   "model.details.input.text": "텍스트",
   "model.details.input.image": "이미지",
@@ -1033,7 +1031,7 @@ export const dict = {
   "dialog.mcp.signIn": "로그인",
   "dialog.mcp.signIn.open": "{{name}}에 로그인",
   "dialog.mcp.signIn.description":
-    "{{name}}에 로그인할 수 있도록 브라우저가 열립니다. 브라우저가 OpenCode를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 아래에 붙여넣으세요.",
+    "{{name}}에 로그인할 수 있도록 브라우저가 열립니다. 브라우저가 Yushi를 실행 중인 컴퓨터에 접근할 수 없다면 리디렉션된 URL을 아래에 붙여넣으세요.",
   "dialog.mcp.signIn.syncFailed": "로그인했지만 {{name}}을(를) 새로 고칠 수 없습니다: {{error}}",
   "dialog.mcp.error.details": "MCP 서버: {{name}}\n상태: 실패\n구성: mcp.servers.{{name}}\n오류: {{error}}",
   "dialog.fork.search.empty": "메시지를 찾을 수 없습니다",

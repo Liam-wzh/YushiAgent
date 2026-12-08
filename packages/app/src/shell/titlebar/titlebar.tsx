@@ -51,6 +51,7 @@ import { useSettingsCommand, useSettingsDialog } from "@/settings/command"
 import { TitlebarItems, useTitlebarItems } from "@/runtime/plugin/titlebar-items"
 import { YushiAnnouncementBell } from "@/yushi/announcements"
 import { YushiBalancePill } from "@/yushi/balance-pill"
+import { YUSHI_FEEDBACK_URL } from "@/yushi/links"
 import { createRouteTabSync } from "./route-sync"
 import { createAutoTabSections } from "./auto-tab-sections"
 import {
@@ -978,7 +979,7 @@ export function Titlebar(props: { verticalTabs?: { mount?: HTMLElement } }) {
                                         class="flex h-7 shrink-0 items-center gap-2 rounded-[6px] px-2 text-[13px] leading-4 text-v2-text-text-faint hover:bg-v2-background-bg-layer-02 focus-visible:-outline-offset-2"
                                         onClick={() => {
                                           closeMobileTabs()
-                                          platform.openExternal("https://opencode.ai/desktop-feedback")
+                                          platform.openExternal(YUSHI_FEEDBACK_URL)
                                         }}
                                       >
                                         <Icon name="help" />

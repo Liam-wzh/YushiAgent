@@ -370,7 +370,7 @@ export const dict = {
   "provider.connect.status.waiting": "Aguardando autorização",
   "provider.connect.status.failed": "Autorização falhou: {{error}}",
   "provider.connect.apiKey.description":
-    "Digite sua chave de API do {{provider}} para conectar sua conta e usar modelos do {{provider}} no OpenCode.",
+    "Digite sua chave de API do {{provider}} para conectar sua conta e usar modelos do {{provider}} no Yushi.",
   "provider.connect.apiKey.label": "Chave de API do {{provider}}",
   "provider.connect.apiKey.placeholder": "Chave de API",
   "provider.connect.apiKey.required": "A chave de API é obrigatória",
@@ -483,8 +483,6 @@ export const dict = {
   "error.page.action.checking": "Verificando…",
   "error.page.action.checkUpdates": "Verificar atualizações",
   "error.page.action.updateTo": "Atualizar para {{version}}",
-  "error.page.report.prefix": "Por favor, reporte este erro para a equipe do Yushi",
-  "error.page.report.discord": "no Discord",
   "error.page.version": "Versão: {{version}}",
   "error.dev.rootNotFound":
     "Elemento raiz não encontrado. Você esqueceu de adicioná-lo ao seu index.html? Ou talvez o atributo id foi escrito incorretamente?",
@@ -1031,7 +1029,7 @@ export const dict = {
     "Não foi possível abrir o navegador. Selecione Abrir navegador para tentar novamente.",
   "provider.connect.oauth.paste.toggle": "Fazendo login em outro dispositivo?",
   "provider.connect.oauth.paste.description":
-    "Se o navegador não conseguir acessar a máquina que executa o OpenCode, cole a URL para a qual ele foi redirecionado.",
+    "Se o navegador não conseguir acessar a máquina que executa o Yushi, cole a URL para a qual ele foi redirecionado.",
   "provider.connect.oauth.expired": "A autorização expirou",
   "model.details.input.text": "Texto",
   "model.details.input.image": "Imagem",
@@ -1068,7 +1066,7 @@ export const dict = {
   "dialog.mcp.signIn": "Fazer login",
   "dialog.mcp.signIn.open": "Fazer login em {{name}}",
   "dialog.mcp.signIn.description":
-    "O navegador será aberto para você fazer login em {{name}}. Se ele não conseguir acessar a máquina que executa o OpenCode, cole abaixo a URL para a qual foi redirecionado.",
+    "O navegador será aberto para você fazer login em {{name}}. Se ele não conseguir acessar a máquina que executa o Yushi, cole abaixo a URL para a qual foi redirecionado.",
   "dialog.mcp.signIn.syncFailed": "Login feito, mas não foi possível atualizar {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Servidor MCP: {{name}}\nStatus: falhou\nConfiguração: mcp.servers.{{name}}\nErro: {{error}}",

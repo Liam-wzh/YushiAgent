@@ -297,7 +297,7 @@ export const dict = {
   "provider.connect.status.waiting": "Venter på godkendelse",
   "provider.connect.status.failed": "Godkendelse mislykkedes: {{error}}",
   "provider.connect.apiKey.description":
-    "Indtast din API-nøgle til {{provider}} for at forbinde din konto og bruge modeller fra {{provider}} i OpenCode.",
+    "Indtast din API-nøgle til {{provider}} for at forbinde din konto og bruge modeller fra {{provider}} i Yushi.",
   "provider.connect.apiKey.label": "API-nøgle til {{provider}}",
   "provider.connect.apiKey.placeholder": "API-nøgle",
   "provider.connect.apiKey.required": "API-nøgle er påkrævet",
@@ -425,8 +425,6 @@ export const dict = {
   "error.page.action.checking": "Tjekker…",
   "error.page.action.checkUpdates": "Tjek for opdateringer",
   "error.page.action.updateTo": "Opdater til {{version}}",
-  "error.page.report.prefix": "Rapporter venligst denne fejl til Yushi-teamet",
-  "error.page.report.discord": "på Discord",
   "error.page.version": "Version: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1052,7 +1050,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Vi kunne ikke åbne din browser. Vælg Åbn browser for at prøve igen.",
   "provider.connect.oauth.paste.toggle": "Logger du ind fra en anden enhed?",
   "provider.connect.oauth.paste.description":
-    "Hvis din browser ikke kan nå den maskine, der kører OpenCode, så indsæt den URL, den blev omdirigeret til.",
+    "Hvis din browser ikke kan nå den maskine, der kører Yushi, så indsæt den URL, den blev omdirigeret til.",
   "provider.connect.oauth.expired": "Godkendelsen er udløbet",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Billede",
@@ -1089,7 +1087,7 @@ export const dict = {
   "dialog.mcp.signIn": "Log ind",
   "dialog.mcp.signIn.open": "Log ind på {{name}}",
   "dialog.mcp.signIn.description":
-    "Din browser åbnes, så du kan logge ind på {{name}}. Hvis den ikke kan nå den maskine, der kører OpenCode, så indsæt den URL, den blev omdirigeret til, nedenfor.",
+    "Din browser åbnes, så du kan logge ind på {{name}}. Hvis den ikke kan nå den maskine, der kører Yushi, så indsæt den URL, den blev omdirigeret til, nedenfor.",
   "dialog.mcp.signIn.syncFailed": "Logget ind, men kunne ikke opdatere {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: fejlede\nKonfiguration: mcp.servers.{{name}}\nFejl: {{error}}",

@@ -172,7 +172,7 @@ export const dict = {
   "provider.connect.status.waiting": "等待授權",
   "provider.connect.status.failed": "授權失敗: {{error}}",
   "provider.connect.apiKey.description":
-    "輸入你的 {{provider}} API 金鑰以連線帳戶，並在 OpenCode 中使用 {{provider}} 模型。",
+    "輸入你的 {{provider}} API 金鑰以連線帳戶，並在 Yushi 中使用 {{provider}} 模型。",
   "provider.connect.apiKey.label": "{{provider}} API 金鑰",
   "provider.connect.apiKey.placeholder": "API 金鑰",
   "provider.connect.apiKey.required": "API 金鑰為必填",
@@ -304,8 +304,6 @@ export const dict = {
   "error.page.action.checking": "檢查中…",
   "error.page.action.checkUpdates": "檢查更新",
   "error.page.action.updateTo": "更新到 {{version}}",
-  "error.page.report.prefix": "請將此錯誤回報給 Yushi 團隊",
-  "error.page.report.discord": "在 Discord 上",
   "error.page.version": "版本: {{version}}",
 
   "error.dev.rootNotFound": "找不到根元素。你是不是忘了把它新增到 index.html？或者 id 屬性拼錯了？",
@@ -1045,7 +1043,7 @@ export const dict = {
   "provider.connect.oauth.openBrowser": "開啟瀏覽器",
   "provider.connect.oauth.browserFailed": "無法開啟你的瀏覽器。請選取「開啟瀏覽器」再試一次。",
   "provider.connect.oauth.paste.toggle": "從其他裝置登入？",
-  "provider.connect.oauth.paste.description": "如果你的瀏覽器無法連到執行 OpenCode 的電腦，請貼上它重新導向後的 URL。",
+  "provider.connect.oauth.paste.description": "如果你的瀏覽器無法連到執行 Yushi 的電腦，請貼上它重新導向後的 URL。",
   "provider.connect.oauth.expired": "授權已過期",
   "model.details.input.text": "文字",
   "model.details.input.image": "圖片",
@@ -1082,7 +1080,7 @@ export const dict = {
   "dialog.mcp.signIn": "登入",
   "dialog.mcp.signIn.open": "登入 {{name}}",
   "dialog.mcp.signIn.description":
-    "瀏覽器會開啟讓你登入 {{name}}。如果它無法連到執行 OpenCode 的電腦，請將重新導向後的 URL 貼到下方。",
+    "瀏覽器會開啟讓你登入 {{name}}。如果它無法連到執行 Yushi 的電腦，請將重新導向後的 URL 貼到下方。",
   "dialog.mcp.signIn.syncFailed": "已登入，但無法重新整理 {{name}}：{{error}}",
   "dialog.mcp.error.details": "MCP 伺服器：{{name}}\n狀態：失敗\n設定：mcp.servers.{{name}}\n錯誤：{{error}}",
   "dialog.fork.search.empty": "找不到訊息",

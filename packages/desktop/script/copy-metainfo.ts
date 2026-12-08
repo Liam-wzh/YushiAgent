@@ -1,4 +1,5 @@
 import { resolveChannel } from "./utils"
+import { YUSHI_FEEDBACK_URL } from "../../app/src/yushi/links"
 
 const arg = process.argv[2]
 
@@ -20,8 +21,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   <name>${productName}</name>
   <summary>${summary}</summary>
 
-  <developer id="ly.anoma">
-    <name>Anomaly Innovations Inc.</name>
+  <developer id="io.github.liam-wzh">
+    <name>Yushi</name>
   </developer>
 
   <description>
@@ -34,15 +35,9 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
 
   <content_rating type="oars-1.1" />
 
-  <url type="bugtracker">https://github.com/anomalyco/opencode/issues</url>
-  <url type="homepage">https://opencode.ai</url>
-  <url type="vcs-browser">https://github.com/anomalyco/opencode</url>
-
-  <screenshots>
-    <screenshot type="default">
-      <image>https://raw.githubusercontent.com/anomalyco/opencode/b75d4d1c5ec449585d515c756fc81f080a157a9a/packages/web/src/assets/lander/screenshot.png</image>
-    </screenshot>
-  </screenshots>
+  <url type="bugtracker">${YUSHI_FEEDBACK_URL}</url>
+  <url type="homepage">https://aixyushi.com</url>
+  <url type="vcs-browser">https://github.com/Liam-wzh/YushiAgent</url>
 </component>
 `
 

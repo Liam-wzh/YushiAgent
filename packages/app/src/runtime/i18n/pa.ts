@@ -158,7 +158,7 @@ export const dict = {
   "provider.connect.status.waiting": "اختیار ملن دی اڈیک اے",
   "provider.connect.status.failed": "اختیار نئیں مل سکیا: \u2068{{error}}\u2069",
   "provider.connect.apiKey.description":
-    "اپنے اکاؤنٹ نوں جوڑن لئی اپنی \u2068{{provider}}\u2069 API کلید درج کرو تے OpenCode وچ \u2068{{provider}}\u2069 ماڈل ورتو۔",
+    "اپنے اکاؤنٹ نوں جوڑن لئی اپنی \u2068{{provider}}\u2069 API کلید درج کرو تے Yushi وچ \u2068{{provider}}\u2069 ماڈل ورتو۔",
   "provider.connect.apiKey.label": "\u2068{{provider}}\u2069 API کلید",
   "provider.connect.apiKey.placeholder": "API کلید",
   "provider.connect.apiKey.required": "API کلید دی لوڑ اے",
@@ -275,8 +275,6 @@ export const dict = {
   "error.page.action.checkUpdates": "اپ ڈیٹس لئی چیک کرو",
   "error.page.action.updateTo": "\u2068{{version}}\u2069 تے اپ ڈیٹ کرو",
   "error.page.circular": "[چکری]",
-  "error.page.report.prefix": "مہربانی کر کے اس غلطی دی اطلاع Yushi ٹیم نوں دیو",
-  "error.page.report.discord": "Discord تے",
   "error.page.version": "ورژن: \u2068{{version}}\u2069",
   "error.dev.rootNotFound":
     "عنصر نئیں لبیا۔ کی تسی ایہنوں اپنے index.html چ شامل کرنا بھل گئے او؟ یا شاید id وصف غلط ہجے ہو گیا اے؟",
@@ -1005,7 +1003,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "اسیں تہاڈا براؤزر نئیں کھول سکے۔ فیر کوشش کرن لئی «براؤزر کھولو» چنو۔",
   "provider.connect.oauth.paste.toggle": "کسے ہور ڈیوائس توں سائن ان کر رہے او؟",
   "provider.connect.oauth.paste.description":
-    "جے تہاڈا براؤزر OpenCode چلان آلی مشین تک نئیں اپڑ سکدا، تے جس URL تے ری ڈائریکٹ ہویا اوہ چپکاؤ۔",
+    "جے تہاڈا براؤزر Yushi چلان آلی مشین تک نئیں اپڑ سکدا، تے جس URL تے ری ڈائریکٹ ہویا اوہ چپکاؤ۔",
   "provider.connect.oauth.expired": "اجازت دی میعاد مُک گئی",
   "model.details.input.text": "متن",
   "model.details.input.image": "تصویر",
@@ -1042,7 +1040,7 @@ export const dict = {
   "dialog.mcp.signIn": "سائن ان کرو",
   "dialog.mcp.signIn.open": "⁨{{name}}⁩ وچ سائن ان کرو",
   "dialog.mcp.signIn.description":
-    "تہاڈا براؤزر کھلے گا تاں جو تسیں ⁨{{name}}⁩ وچ سائن ان کر سکو۔ جے ایہہ OpenCode چلان آلی مشین تک نئیں اپڑ سکدا، تے جس URL تے ری ڈائریکٹ ہویا اوہ تھلے چپکاؤ۔",
+    "تہاڈا براؤزر کھلے گا تاں جو تسیں ⁨{{name}}⁩ وچ سائن ان کر سکو۔ جے ایہہ Yushi چلان آلی مشین تک نئیں اپڑ سکدا، تے جس URL تے ری ڈائریکٹ ہویا اوہ تھلے چپکاؤ۔",
   "dialog.mcp.signIn.syncFailed": "سائن ان ہو گیا، پر ⁨{{name}}⁩ ریفریش نئیں ہو سکیا: ⁨{{error}}⁩",
   "dialog.mcp.error.details": "MCP سرور: {{name}}\nحالت: ناکام\nکنفگریشن: mcp.servers.{{name}}\nغلطی: {{error}}",
   "dialog.fork.search.empty": "کوئی سنیہا نئیں لبھیا",

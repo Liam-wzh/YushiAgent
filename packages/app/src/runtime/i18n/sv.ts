@@ -351,7 +351,7 @@ export const dict = {
   "provider.connect.status.waiting": "Väntar på auktorisering",
   "provider.connect.status.failed": "Auktorisering misslyckades: {{error}}",
   "provider.connect.apiKey.description":
-    "Ange din {{provider}}-API-nyckel för att ansluta ditt konto och använda {{provider}}-modeller i OpenCode.",
+    "Ange din {{provider}}-API-nyckel för att ansluta ditt konto och använda {{provider}}-modeller i Yushi.",
   "provider.connect.apiKey.label": "{{provider}}-API-nyckel",
   "provider.connect.apiKey.placeholder": "API-nyckel",
   "provider.connect.apiKey.required": "API-nyckel krävs",
@@ -468,8 +468,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Sök efter uppdateringar",
   "error.page.action.updateTo": "Uppdatera till {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Rapportera det här felet till Yushi-teamet",
-  "error.page.report.discord": "på Discord",
   "error.page.version": "Version: {{version}}",
   "error.dev.rootNotFound":
     "Rotelementet hittades inte. Har du glömt att lägga till det i din index.html? Eller kanske id-attributet är felstavat?",
@@ -998,7 +996,7 @@ export const dict = {
     "Vi kunde inte öppna webbläsaren. Välj Öppna webbläsaren för att försöka igen.",
   "provider.connect.oauth.paste.toggle": "Loggar du in från en annan enhet?",
   "provider.connect.oauth.paste.description":
-    "Om webbläsaren inte når datorn som kör OpenCode klistrar du in URL:en den omdirigerades till.",
+    "Om webbläsaren inte når datorn som kör Yushi klistrar du in URL:en den omdirigerades till.",
   "provider.connect.oauth.expired": "Auktoriseringen har gått ut",
   "model.details.input.text": "Text",
   "model.details.input.image": "Bild",
@@ -1035,7 +1033,7 @@ export const dict = {
   "dialog.mcp.signIn": "Logga in",
   "dialog.mcp.signIn.open": "Logga in på {{name}}",
   "dialog.mcp.signIn.description":
-    "Webbläsaren öppnas så att du kan logga in på {{name}}. Om den inte når datorn som kör OpenCode klistrar du in URL:en den omdirigerades till nedan.",
+    "Webbläsaren öppnas så att du kan logga in på {{name}}. Om den inte når datorn som kör Yushi klistrar du in URL:en den omdirigerades till nedan.",
   "dialog.mcp.signIn.syncFailed": "Inloggad, men det gick inte att uppdatera {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: misslyckades\nKonfiguration: mcp.servers.{{name}}\nFel: {{error}}",

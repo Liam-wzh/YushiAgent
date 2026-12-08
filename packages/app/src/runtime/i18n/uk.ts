@@ -185,7 +185,7 @@ export const dict = {
   "provider.connect.status.waiting": "Очікування авторизації",
   "provider.connect.status.failed": "Авторизація не вдалася: {{error}}",
   "provider.connect.apiKey.description":
-    "Введіть ключ API {{provider}}, щоб підключити обліковий запис і використовувати моделі {{provider}} у OpenCode.",
+    "Введіть ключ API {{provider}}, щоб підключити обліковий запис і використовувати моделі {{provider}} у Yushi.",
   "provider.connect.apiKey.label": "Ключ API {{provider}}",
   "provider.connect.apiKey.placeholder": "Ключ API",
   "provider.connect.apiKey.required": "Ключ API обов'язковий",
@@ -319,8 +319,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Перевірити оновлення",
   "error.page.action.updateTo": "Оновити до {{version}}",
   "error.page.circular": "[Циклічне]",
-  "error.page.report.prefix": "Будь ласка, повідомте про цю помилку команді Yushi",
-  "error.page.report.discord": "у Discord",
   "error.page.version": "Версія: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1080,7 +1078,7 @@ export const dict = {
     "Не вдалося відкрити браузер. Виберіть «Відкрити браузер», щоб спробувати ще раз.",
   "provider.connect.oauth.paste.toggle": "Входите з іншого пристрою?",
   "provider.connect.oauth.paste.description":
-    "Якщо браузер не може зв’язатися з машиною, на якій працює OpenCode, вставте URL, на який вас перенаправило.",
+    "Якщо браузер не може зв’язатися з машиною, на якій працює Yushi, вставте URL, на який вас перенаправило.",
   "provider.connect.oauth.expired": "Термін дії авторизації минув",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Зображення",
@@ -1117,7 +1115,7 @@ export const dict = {
   "dialog.mcp.signIn": "Увійти",
   "dialog.mcp.signIn.open": "Увійти в {{name}}",
   "dialog.mcp.signIn.description":
-    "Відкриється браузер, щоб ви могли увійти в {{name}}. Якщо він не може зв’язатися з машиною, на якій працює OpenCode, вставте нижче URL, на який вас перенаправило.",
+    "Відкриється браузер, щоб ви могли увійти в {{name}}. Якщо він не може зв’язатися з машиною, на якій працює Yushi, вставте нижче URL, на який вас перенаправило.",
   "dialog.mcp.signIn.syncFailed": "Вхід виконано, але не вдалося оновити {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Сервер MCP: {{name}}\nСтатус: помилка\nКонфігурація: mcp.servers.{{name}}\nПомилка: {{error}}",

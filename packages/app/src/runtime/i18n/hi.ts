@@ -157,7 +157,7 @@ export const dict = {
   "provider.connect.status.waiting": "प्राधिकरण की प्रतीक्षा हो रही है",
   "provider.connect.status.failed": "प्राधिकरण विफल: {{error}}",
   "provider.connect.apiKey.description":
-    "अपने खाते को कनेक्ट करने के लिए अपनी {{provider}} API कुंजी दर्ज करें और OpenCode में {{provider}} मॉडल का उपयोग करें।",
+    "अपने खाते को कनेक्ट करने के लिए अपनी {{provider}} API कुंजी दर्ज करें और Yushi में {{provider}} मॉडल का उपयोग करें।",
   "provider.connect.apiKey.label": "{{provider}} API कुंजी",
   "provider.connect.apiKey.placeholder": "API कुंजी",
   "provider.connect.apiKey.required": "API कुंजी आवश्यक है",
@@ -274,8 +274,6 @@ export const dict = {
   "error.page.action.checkUpdates": "अद्यतन के लिए जाँच",
   "error.page.action.updateTo": "{{version}} पर अपडेट करें",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "कृपया इस त्रुटि की रिपोर्ट Yushi टीम को करें",
-  "error.page.report.discord": "Discord पर",
   "error.page.version": "संस्करण: {{version}}",
   "error.dev.rootNotFound":
     "मूल तत्व नहीं मिला. क्या आप इसे अपने index.html में जोड़ना भूल गए? या हो सकता है कि आईडी विशेषता गलत वर्तनी हो गई हो?",
@@ -999,7 +997,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": 'आपका ब्राउज़र नहीं खुल सका। पुनः प्रयास करने के लिए "ब्राउज़र खोलें" चुनें।',
   "provider.connect.oauth.paste.toggle": "किसी अन्य डिवाइस से साइन इन करना है?",
   "provider.connect.oauth.paste.description":
-    "अगर आपका ब्राउज़र OpenCode चलाने वाली मशीन तक नहीं पहुँच पाता, तो जिस URL पर वह रीडायरेक्ट हुआ उसे चिपकाएँ।",
+    "अगर आपका ब्राउज़र Yushi चलाने वाली मशीन तक नहीं पहुँच पाता, तो जिस URL पर वह रीडायरेक्ट हुआ उसे चिपकाएँ।",
   "provider.connect.oauth.expired": "प्राधिकरण समाप्त हो गया",
   "model.details.input.text": "टेक्स्ट",
   "model.details.input.image": "छवि",
@@ -1036,7 +1034,7 @@ export const dict = {
   "dialog.mcp.signIn": "साइन इन करें",
   "dialog.mcp.signIn.open": "{{name}} में साइन इन करें",
   "dialog.mcp.signIn.description":
-    "आपका ब्राउज़र खुलेगा ताकि आप {{name}} में साइन इन कर सकें। अगर यह OpenCode चलाने वाली मशीन तक नहीं पहुँच पाता, तो जिस URL पर यह रीडायरेक्ट हुआ उसे नीचे चिपकाएँ।",
+    "आपका ब्राउज़र खुलेगा ताकि आप {{name}} में साइन इन कर सकें। अगर यह Yushi चलाने वाली मशीन तक नहीं पहुँच पाता, तो जिस URL पर यह रीडायरेक्ट हुआ उसे नीचे चिपकाएँ।",
   "dialog.mcp.signIn.syncFailed": "साइन इन हो गया, लेकिन {{name}} रीफ़्रेश नहीं हो सका: {{error}}",
   "dialog.mcp.error.details":
     "MCP सर्वर: {{name}}\nस्थिति: विफल\nकॉन्फ़िगरेशन: mcp.servers.{{name}}\nत्रुटि: {{error}}",

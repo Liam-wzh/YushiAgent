@@ -357,7 +357,7 @@ export const dict = {
   "provider.connect.status.waiting": "Wachten op autorisatie",
   "provider.connect.status.failed": "Autorisatie mislukt: {{error}}",
   "provider.connect.apiKey.description":
-    "Voer je {{provider}}-API-sleutel in om je account te koppelen en {{provider}}-modellen in OpenCode te gebruiken.",
+    "Voer je {{provider}}-API-sleutel in om je account te koppelen en {{provider}}-modellen in Yushi te gebruiken.",
   "provider.connect.apiKey.label": "{{provider}}-API-sleutel",
   "provider.connect.apiKey.placeholder": "API-sleutel",
   "provider.connect.apiKey.required": "API-sleutel is vereist",
@@ -474,8 +474,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Controleer op updates",
   "error.page.action.updateTo": "Update naar {{version}}",
   "error.page.circular": "[Circulair]",
-  "error.page.report.prefix": "Rapporteer deze fout aan het Yushi-team",
-  "error.page.report.discord": "op Discord",
   "error.page.version": "Versie: {{version}}",
   "error.dev.rootNotFound":
     "Root-element niet gevonden. Ben je vergeten het toe te voegen aan je index.html? Of is het id-attribuut misschien verkeerd gespeld?",
@@ -1009,7 +1007,7 @@ export const dict = {
     "We konden je browser niet openen. Selecteer Browser openen om het opnieuw te proberen.",
   "provider.connect.oauth.paste.toggle": "Aanmelden vanaf een ander apparaat?",
   "provider.connect.oauth.paste.description":
-    "Als je browser de machine waarop OpenCode draait niet kan bereiken, plak dan de URL waarnaar je bent doorgestuurd.",
+    "Als je browser de machine waarop Yushi draait niet kan bereiken, plak dan de URL waarnaar je bent doorgestuurd.",
   "provider.connect.oauth.expired": "Autorisatie verlopen",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Afbeelding",
@@ -1046,7 +1044,7 @@ export const dict = {
   "dialog.mcp.signIn": "Aanmelden",
   "dialog.mcp.signIn.open": "Aanmelden bij {{name}}",
   "dialog.mcp.signIn.description":
-    "Je browser wordt geopend zodat je je kunt aanmelden bij {{name}}. Als die de machine waarop OpenCode draait niet kan bereiken, plak dan hieronder de URL waarnaar je bent doorgestuurd.",
+    "Je browser wordt geopend zodat je je kunt aanmelden bij {{name}}. Als die de machine waarop Yushi draait niet kan bereiken, plak dan hieronder de URL waarnaar je bent doorgestuurd.",
   "dialog.mcp.signIn.syncFailed": "Aangemeld, maar kan {{name}} niet vernieuwen: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nStatus: mislukt\nConfiguratie: mcp.servers.{{name}}\nFout: {{error}}",

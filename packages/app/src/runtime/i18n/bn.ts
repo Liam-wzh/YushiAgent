@@ -156,7 +156,7 @@ export const dict = {
   "provider.connect.status.waiting": "অনুমোদনের জন্য অপেক্ষা করা হচ্ছে",
   "provider.connect.status.failed": "অনুমোদন ব্যর্থ হয়েছে: {{error}}",
   "provider.connect.apiKey.description":
-    "আপনার অ্যাকাউন্ট সংযোগ করতে আপনার {{provider}} API কী লিখুন এবং OpenCode-এ {{provider}} মডেলগুলি ব্যবহার করুন৷",
+    "আপনার অ্যাকাউন্ট সংযোগ করতে আপনার {{provider}} API কী লিখুন এবং Yushi-এ {{provider}} মডেলগুলি ব্যবহার করুন৷",
   "provider.connect.apiKey.label": "{{provider}} API কী",
   "provider.connect.apiKey.placeholder": "API কী",
   "provider.connect.apiKey.required": "API কী প্রয়োজন",
@@ -270,8 +270,6 @@ export const dict = {
   "error.page.action.checkUpdates": "আপডেটের জন্য চেক করুন",
   "error.page.action.updateTo": "{{version}}-এ আপডেট করুন",
   "error.page.circular": "[সার্কুলার]",
-  "error.page.report.prefix": "অনুগ্রহ করে এই ত্রুটিটি Yushi টিমের কাছে রিপোর্ট করুন",
-  "error.page.report.discord": "Discord-এ",
   "error.page.version": "সংস্করণ: {{version}}",
   "error.dev.rootNotFound":
     "মূল উপাদান পাওয়া যায়নি. আপনি কি আপনার index.html এ যোগ করতে ভুলে গেছেন? অথবা হয়তো আইডি অ্যাট্রিবিউট ভুল বানান হয়েছে?",
@@ -999,7 +997,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "আপনার ব্রাউজার খোলা যায়নি। আবার চেষ্টা করতে ব্রাউজার খুলুন নির্বাচন করুন।",
   "provider.connect.oauth.paste.toggle": "অন্য ডিভাইস থেকে সাইন ইন করছেন?",
   "provider.connect.oauth.paste.description":
-    "আপনার ব্রাউজার যদি OpenCode চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি পেস্ট করুন।",
+    "আপনার ব্রাউজার যদি Yushi চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি পেস্ট করুন।",
   "provider.connect.oauth.expired": "অনুমোদনের মেয়াদ শেষ হয়েছে",
   "model.details.input.text": "টেক্সট",
   "model.details.input.image": "ছবি",
@@ -1036,7 +1034,7 @@ export const dict = {
   "dialog.mcp.signIn": "সাইন ইন",
   "dialog.mcp.signIn.open": "{{name}}-এ সাইন ইন করুন",
   "dialog.mcp.signIn.description":
-    "{{name}}-এ সাইন ইন করার জন্য আপনার ব্রাউজার খুলবে। এটি যদি OpenCode চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি নিচে পেস্ট করুন।",
+    "{{name}}-এ সাইন ইন করার জন্য আপনার ব্রাউজার খুলবে। এটি যদি Yushi চালানো মেশিনে পৌঁছাতে না পারে, তবে যে URL-এ রিডাইরেক্ট করা হয়েছে সেটি নিচে পেস্ট করুন।",
   "dialog.mcp.signIn.syncFailed": "সাইন ইন হয়েছে, কিন্তু {{name}} রিফ্রেশ করা যায়নি: {{error}}",
   "dialog.mcp.error.details":
     "MCP সার্ভার: {{name}}\nস্থিতি: ব্যর্থ\nকনফিগারেশন: mcp.servers.{{name}}\nত্রুটি: {{error}}",

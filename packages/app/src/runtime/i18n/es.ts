@@ -382,7 +382,7 @@ export const dict = {
   "provider.connect.status.waiting": "Esperando autorización",
   "provider.connect.status.failed": "Autorización fallida: {{error}}",
   "provider.connect.apiKey.description":
-    "Introduce tu clave API de {{provider}} para conectar tu cuenta y usar modelos de {{provider}} en OpenCode.",
+    "Introduce tu clave API de {{provider}} para conectar tu cuenta y usar modelos de {{provider}} en Yushi.",
   "provider.connect.apiKey.label": "Clave API de {{provider}}",
   "provider.connect.apiKey.placeholder": "Clave API",
   "provider.connect.apiKey.required": "La clave API es obligatoria",
@@ -511,8 +511,6 @@ export const dict = {
   "error.page.action.checking": "Comprobando…",
   "error.page.action.checkUpdates": "Buscar actualizaciones",
   "error.page.action.updateTo": "Actualizar a {{version}}",
-  "error.page.report.prefix": "Informa de este error al equipo de Yushi",
-  "error.page.report.discord": "en Discord",
   "error.page.version": "Versión: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1084,7 +1082,7 @@ export const dict = {
     "No pudimos abrir tu navegador. Selecciona Abrir navegador para intentarlo de nuevo.",
   "provider.connect.oauth.paste.toggle": "¿Inicias sesión desde otro dispositivo?",
   "provider.connect.oauth.paste.description":
-    "Si tu navegador no puede acceder al equipo que ejecuta OpenCode, pega la URL a la que fue redirigido.",
+    "Si tu navegador no puede acceder al equipo que ejecuta Yushi, pega la URL a la que fue redirigido.",
   "provider.connect.oauth.expired": "La autorización caducó",
   "model.details.input.text": "Texto",
   "model.details.input.image": "Imagen",
@@ -1121,7 +1119,7 @@ export const dict = {
   "dialog.mcp.signIn": "Iniciar sesión",
   "dialog.mcp.signIn.open": "Iniciar sesión en {{name}}",
   "dialog.mcp.signIn.description":
-    "Se abrirá tu navegador para que inicies sesión en {{name}}. Si no puede acceder al equipo que ejecuta OpenCode, pega abajo la URL a la que fue redirigido.",
+    "Se abrirá tu navegador para que inicies sesión en {{name}}. Si no puede acceder al equipo que ejecuta Yushi, pega abajo la URL a la que fue redirigido.",
   "dialog.mcp.signIn.syncFailed": "Sesión iniciada, pero no se pudo actualizar {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Servidor MCP: {{name}}\nEstado: fallido\nConfiguración: mcp.servers.{{name}}\nError: {{error}}",

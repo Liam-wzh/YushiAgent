@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Gaida autorizāciju",
   "provider.connect.status.failed": "Autorizācija neizdevās: {{error}}",
   "provider.connect.apiKey.description":
-    "Ievadiet savu {{provider}} API atslēgu, lai savienotu kontu un izmantotu {{provider}} modeļus OpenCode.",
+    "Ievadiet savu {{provider}} API atslēgu, lai savienotu kontu un izmantotu {{provider}} modeļus Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API atslēga",
   "provider.connect.apiKey.placeholder": "API atslēga",
   "provider.connect.apiKey.required": "Nepieciešama API atslēga",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Pārbaudīt atjauninājumus",
   "error.page.action.updateTo": "Atjaunināt uz {{version}}",
   "error.page.circular": "[Ciklisks]",
-  "error.page.report.prefix": "Lūdzu, ziņojiet par šo kļūdu Yushi komandai",
-  "error.page.report.discord": "Discord",
   "error.page.version": "Versija: {{version}}",
   "error.dev.rootNotFound":
     "Saknes elements nav atrasts. Vai aizmirsāt to pievienot index.html? Vai arī id atribūts ir kļūdaini uzrakstīts?",
@@ -1015,7 +1013,7 @@ export const dict = {
     "Neizdevās atvērt pārlūkprogrammu. Izvēlieties “Atvērt pārlūkprogrammu”, lai mēģinātu vēlreiz.",
   "provider.connect.oauth.paste.toggle": "Pierakstāties no citas ierīces?",
   "provider.connect.oauth.paste.description":
-    "Ja pārlūkprogramma nevar sasniegt datoru, kurā darbojas OpenCode, ielīmējiet URL, uz kuru tā tika novirzīta.",
+    "Ja pārlūkprogramma nevar sasniegt datoru, kurā darbojas Yushi, ielīmējiet URL, uz kuru tā tika novirzīta.",
   "provider.connect.oauth.expired": "Autorizācijas termiņš beidzies",
   "model.details.input.text": "Teksts",
   "model.details.input.image": "Attēls",
@@ -1052,7 +1050,7 @@ export const dict = {
   "dialog.mcp.signIn": "Pierakstīties",
   "dialog.mcp.signIn.open": "Pierakstīties pakalpojumā {{name}}",
   "dialog.mcp.signIn.description":
-    "Tiks atvērta pārlūkprogramma, lai jūs varētu pierakstīties pakalpojumā {{name}}. Ja tā nevar sasniegt datoru, kurā darbojas OpenCode, ielīmējiet zemāk URL, uz kuru tā tika novirzīta.",
+    "Tiks atvērta pārlūkprogramma, lai jūs varētu pierakstīties pakalpojumā {{name}}. Ja tā nevar sasniegt datoru, kurā darbojas Yushi, ielīmējiet zemāk URL, uz kuru tā tika novirzīta.",
   "dialog.mcp.signIn.syncFailed": "Pierakstīšanās izdevās, bet neizdevās atsvaidzināt {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP serveris: {{name}}\nStatuss: neizdevās\nKonfigurācija: mcp.servers.{{name}}\nKļūda: {{error}}",

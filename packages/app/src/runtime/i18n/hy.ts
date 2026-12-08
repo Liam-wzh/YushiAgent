@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Սպասում է թույլտվության",
   "provider.connect.status.failed": "Լիազորումը ձախողվեց՝ {{error}}",
   "provider.connect.apiKey.description":
-    "Մուտքագրեք ձեր {{provider}} API բանալին՝ ձեր հաշիվը միացնելու և OpenCode-ում {{provider}} մոդելներ օգտագործելու համար։",
+    "Մուտքագրեք ձեր {{provider}} API բանալին՝ ձեր հաշիվը միացնելու և Yushi-ում {{provider}} մոդելներ օգտագործելու համար։",
   "provider.connect.apiKey.label": "{{provider}} API բանալի",
   "provider.connect.apiKey.placeholder": "API բանալի",
   "provider.connect.apiKey.required": "API բանալի է պահանջվում",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Ստուգեք թարմացումների համար",
   "error.page.action.updateTo": "Թարմացնել {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Խնդրում ենք հայտնել այս սխալի մասին Yushi թիմին",
-  "error.page.report.discord": "Discord",
   "error.page.version": "Տարբերակ՝ {{version}}",
   "error.dev.rootNotFound":
     "Արմատային տարրը չի գտնվել։ Մոռացե՞լ եք այն ավելացնել ձեր index.html-ում: Կամ գուցե id հատկանիշը սխալ է գրվել:",
@@ -994,7 +992,7 @@ export const dict = {
     "Չհաջողվեց բացել ձեր դիտարկիչը։ Ընտրեք «Բացել դիտարկիչը»՝ կրկին փորձելու համար։",
   "provider.connect.oauth.paste.toggle": "Մուտք եք գործում այլ սարքի՞ց",
   "provider.connect.oauth.paste.description":
-    "Եթե ձեր դիտարկիչը չի կարողանում հասնել OpenCode-ն աշխատեցնող մեքենային, տեղադրեք այն URL-ը, որին այն վերահղվել է։",
+    "Եթե ձեր դիտարկիչը չի կարողանում հասնել Yushi-ն աշխատեցնող մեքենային, տեղադրեք այն URL-ը, որին այն վերահղվել է։",
   "provider.connect.oauth.expired": "Լիազորման ժամկետը սպառվեց",
   "model.details.input.text": "Տեքստ",
   "model.details.input.image": "Պատկեր",
@@ -1031,7 +1029,7 @@ export const dict = {
   "dialog.mcp.signIn": "Մուտք գործել",
   "dialog.mcp.signIn.open": "Մուտք գործել {{name}}",
   "dialog.mcp.signIn.description":
-    "Ձեր դիտարկիչը կբացվի, որպեսզի կարողանաք մուտք գործել {{name}}։ Եթե այն չի կարողանում հասնել OpenCode-ն աշխատեցնող մեքենային, տեղադրեք ստորև այն URL-ը, որին այն վերահղվել է։",
+    "Ձեր դիտարկիչը կբացվի, որպեսզի կարողանաք մուտք գործել {{name}}։ Եթե այն չի կարողանում հասնել Yushi-ն աշխատեցնող մեքենային, տեղադրեք ստորև այն URL-ը, որին այն վերահղվել է։",
   "dialog.mcp.signIn.syncFailed": "Մուտքը կատարված է, բայց չհաջողվեց թարմացնել {{name}}-ը՝ {{error}}",
   "dialog.mcp.error.details":
     "MCP սերվեր՝ {{name}}\nԿարգավիճակ՝ ձախողված\nԿազմաձևում՝ mcp.servers.{{name}}\nՍխալ՝ {{error}}",

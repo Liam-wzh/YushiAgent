@@ -12,7 +12,7 @@ const SEEN = "opencode.global.dat:plugin.updater.seen"
 
 const RELEASE_NOTES = "opencode.global.dat:plugin.updater.releaseNotes"
 
-const cors = { "access-control-allow-origin": "*" }
+const changelogRoute = "**/yushi-changelog.json"
 
 const splitPanes = {
   title: "Split panes",
@@ -127,11 +127,25 @@ test("a rejected update check shows one failure title without repeating it as a 
   await expect(page.getByText("You're up to date", { exact: true })).toHaveCount(0)
 })
 
+test("an up-to-date check identifies Yushi in the toast", async ({ page }) => {
+  await mockWorkspace(page, { name: "UpdateCheck", sessions: [], seed: { locale: "zh" } })
+  await page.goto(
+    `/e2e/utils/settings-wsl.html?${new URLSearchParams({ server: SERVER, mode: "stopped", updater: "up-to-date" })}`,
+  )
+
+  await page.getByTestId("settings-screen").getByRole("button", { name: "立即检查", exact: true }).click()
+  await expect(page.getByText("你正在使用最新版本的 Yushi。", { exact: true })).toBeVisible()
+})
+
 test("What's New opened after the attachment mounts waits for the routes, then keeps focus over restored Settings", async ({
   page,
 }) => {
   const held = Promise.withResolvers<void>()
-  await serveChangelog(page, changelog, held.promise)
+  await serveChangelog(
+    page,
+    { releases: [{ ...changelog.releases[0], tag: "test" }, ...changelog.releases.slice(1)] },
+    held.promise,
+  )
   await mockWorkspace(page, { name: "Whats New", sessions: [], seed: upgraded })
   const app = await openHeldStart(page, "/settings")
   await app.start()
@@ -158,12 +172,12 @@ test("a failed changelog request leaves What's New for the next start", async ({
   const failed = Promise.withResolvers<void>()
   const requests: string[] = []
 
-  await page.route("https://opencode.ai/changelog.json", async (route) => {
+  await page.route(changelogRoute, async (route) => {
     requests.push(route.request().url())
 
-    if (requests.length > 1) return route.fulfill({ headers: cors, json: changelog })
+    if (requests.length > 1) return route.fulfill({ json: changelog })
 
-    await route.fulfill({ status: 503, headers: cors })
+    await route.fulfill({ status: 503 })
     failed.resolve()
   })
 
@@ -193,6 +207,12 @@ for (const row of [
     changelog: cliOnly,
     requests: 1,
   },
+  {
+    name: "a changelog without the running version does not show another release's highlights",
+    seed: upgraded,
+    changelog: { releases: changelog.releases.slice(1) },
+    requests: 1,
+  },
 ]) {
   test(`What's New: ${row.name}`, async ({ page }) => {
     const requests = await serveChangelog(page, row.changelog)
@@ -207,11 +227,11 @@ for (const row of [
 async function serveChangelog(page: Page, body: typeof changelog | typeof cliOnly = changelog, held?: Promise<void>) {
   const requests: string[] = []
 
-  await page.route("https://opencode.ai/changelog.json", async (route) => {
+  await page.route(changelogRoute, async (route) => {
     requests.push(route.request().url())
     await held
 
-    return route.fulfill({ headers: cors, json: body })
+    return route.fulfill({ json: body })
   })
 
   return requests

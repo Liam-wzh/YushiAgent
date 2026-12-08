@@ -166,7 +166,7 @@ export const dict = {
   "provider.connect.status.waiting": "Ожидание авторизации",
   "provider.connect.status.failed": "Ошибка авторизации: {{error}}",
   "provider.connect.apiKey.description":
-    "Введите ключ API {{provider}}, чтобы подключить аккаунт и использовать модели {{provider}} в OpenCode.",
+    "Введите ключ API {{provider}}, чтобы подключить аккаунт и использовать модели {{provider}} в Yushi.",
   "provider.connect.apiKey.label": "Ключ API {{provider}}",
   "provider.connect.apiKey.placeholder": "Ключ API",
   "provider.connect.apiKey.required": "Требуется ключ API",
@@ -294,8 +294,6 @@ export const dict = {
   "error.page.action.checking": "Проверка…",
   "error.page.action.checkUpdates": "Проверить обновления",
   "error.page.action.updateTo": "Обновить до {{version}}",
-  "error.page.report.prefix": "Пожалуйста, сообщите об этой ошибке команде Yushi",
-  "error.page.report.discord": "в Discord",
   "error.page.version": "Версия: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1088,7 +1086,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Не удалось открыть браузер. Нажмите «Открыть браузер», чтобы повторить.",
   "provider.connect.oauth.paste.toggle": "Входите с другого устройства?",
   "provider.connect.oauth.paste.description":
-    "Если браузер не может достучаться до компьютера, на котором запущен OpenCode, вставьте URL, на который он был перенаправлен.",
+    "Если браузер не может достучаться до компьютера, на котором запущен Yushi, вставьте URL, на который он был перенаправлен.",
   "provider.connect.oauth.expired": "Срок авторизации истёк",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Изображение",
@@ -1125,7 +1123,7 @@ export const dict = {
   "dialog.mcp.signIn": "Войти",
   "dialog.mcp.signIn.open": "Войти в {{name}}",
   "dialog.mcp.signIn.description":
-    "Откроется браузер, чтобы вы могли войти в {{name}}. Если он не может достучаться до компьютера, на котором запущен OpenCode, вставьте ниже URL, на который он был перенаправлен.",
+    "Откроется браузер, чтобы вы могли войти в {{name}}. Если он не может достучаться до компьютера, на котором запущен Yushi, вставьте ниже URL, на который он был перенаправлен.",
   "dialog.mcp.signIn.syncFailed": "Вход выполнен, но не удалось обновить {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Сервер MCP: {{name}}\nСтатус: ошибка\nКонфигурация: mcp.servers.{{name}}\nОшибка: {{error}}",

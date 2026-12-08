@@ -105,6 +105,17 @@ test("Ctrl+, opens settings as soon as the app loads", async ({ page }) => {
   await expect(page).toHaveURL("/settings")
 })
 
+test("settings links to the Yushi QQ group and names the default theme Yushi", async ({ page }) => {
+  const { settings } = await open(page)
+  await expect(settings.getByRole("link", { name: "Help & feedback", exact: true })).toHaveAttribute(
+    "href",
+    "https://qm.qq.com/q/joTYgP7KPS",
+  )
+
+  await settings.getByRole("tab", { name: "Appearance", exact: true }).click()
+  await expect(settings.getByRole("button", { name: "Theme", exact: true })).toHaveText("Yushi")
+})
+
 test("a settings page survives refresh", async ({ page }) => {
   const { settings } = await open(page)
   const appearance = settings.getByRole("tab", { name: "Appearance", exact: true })

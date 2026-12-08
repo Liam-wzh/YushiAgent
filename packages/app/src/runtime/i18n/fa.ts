@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "در انتظار مجوز",
   "provider.connect.status.failed": "مجوز انجام نشد: {{error}}",
   "provider.connect.apiKey.description":
-    "کلید API سرویس {{provider}} را وارد کنید تا حساب شما متصل شود و بتوانید از مدل‌های {{provider}} در OpenCode استفاده کنید.",
+    "کلید API سرویس {{provider}} را وارد کنید تا حساب شما متصل شود و بتوانید از مدل‌های {{provider}} در Yushi استفاده کنید.",
   "provider.connect.apiKey.label": "کلید {{provider}} API",
   "provider.connect.apiKey.placeholder": "کلید API",
   "provider.connect.apiKey.required": "کلید API مورد نیاز است",
@@ -275,8 +275,6 @@ export const dict = {
   "error.page.action.checkUpdates": "به روز رسانی را بررسی کنید",
   "error.page.action.updateTo": "به روز رسانی به {{version}}",
   "error.page.circular": "[دایره]",
-  "error.page.report.prefix": "لطفاً این خطا را به تیم Yushi گزارش دهید",
-  "error.page.report.discord": "در Discord",
   "error.page.version": "نسخه: {{version}}",
   "error.dev.rootNotFound":
     "عنصر ریشه یافت نشد. آیا فراموش کرده اید که آن را به index.html خود اضافه کنید؟ یا شاید ویژگی id اشتباه املایی داشته باشد؟",
@@ -992,7 +990,7 @@ export const dict = {
     "باز کردن مرورگر ممکن نشد. برای تلاش دوباره، «باز کردن مرورگر» را انتخاب کنید.",
   "provider.connect.oauth.paste.toggle": "از دستگاه دیگری وارد می‌شوید؟",
   "provider.connect.oauth.paste.description":
-    "اگر مرورگر شما به دستگاهی که OpenCode روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد بچسبانید.",
+    "اگر مرورگر شما به دستگاهی که Yushi روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد بچسبانید.",
   "provider.connect.oauth.expired": "مجوز منقضی شد",
   "model.details.input.text": "متن",
   "model.details.input.image": "تصویر",
@@ -1029,7 +1027,7 @@ export const dict = {
   "dialog.mcp.signIn": "ورود",
   "dialog.mcp.signIn.open": "ورود به ⁨{{name}}⁩",
   "dialog.mcp.signIn.description":
-    "مرورگر شما باز می‌شود تا وارد ⁨{{name}}⁩ شوید. اگر به دستگاهی که OpenCode روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد در زیر بچسبانید.",
+    "مرورگر شما باز می‌شود تا وارد ⁨{{name}}⁩ شوید. اگر به دستگاهی که Yushi روی آن اجرا می‌شود دسترسی ندارد، نشانی‌ای را که به آن هدایت شد در زیر بچسبانید.",
   "dialog.mcp.signIn.syncFailed": "وارد شدید، اما تازه‌سازی ⁨{{name}}⁩ ممکن نشد: ⁨{{error}}⁩",
   "dialog.mcp.error.details": "سرور MCP: ⁨{{name}}⁩\nوضعیت: ناموفق\nپیکربندی: mcp.servers.{{name}}\nخطا: ⁨{{error}}⁩",
   "dialog.fork.search.empty": "پیامی یافت نشد",

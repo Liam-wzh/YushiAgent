@@ -158,7 +158,7 @@ export const dict = {
   "provider.connect.status.waiting": "Đang chờ ủy quyền",
   "provider.connect.status.failed": "Ủy quyền thất bại: {{error}}",
   "provider.connect.apiKey.description":
-    "Nhập khóa API {{provider}} để kết nối tài khoản và sử dụng các mô hình {{provider}} trong OpenCode.",
+    "Nhập khóa API {{provider}} để kết nối tài khoản và sử dụng các mô hình {{provider}} trong Yushi.",
   "provider.connect.apiKey.label": "Khóa API {{provider}}",
   "provider.connect.apiKey.placeholder": "khóa API",
   "provider.connect.apiKey.required": "Cần có khóa API",
@@ -282,8 +282,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Kiểm tra các bản cập nhật",
   "error.page.action.updateTo": "Cập nhật lên {{version}}",
   "error.page.circular": "[Vòng lặp]",
-  "error.page.report.prefix": "Vui lòng báo cáo lỗi này cho nhóm Yushi",
-  "error.page.report.discord": "trên Discord",
   "error.page.version": "Phiên bản: {{version}}",
   "error.dev.rootNotFound":
     "Không tìm thấy phần tử gốc. Bạn đã quên thêm nó vào index.html của mình? Hoặc có thể thuộc tính id bị sai chính tả?",
@@ -1001,7 +999,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Không thể mở trình duyệt của bạn. Chọn Mở trình duyệt để thử lại.",
   "provider.connect.oauth.paste.toggle": "Đăng nhập từ thiết bị khác?",
   "provider.connect.oauth.paste.description":
-    "Nếu trình duyệt không thể kết nối tới máy đang chạy OpenCode, hãy dán URL mà nó được chuyển hướng đến.",
+    "Nếu trình duyệt không thể kết nối tới máy đang chạy Yushi, hãy dán URL mà nó được chuyển hướng đến.",
   "provider.connect.oauth.expired": "Ủy quyền đã hết hạn",
   "model.details.input.text": "Văn bản",
   "model.details.input.image": "Hình ảnh",
@@ -1038,7 +1036,7 @@ export const dict = {
   "dialog.mcp.signIn": "Đăng nhập",
   "dialog.mcp.signIn.open": "Đăng nhập vào {{name}}",
   "dialog.mcp.signIn.description":
-    "Trình duyệt sẽ mở để bạn đăng nhập vào {{name}}. Nếu trình duyệt không thể kết nối tới máy đang chạy OpenCode, hãy dán URL mà nó được chuyển hướng đến vào bên dưới.",
+    "Trình duyệt sẽ mở để bạn đăng nhập vào {{name}}. Nếu trình duyệt không thể kết nối tới máy đang chạy Yushi, hãy dán URL mà nó được chuyển hướng đến vào bên dưới.",
   "dialog.mcp.signIn.syncFailed": "Đã đăng nhập, nhưng không thể làm mới {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Máy chủ MCP: {{name}}\nTrạng thái: thất bại\nCấu hình: mcp.servers.{{name}}\nLỗi: {{error}}",

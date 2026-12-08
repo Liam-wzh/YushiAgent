@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Čekání na autorizaci",
   "provider.connect.status.failed": "Autorizace se nezdařila: {{error}}",
   "provider.connect.apiKey.description":
-    "Zadejte klíč API služby {{provider}}, připojte účet a používejte modely {{provider}} v OpenCode.",
+    "Zadejte klíč API služby {{provider}}, připojte účet a používejte modely {{provider}} v Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API klíč",
   "provider.connect.apiKey.placeholder": "API klíč",
   "provider.connect.apiKey.required": "Je vyžadováno tlačítko API",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Zkontrolujte aktualizace",
   "error.page.action.updateTo": "Aktualizovat na {{version}}",
   "error.page.circular": "[Kruhový]",
-  "error.page.report.prefix": "Nahlaste tuto chybu týmu Yushi",
-  "error.page.report.discord": "dne Discord",
   "error.page.version": "Verze: {{version}}",
   "error.dev.rootNotFound":
     "Kořenový prvek nenalezen. Zapomněli jste to přidat do index.html? Nebo je možná chyba v atributu id?",
@@ -1020,7 +1018,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Prohlížeč se nepodařilo otevřít. Zkuste to znovu výběrem Otevřít prohlížeč.",
   "provider.connect.oauth.paste.toggle": "Přihlašujete se z jiného zařízení?",
   "provider.connect.oauth.paste.description":
-    "Pokud se prohlížeč nemůže spojit se strojem, na kterém běží OpenCode, vložte URL, na kterou byl přesměrován.",
+    "Pokud se prohlížeč nemůže spojit se strojem, na kterém běží Yushi, vložte URL, na kterou byl přesměrován.",
   "provider.connect.oauth.expired": "Platnost autorizace vypršela",
   "model.details.input.text": "Text",
   "model.details.input.image": "Obrázek",
@@ -1057,7 +1055,7 @@ export const dict = {
   "dialog.mcp.signIn": "Přihlásit se",
   "dialog.mcp.signIn.open": "Přihlásit se k {{name}}",
   "dialog.mcp.signIn.description":
-    "Otevře se prohlížeč, ve kterém se přihlásíte k {{name}}. Pokud se nemůže spojit se strojem, na kterém běží OpenCode, vložte níže URL, na kterou byl přesměrován.",
+    "Otevře se prohlížeč, ve kterém se přihlásíte k {{name}}. Pokud se nemůže spojit se strojem, na kterém běží Yushi, vložte níže URL, na kterou byl přesměrován.",
   "dialog.mcp.signIn.syncFailed": "Přihlášení proběhlo, ale {{name}} se nepodařilo obnovit: {{error}}",
   "dialog.mcp.error.details": "Server MCP: {{name}}\nStav: selhal\nKonfigurace: mcp.servers.{{name}}\nChyba: {{error}}",
   "dialog.fork.search.empty": "Nebyly nalezeny žádné zprávy",

@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Мунтазири иҷозат",
   "provider.connect.status.failed": "Иҷозат дода нашуд: {{error}}",
   "provider.connect.apiKey.description":
-    "Барои пайваст кардани ҳисоби худ калиди {{provider}} API-ро ворид кунед ва моделҳои {{provider}}-ро дар OpenCode истифода баред.",
+    "Барои пайваст кардани ҳисоби худ калиди {{provider}} API-ро ворид кунед ва моделҳои {{provider}}-ро дар Yushi истифода баред.",
   "provider.connect.apiKey.label": "{{provider}} API калид",
   "provider.connect.apiKey.placeholder": "API калид",
   "provider.connect.apiKey.required": "API калид лозим аст",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Барои навсозиҳо санҷед",
   "error.page.action.updateTo": "Навсозӣ ба {{version}}",
   "error.page.circular": "[Даврача]",
-  "error.page.report.prefix": "Лутфан дар бораи ин хато ба дастаи Yushi хабар диҳед",
-  "error.page.report.discord": "дар Discord",
   "error.page.version": "Версия: {{version}}",
   "error.dev.rootNotFound":
     "Элементи решавӣ ёфт нашуд. Оё шумо онро ба index.html илова карданро фаромӯш кардаед? Ё шояд атрибути id хато навишта шудааст?",
@@ -1008,7 +1006,7 @@ export const dict = {
     "Браузери шуморо кушода натавонистем. Барои кӯшиши дубора «Кушодани браузер»-ро интихоб кунед.",
   "provider.connect.oauth.paste.toggle": "Аз дастгоҳи дигар ворид мешавед?",
   "provider.connect.oauth.paste.description":
-    "Агар браузери шумо ба мошини иҷрокунандаи OpenCode расида натавонад, URL-еро, ки ба он равона карда шуд, гузоред.",
+    "Агар браузери шумо ба мошини иҷрокунандаи Yushi расида натавонад, URL-еро, ки ба он равона карда шуд, гузоред.",
   "provider.connect.oauth.expired": "Мӯҳлати иҷозат гузашт",
   "model.details.input.text": "Матн",
   "model.details.input.image": "Тасвир",
@@ -1045,7 +1043,7 @@ export const dict = {
   "dialog.mcp.signIn": "Ворид шудан",
   "dialog.mcp.signIn.open": "Ворид шудан ба {{name}}",
   "dialog.mcp.signIn.description":
-    "Браузери шумо кушода мешавад, то ба {{name}} ворид шавед. Агар он ба мошини иҷрокунандаи OpenCode расида натавонад, URL-еро, ки ба он равона карда шуд, дар поён гузоред.",
+    "Браузери шумо кушода мешавад, то ба {{name}} ворид шавед. Агар он ба мошини иҷрокунандаи Yushi расида натавонад, URL-еро, ки ба он равона карда шуд, дар поён гузоред.",
   "dialog.mcp.signIn.syncFailed": "Ворид шудед, аммо {{name}}-ро навсозӣ карда натавонист: {{error}}",
   "dialog.mcp.error.details":
     "Сервери MCP: {{name}}\nҲолат: ноком\nКонфигуратсия: mcp.servers.{{name}}\nХатогӣ: {{error}}",

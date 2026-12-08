@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Зөвшөөрөл хүлээж байна",
   "provider.connect.status.failed": "Зөвшөөрөл амжилтгүй болсон: {{error}}",
   "provider.connect.apiKey.description":
-    "Бүртгэлээ холбохын тулд {{provider}} API түлхүүрээ оруулаад OpenCode-д {{provider}} загварыг ашиглана уу.",
+    "Бүртгэлээ холбохын тулд {{provider}} API түлхүүрээ оруулаад Yushi-д {{provider}} загварыг ашиглана уу.",
   "provider.connect.apiKey.label": "{{provider}} API түлхүүр",
   "provider.connect.apiKey.placeholder": "API түлхүүр",
   "provider.connect.apiKey.required": "API түлхүүр шаардлагатай",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Шинэчлэлт байгаа эсэхийг шалгана уу",
   "error.page.action.updateTo": "{{version}} руу шинэчлэх",
   "error.page.circular": "[Тойрог]",
-  "error.page.report.prefix": "Энэ алдааг Yushi багт мэдэгдэнэ үү",
-  "error.page.report.discord": "Discord дээр",
   "error.page.version": "Хувилбар: {{version}}",
   "error.dev.rootNotFound":
     "Үндэс элемент олдсонгүй. Та үүнийг index.html дээрээ нэмэхээ мартсан уу? Эсвэл id атрибутыг буруу бичсэн байж магадгүй юм уу?",
@@ -1003,7 +1001,7 @@ export const dict = {
     "Таны хөтчийг нээж чадсангүй. Дахин оролдохын тулд «Хөтөч нээх»-ийг сонгоно уу.",
   "provider.connect.oauth.paste.toggle": "Өөр төхөөрөмжөөс нэвтэрч байна уу?",
   "provider.connect.oauth.paste.description":
-    "Хэрэв таны хөтөч OpenCode ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг буулгана уу.",
+    "Хэрэв таны хөтөч Yushi ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг буулгана уу.",
   "provider.connect.oauth.expired": "Зөвшөөрлийн хугацаа дууссан",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Зураг",
@@ -1040,7 +1038,7 @@ export const dict = {
   "dialog.mcp.signIn": "Нэвтрэх",
   "dialog.mcp.signIn.open": "{{name}}-д нэвтрэх",
   "dialog.mcp.signIn.description":
-    "{{name}}-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Хэрэв хөтөч OpenCode ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг доор буулгана уу.",
+    "{{name}}-д нэвтрэхийн тулд таны хөтөч нээгдэнэ. Хэрэв хөтөч Yushi ажиллаж буй машинд хүрч чадахгүй бол дахин чиглүүлсэн URL-ыг доор буулгана уу.",
   "dialog.mcp.signIn.syncFailed": "Нэвтэрсэн ч {{name}}-ийг шинэчилж чадсангүй: {{error}}",
   "dialog.mcp.error.details":
     "MCP сервер: {{name}}\nТөлөв: амжилтгүй\nТохиргоо: mcp.servers.{{name}}\nАлдаа: {{error}}",

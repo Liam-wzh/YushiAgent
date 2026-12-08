@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Avtorizatsiya kutilmoqda",
   "provider.connect.status.failed": "Avtorizatsiya amalga oshmadi: {{error}}",
   "provider.connect.apiKey.description":
-    "Hisobingizni ulash va OpenCode’da {{provider}} modellaridan foydalanish uchun {{provider}} API kalitini kiriting.",
+    "Hisobingizni ulash va Yushi’da {{provider}} modellaridan foydalanish uchun {{provider}} API kalitini kiriting.",
   "provider.connect.apiKey.label": "{{provider}} API kaliti",
   "provider.connect.apiKey.placeholder": "API kaliti",
   "provider.connect.apiKey.required": "API kaliti talab qilinadi",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Yangilanishlarni tekshiring",
   "error.page.action.updateTo": "{{version}} ga yangilang",
   "error.page.circular": "[Diraviy]",
-  "error.page.report.prefix": "Iltimos, ushbu xato haqida Yushi jamoasiga xabar bering",
-  "error.page.report.discord": "Discord-da",
   "error.page.version": "Versiya: {{version}}",
   "error.dev.rootNotFound":
     "Ildiz element topilmadi. Uni index.html-ga qo'shishni unutdingizmi? Yoki id atributi noto'g'ri yozilgandir?",
@@ -1005,7 +1003,7 @@ export const dict = {
     "Brauzeringizni ochib bo‘lmadi. Qayta urinish uchun «Brauzerni ochish» ni tanlang.",
   "provider.connect.oauth.paste.toggle": "Boshqa qurilmadan kiryapsizmi?",
   "provider.connect.oauth.paste.description":
-    "Agar brauzeringiz OpenCode ishlayotgan kompyuterga ulana olmasa, u yo‘naltirilgan URL manzilini joylashtiring.",
+    "Agar brauzeringiz Yushi ishlayotgan kompyuterga ulana olmasa, u yo‘naltirilgan URL manzilini joylashtiring.",
   "provider.connect.oauth.expired": "Avtorizatsiya muddati tugadi",
   "model.details.input.text": "Matn",
   "model.details.input.image": "Rasm",
@@ -1042,7 +1040,7 @@ export const dict = {
   "dialog.mcp.signIn": "Kirish",
   "dialog.mcp.signIn.open": "{{name}} ga kirish",
   "dialog.mcp.signIn.description":
-    "{{name}} ga kirishingiz uchun brauzer ochiladi. Agar u OpenCode ishlayotgan kompyuterga ulana olmasa, u yo‘naltirilgan URL manzilini quyiga joylashtiring.",
+    "{{name}} ga kirishingiz uchun brauzer ochiladi. Agar u Yushi ishlayotgan kompyuterga ulana olmasa, u yo‘naltirilgan URL manzilini quyiga joylashtiring.",
   "dialog.mcp.signIn.syncFailed": "Kirildi, lekin {{name}} ni yangilab bo‘lmadi: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nHolat: muvaffaqiyatsiz\nKonfiguratsiya: mcp.servers.{{name}}\nXato: {{error}}",

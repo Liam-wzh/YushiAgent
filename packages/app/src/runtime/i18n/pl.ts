@@ -156,7 +156,7 @@ export const dict = {
   "provider.connect.status.waiting": "Oczekiwanie na autoryzację",
   "provider.connect.status.failed": "Autoryzacja nie powiodła się: {{error}}",
   "provider.connect.apiKey.description":
-    "Wprowadź swój klucz API {{provider}}, aby połączyć konto i używać modeli {{provider}} w OpenCode.",
+    "Wprowadź swój klucz API {{provider}}, aby połączyć konto i używać modeli {{provider}} w Yushi.",
   "provider.connect.apiKey.label": "Klucz API {{provider}}",
   "provider.connect.apiKey.placeholder": "Klucz API",
   "provider.connect.apiKey.required": "Klucz API jest wymagany",
@@ -269,8 +269,6 @@ export const dict = {
   "error.page.action.checking": "Sprawdzanie…",
   "error.page.action.checkUpdates": "Sprawdź aktualizacje",
   "error.page.action.updateTo": "Zaktualizuj do {{version}}",
-  "error.page.report.prefix": "Proszę zgłosić ten błąd do zespołu Yushi",
-  "error.page.report.discord": "na Discordzie",
   "error.page.version": "Wersja: {{version}}",
   "error.dev.rootNotFound":
     "Nie znaleziono elementu głównego. Czy zapomniałeś dodać go do swojego index.html? A może atrybut id został błędnie wpisany?",
@@ -1038,7 +1036,7 @@ export const dict = {
     "Nie udało się otworzyć przeglądarki. Wybierz Otwórz przeglądarkę, aby spróbować ponownie.",
   "provider.connect.oauth.paste.toggle": "Logujesz się z innego urządzenia?",
   "provider.connect.oauth.paste.description":
-    "Jeśli przeglądarka nie może połączyć się z maszyną, na której działa OpenCode, wklej adres URL, na który została przekierowana.",
+    "Jeśli przeglądarka nie może połączyć się z maszyną, na której działa Yushi, wklej adres URL, na który została przekierowana.",
   "provider.connect.oauth.expired": "Autoryzacja wygasła",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Obraz",
@@ -1075,7 +1073,7 @@ export const dict = {
   "dialog.mcp.signIn": "Zaloguj się",
   "dialog.mcp.signIn.open": "Zaloguj się do {{name}}",
   "dialog.mcp.signIn.description":
-    "Otworzy się przeglądarka, w której zalogujesz się do {{name}}. Jeśli nie może połączyć się z maszyną, na której działa OpenCode, wklej poniżej adres URL, na który została przekierowana.",
+    "Otworzy się przeglądarka, w której zalogujesz się do {{name}}. Jeśli nie może połączyć się z maszyną, na której działa Yushi, wklej poniżej adres URL, na który została przekierowana.",
   "dialog.mcp.signIn.syncFailed": "Zalogowano, ale nie udało się odświeżyć {{name}}: {{error}}",
   "dialog.mcp.error.details": "Serwer MCP: {{name}}\nStatus: błąd\nKonfiguracja: mcp.servers.{{name}}\nBłąd: {{error}}",
   "dialog.fork.search.empty": "Nie znaleziono wiadomości",

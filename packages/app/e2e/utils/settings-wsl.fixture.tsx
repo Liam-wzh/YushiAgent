@@ -33,7 +33,7 @@ export function mount(input: {
   distros?: string | null
   /** Holds the distribution refresh job while inspecting disabled dialog controls. */
   busy?: string | null
-  /** Enables the updater Ipc; check and install reject with this message, which may be empty. */
+  /** Enables the updater Ipc; "up-to-date" resolves a check, other values are rejection messages. */
   updater?: string | null
 }) {
   const root = document.getElementById("root")
@@ -233,7 +233,12 @@ export function mount(input: {
     const bridge: Bridge = {
       packaged: false,
       async call(request) {
-        if (request.ipc === "updater" && input.updater != null) throw new Error(input.updater)
+        if (request.ipc === "updater" && input.updater != null) {
+          if (request.method === "check" && input.updater === "up-to-date") return { status: "up-to-date" }
+
+          throw new Error(input.updater)
+        }
+
         const method = methods.get(request.ipc)?.[request.method]
 
         if (!method) throw new Error("Unexpected fixture action")

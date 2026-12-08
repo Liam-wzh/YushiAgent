@@ -168,7 +168,7 @@ export const dict = {
   "provider.connect.status.waiting": "Menunggu otorisasi",
   "provider.connect.status.failed": "Otorisasi gagal: {{error}}",
   "provider.connect.apiKey.description":
-    "Masukkan kunci API {{provider}} untuk menghubungkan akun Anda dan gunakan model {{provider}} di OpenCode.",
+    "Masukkan kunci API {{provider}} untuk menghubungkan akun Anda dan gunakan model {{provider}} di Yushi.",
   "provider.connect.apiKey.label": "Kunci API {{provider}}",
   "provider.connect.apiKey.placeholder": "Kunci API",
   "provider.connect.apiKey.required": "Kunci API diperlukan",
@@ -309,8 +309,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Periksa pembaruan",
   "error.page.action.updateTo": "Perbarui ke {{version}}",
   "error.page.circular": "[Sirkular]",
-  "error.page.report.prefix": "Harap laporkan kesalahan ini ke tim Yushi",
-  "error.page.report.discord": "di Discord",
   "error.page.version": "Versi: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1060,7 +1058,7 @@ export const dict = {
     "Kami tidak dapat membuka peramban Anda. Pilih Buka peramban untuk mencoba lagi.",
   "provider.connect.oauth.paste.toggle": "Masuk dari perangkat lain?",
   "provider.connect.oauth.paste.description":
-    "Jika peramban Anda tidak dapat menjangkau mesin yang menjalankan OpenCode, tempel URL tujuan pengalihannya.",
+    "Jika peramban Anda tidak dapat menjangkau mesin yang menjalankan Yushi, tempel URL tujuan pengalihannya.",
   "provider.connect.oauth.expired": "Otorisasi kedaluwarsa",
   "model.details.input.text": "Teks",
   "model.details.input.image": "Gambar",
@@ -1097,7 +1095,7 @@ export const dict = {
   "dialog.mcp.signIn": "Masuk",
   "dialog.mcp.signIn.open": "Masuk ke {{name}}",
   "dialog.mcp.signIn.description":
-    "Peramban Anda akan terbuka agar Anda dapat masuk ke {{name}}. Jika peramban tidak dapat menjangkau mesin yang menjalankan OpenCode, tempel URL tujuan pengalihannya di bawah.",
+    "Peramban Anda akan terbuka agar Anda dapat masuk ke {{name}}. Jika peramban tidak dapat menjangkau mesin yang menjalankan Yushi, tempel URL tujuan pengalihannya di bawah.",
   "dialog.mcp.signIn.syncFailed": "Berhasil masuk, tetapi tidak dapat menyegarkan {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Server MCP: {{name}}\nStatus: gagal\nKonfigurasi: mcp.servers.{{name}}\nKesalahan: {{error}}",

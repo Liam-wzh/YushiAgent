@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Autoriseerimise ootel",
   "provider.connect.status.failed": "Autoriseerimine ebaõnnestus: {{error}}",
   "provider.connect.apiKey.description":
-    "Sisestage {{provider}} API võti, et ühendada konto ja kasutada {{provider}} mudeleid OpenCode'is.",
+    "Sisestage {{provider}} API võti, et ühendada konto ja kasutada {{provider}} mudeleid Yushi'is.",
   "provider.connect.apiKey.label": "{{provider}} API klahv",
   "provider.connect.apiKey.placeholder": "API klahv",
   "provider.connect.apiKey.required": "Klahv API on nõutav",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Kontrollige värskendusi",
   "error.page.action.updateTo": "Värskenda väärtusele {{version}}",
   "error.page.circular": "[Ringkiri]",
-  "error.page.report.prefix": "Teatage sellest veast Yushi meeskonnale",
-  "error.page.report.discord": "kuupäeval Discord",
   "error.page.version": "Versioon: {{version}}",
   "error.dev.rootNotFound":
     "Juurelementi ei leitud. Kas unustasite selle lisada oma loendisse index.html? Või äkki on id-atribuut valesti kirjutatud?",
@@ -984,7 +982,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Brauserit ei õnnestunud avada. Uuesti proovimiseks vali Ava brauser.",
   "provider.connect.oauth.paste.toggle": "Logid sisse teisest seadmest?",
   "provider.connect.oauth.paste.description":
-    "Kui sinu brauser ei pääse OpenCode'i käitavasse masinasse, kleebi URL, kuhu sind suunati.",
+    "Kui sinu brauser ei pääse Yushi'i käitavasse masinasse, kleebi URL, kuhu sind suunati.",
   "provider.connect.oauth.expired": "Autoriseerimine aegus",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Pilt",
@@ -1021,7 +1019,7 @@ export const dict = {
   "dialog.mcp.signIn": "Logi sisse",
   "dialog.mcp.signIn.open": "Logi sisse: {{name}}",
   "dialog.mcp.signIn.description":
-    "Avaneb brauser, et saaksid teenusesse {{name}} sisse logida. Kui see ei pääse OpenCode'i käitavasse masinasse, kleebi allpool URL, kuhu sind suunati.",
+    "Avaneb brauser, et saaksid teenusesse {{name}} sisse logida. Kui see ei pääse Yushi'i käitavasse masinasse, kleebi allpool URL, kuhu sind suunati.",
   "dialog.mcp.signIn.syncFailed": "Sisse logitud, kuid serverit {{name}} ei õnnestunud värskendada: {{error}}",
   "dialog.mcp.error.details":
     "MCP-server: {{name}}\nOlek: ebaõnnestus\nKonfiguratsioon: mcp.servers.{{name}}\nViga: {{error}}",

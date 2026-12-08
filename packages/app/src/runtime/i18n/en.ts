@@ -353,7 +353,7 @@ export const dict = {
   "provider.connect.status.waiting": "Waiting for authorization",
   "provider.connect.status.failed": "Authorization failed: {{error}}",
   "provider.connect.apiKey.description":
-    "Enter your {{provider}} API key to connect your account and use {{provider}} models in OpenCode.",
+    "Enter your {{provider}} API key to connect your account and use {{provider}} models in Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API key",
   "provider.connect.apiKey.placeholder": "API key",
   "provider.connect.apiKey.required": "API key is required",
@@ -370,7 +370,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "We couldn't open your browser. Select Open browser to try again.",
   "provider.connect.oauth.paste.toggle": "Signing in from another device?",
   "provider.connect.oauth.paste.description":
-    "If your browser can't reach the machine running OpenCode, paste the URL it was redirected to.",
+    "If your browser can't reach the machine running Yushi, paste the URL it was redirected to.",
   "provider.connect.oauth.expired": "Authorization expired",
   "provider.connect.toast.connected.title": "{{provider}} connected",
   "provider.connect.toast.connected.description": "{{provider}} models are now available to use.",
@@ -485,7 +485,7 @@ export const dict = {
   "dialog.mcp.signIn": "Sign in",
   "dialog.mcp.signIn.open": "Sign in to {{name}}",
   "dialog.mcp.signIn.description":
-    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running OpenCode, paste the URL it was redirected to below.",
+    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running Yushi, paste the URL it was redirected to below.",
   "dialog.mcp.signIn.syncFailed": "Signed in, but couldn't refresh {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStatus: failed\nConfiguration: mcp.servers.{{name}}\nError: {{error}}",
@@ -648,8 +648,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Check for updates",
   "error.page.action.updateTo": "Update to {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Please report this error to the Yushi team",
-  "error.page.report.discord": "on Discord",
   "error.page.version": "Version: {{version}}",
 
   "error.dev.rootNotFound":

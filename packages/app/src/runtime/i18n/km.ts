@@ -153,7 +153,7 @@ export const dict = {
   "provider.connect.status.waiting": "រង់ចាំការអនុញ្ញាត",
   "provider.connect.status.failed": "ការអនុញ្ញាតបានបរាជ័យ៖ {{error}}",
   "provider.connect.apiKey.description":
-    "បញ្ចូល {{provider}} API key របស់អ្នក ដើម្បីភ្ជាប់គណនីរបស់អ្នក ហើយប្រើម៉ូដែល {{provider}} នៅក្នុង OpenCode។",
+    "បញ្ចូល {{provider}} API key របស់អ្នក ដើម្បីភ្ជាប់គណនីរបស់អ្នក ហើយប្រើម៉ូដែល {{provider}} នៅក្នុង Yushi។",
   "provider.connect.apiKey.label": "សោ API {{provider}}",
   "provider.connect.apiKey.placeholder": "សោ API",
   "provider.connect.apiKey.required": "ត្រូវការសោ API",
@@ -273,8 +273,6 @@ export const dict = {
   "error.page.action.checkUpdates": "ពិនិត្យមើលបច្ចុប្បន្នភាព",
   "error.page.action.updateTo": "ធ្វើបច្ចុប្បន្នភាពទៅ {{version}}",
   "error.page.circular": "[សារាចរ]",
-  "error.page.report.prefix": "សូមរាយការណ៍ពីកំហុសនេះទៅកាន់ក្រុម Yushi",
-  "error.page.report.discord": "នៅលើ Discord",
   "error.page.version": "កំណែ៖ {{version}}",
   "error.dev.rootNotFound":
     "រកមិនឃើញធាតុឫសទេ។ តើអ្នកភ្លេចបន្ថែមវាទៅ index.html របស់អ្នកទេ? ឬប្រហែលជាគុណលក្ខណៈលេខសម្គាល់ត្រូវបានសរសេរខុស?",
@@ -986,7 +984,7 @@ export const dict = {
     "យើងមិនអាចបើកកម្មវិធីរុករករបស់អ្នកបានទេ។ ជ្រើស បើកកម្មវិធីរុករក ដើម្បីព្យាយាមម្តងទៀត។",
   "provider.connect.oauth.paste.toggle": "ចូលគណនីពីឧបករណ៍ផ្សេង?",
   "provider.connect.oauth.paste.description":
-    "ប្រសិនបើកម្មវិធីរុករករបស់អ្នកមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ OpenCode សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅ។",
+    "ប្រសិនបើកម្មវិធីរុករករបស់អ្នកមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ Yushi សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅ។",
   "provider.connect.oauth.expired": "ការអនុញ្ញាតបានផុតកំណត់",
   "model.details.input.text": "អត្ថបទ",
   "model.details.input.image": "រូបភាព",
@@ -1023,7 +1021,7 @@ export const dict = {
   "dialog.mcp.signIn": "ចូលគណនី",
   "dialog.mcp.signIn.open": "ចូលទៅ {{name}}",
   "dialog.mcp.signIn.description":
-    "កម្មវិធីរុករករបស់អ្នកនឹងបើក ដើម្បីឱ្យអ្នកអាចចូល {{name}}។ ប្រសិនបើវាមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ OpenCode សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅនៅខាងក្រោម។",
+    "កម្មវិធីរុករករបស់អ្នកនឹងបើក ដើម្បីឱ្យអ្នកអាចចូល {{name}}។ ប្រសិនបើវាមិនអាចទៅដល់ម៉ាស៊ីនដែលកំពុងដំណើរការ Yushi សូមបិទភ្ជាប់ URL ដែលវាត្រូវបានបញ្ជូនបន្តទៅនៅខាងក្រោម។",
   "dialog.mcp.signIn.syncFailed": "បានចូលគណនី ប៉ុន្តែមិនអាចផ្ទុក {{name}} ឡើងវិញបានទេ៖ {{error}}",
   "dialog.mcp.error.details":
     "ម៉ាស៊ីនមេ MCP៖ {{name}}\nស្ថានភាព៖ បរាជ័យ\nការកំណត់រចនាសម្ព័ន្ធ៖ mcp.servers.{{name}}\nកំហុស៖ {{error}}",

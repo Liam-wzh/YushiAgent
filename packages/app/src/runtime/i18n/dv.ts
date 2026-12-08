@@ -155,7 +155,7 @@ export const dict = {
   "provider.connect.status.waiting": "ހުއްދައަށް އިންތިޒާރު ކުރަމުން",
   "provider.connect.status.failed": "ހުއްދަ ދިނުން ނާކާމިޔާބު: \u2068{{error}}\u2069",
   "provider.connect.apiKey.description":
-    "ތިބާގެ އެކައުންޓް ގުޅުވައި، OpenCode ގައި \u2068{{provider}}\u2069 މޮޑެލްތައް ބޭނުންކުރުމަށް \u2068{{provider}}\u2069 API ކީ ލިޔުއްވާ.",
+    "ތިބާގެ އެކައުންޓް ގުޅުވައި، Yushi ގައި \u2068{{provider}}\u2069 މޮޑެލްތައް ބޭނުންކުރުމަށް \u2068{{provider}}\u2069 API ކީ ލިޔުއްވާ.",
   "provider.connect.apiKey.label": "\u2068{{provider}}\u2069 API ކީ އެވެ",
   "provider.connect.apiKey.placeholder": "API ކީ އެވެ",
   "provider.connect.apiKey.required": "API ކީ ބޭނުންވެއެވެ",
@@ -269,8 +269,6 @@ export const dict = {
   "error.page.action.checkUpdates": "އަޕްޑޭޓްތައް ހުރިތޯ ބަލާށެވެ",
   "error.page.action.updateTo": "\u2068{{version}}\u2069 އަށް އަޕްޑޭޓް ކުރާށެވެ",
   "error.page.circular": "[ސާކިއުލާ]",
-  "error.page.report.prefix": "މި އެރަރ Yushi ޓީމަށް ރިޕޯޓް ކުރައްވާށެވެ",
-  "error.page.report.discord": "Discord ގައި",
   "error.page.version": "ވަރޝަން: \u2068{{version}}\u2069",
   "error.dev.rootNotFound":
     "ރޫޓް އެލިމެންޓް ނުފެނެއެވެ. ތިބާގެ index.html އަށް އެޑް ކުރަން ހަނދާން ނެތުނީ ހެއްޔެވެ؟ ނުވަތަ id އެޓްރިބިއުޓް ގޯސްކޮށް އިމްތިހާނު ވެދާނެ ހެއްޔެވެ؟",
@@ -1029,7 +1027,7 @@ export const dict = {
     "ތިބާގެ ބްރައުޒަރ ހުޅުވޭ ގޮތެއް ނުވިއެވެ. އަލުން ޖެއްސުމަށް ބްރައުޒަރ ހުޅުވާ ހޮވާށެވެ.",
   "provider.connect.oauth.paste.toggle": "އެހެން ޑިވައިސްއަކުން ސައިން އިން ވަނީތަ؟",
   "provider.connect.oauth.paste.description":
-    "OpenCode ހިނގާ މެޝިނަށް ތިބާގެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ޕޭސްޓް ކުރާށެވެ.",
+    "Yushi ހިނގާ މެޝިނަށް ތިބާގެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ޕޭސްޓް ކުރާށެވެ.",
   "provider.connect.oauth.expired": "އޮތޯރިޒޭޝަންގެ މުއްދަތު ހަމަވެއްޖެ",
   "model.details.input.text": "ލިޔުން",
   "model.details.input.image": "ފޮޓޯ",
@@ -1066,7 +1064,7 @@ export const dict = {
   "dialog.mcp.signIn": "ސައިން އިން",
   "dialog.mcp.signIn.open": "⁨{{name}}⁩ އަށް ސައިން އިން ވާ",
   "dialog.mcp.signIn.description":
-    "⁨{{name}}⁩ އަށް ސައިން އިން ވުމަށް ތިބާގެ ބްރައުޒަރ ހުޅުވޭނެއެވެ. OpenCode ހިނގާ މެޝިނަށް އެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ތިރީގައި ޕޭސްޓް ކުރާށެވެ.",
+    "⁨{{name}}⁩ އަށް ސައިން އިން ވުމަށް ތިބާގެ ބްރައުޒަރ ހުޅުވޭނެއެވެ. Yushi ހިނގާ މެޝިނަށް އެ ބްރައުޒަރ ނުގުޅެން ނަމަ، ރީޑައިރެކްޓް ކުރެވުނު URL ތިރީގައި ޕޭސްޓް ކުރާށެވެ.",
   "dialog.mcp.signIn.syncFailed": "ސައިން އިން ވެއްޖެ، ނަމަވެސް ⁨{{name}}⁩ ރިފްރެޝް ނުކުރެވުނެވެ: ⁨{{error}}⁩",
   "dialog.mcp.error.details":
     "MCP ސަރވަރ: ⁨{{name}}⁩\nސްޓޭޓަސް: ނާކާމިޔާބު\nކޮންފިގްރޭޝަން: mcp.servers.⁨{{name}}⁩\nއެރަރ: ⁨{{error}}⁩",

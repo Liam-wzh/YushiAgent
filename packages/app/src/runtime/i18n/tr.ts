@@ -178,7 +178,7 @@ export const dict = {
   "provider.connect.status.waiting": "Yetkilendirme bekleniyor",
   "provider.connect.status.failed": "Yetkilendirme başarısız: {{error}}",
   "provider.connect.apiKey.description":
-    "{{provider}} hesabınızı bağlamak ve OpenCode'da {{provider}} modellerini kullanmak için API anahtarınızı girin.",
+    "{{provider}} hesabınızı bağlamak ve Yushi'de {{provider}} modellerini kullanmak için API anahtarınızı girin.",
   "provider.connect.apiKey.label": "{{provider}} API anahtarı",
   "provider.connect.apiKey.placeholder": "API anahtarı",
   "provider.connect.apiKey.required": "API anahtarı gerekli",
@@ -307,8 +307,6 @@ export const dict = {
   "error.page.action.checking": "Kontrol ediliyor…",
   "error.page.action.checkUpdates": "Güncellemeleri kontrol et",
   "error.page.action.updateTo": "{{version}} sürümüne güncelle",
-  "error.page.report.prefix": "Lütfen bu hatayı Yushi ekibine",
-  "error.page.report.discord": "Discord üzerinden bildirin",
   "error.page.version": "Sürüm: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1068,7 +1066,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Tarayıcınız açılamadı. Tekrar denemek için Tarayıcıyı aç'ı seçin.",
   "provider.connect.oauth.paste.toggle": "Başka bir cihazdan mı oturum açıyorsunuz?",
   "provider.connect.oauth.paste.description":
-    "Tarayıcınız OpenCode'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi yapıştırın.",
+    "Tarayıcınız Yushi'yi çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi yapıştırın.",
   "provider.connect.oauth.expired": "Yetkilendirmenin süresi doldu",
   "model.details.input.text": "Metin",
   "model.details.input.image": "Görsel",
@@ -1105,7 +1103,7 @@ export const dict = {
   "dialog.mcp.signIn": "Oturum aç",
   "dialog.mcp.signIn.open": "{{name}} hesabında oturum aç",
   "dialog.mcp.signIn.description":
-    "{{name}} hesabında oturum açabilmeniz için tarayıcınız açılır. Tarayıcı OpenCode'u çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi aşağıya yapıştırın.",
+    "{{name}} hesabında oturum açabilmeniz için tarayıcınız açılır. Tarayıcı Yushi'yi çalıştıran makineye erişemiyorsa, yönlendirildiği URL'yi aşağıya yapıştırın.",
   "dialog.mcp.signIn.syncFailed": "Oturum açıldı ancak {{name}} yenilenemedi: {{error}}",
   "dialog.mcp.error.details":
     "MCP sunucusu: {{name}}\nDurum: başarısız\nYapılandırma: mcp.servers.{{name}}\nHata: {{error}}",

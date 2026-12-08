@@ -65,6 +65,10 @@ const getBase = (appId: string): Configuration => {
   const binding = previewBinding(target.os, target.cpu)
   const desktopName = `${appId}.desktop`
 
+  // Release builds take their version from OPENCODE_VERSION instead of rewriting package.json.
+  const version = process.env.OPENCODE_VERSION
+  const extraMetadata = version ? { desktopName, version } : { desktopName }
+
   return {
     artifactName: "opencode-desktop-${os}-${arch}.${ext}",
     directories: {
@@ -76,10 +80,8 @@ const getBase = (appId: string): Configuration => {
     // "ai.opencode.desktop.desktop".
     // https://developer.gnome.org/documentation/guidelines/maintainer/integrating.html
     // https://www.electron.build/docs/linux/
-    // Release builds take their version from OPENCODE_VERSION instead of rewriting package.json.
-    extraMetadata: process.env.OPENCODE_VERSION
-      ? { desktopName, version: process.env.OPENCODE_VERSION }
-      : { desktopName },
+    // NSIS and the Windows executable both use the packaged author's name as publisher.
+    extraMetadata: target.os === "win32" ? { ...extraMetadata, author: { name: "Yushi" } } : extraMetadata,
     files: [
       "out/**/*",
       "resources/**/*",
@@ -247,11 +249,7 @@ export function getConfig() {
         ...base,
         appId,
         productName: "Yushi Dev",
-        publish: {
-          provider: "generic",
-          url: "https://opencode.ai/update/api/dev/desktop/opencode/",
-          channel: "latest",
-        },
+        publish: null,
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
           packageName: "opencode-dev",
@@ -266,11 +264,7 @@ export function getConfig() {
         appId,
         productName: "Yushi Beta",
         protocols: { name: "Yushi Beta", schemes: ["opencode"] },
-        publish: {
-          provider: "generic",
-          url: "https://opencode.ai/update/api/beta/desktop/opencode/",
-          channel: "latest",
-        },
+        publish: null,
         deb: { fpm: [...previewCompressionFpm("deb"), metainfoFpm(appId)] },
         rpm: {
           packageName: "opencode-beta",

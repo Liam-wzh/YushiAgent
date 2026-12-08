@@ -165,7 +165,7 @@ export const dict = {
   "provider.connect.status.waiting": "Чека се ауторизација",
   "provider.connect.status.failed": "Ауторизација није успела: {{error}}",
   "provider.connect.apiKey.description":
-    "Унесите свој {{provider}} API кључ да бисте повезали свој налог и користили {{provider}} моделе у OpenCode.",
+    "Унесите свој {{provider}} API кључ да бисте повезали свој налог и користили {{provider}} моделе у Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API кључ",
   "provider.connect.apiKey.placeholder": "API кључ",
   "provider.connect.apiKey.required": "API кључ је неопходан",
@@ -279,8 +279,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Проверите да ли постоје ажурирања",
   "error.page.action.updateTo": "ажурирање на {{version}}",
   "error.page.circular": "[Цирцулар]",
-  "error.page.report.prefix": "пријавите ову грешку Yushi тиму",
-  "error.page.report.discord": "дана Discord",
   "error.page.version": "Верзија: {{version}}",
   "error.dev.rootNotFound":
     "Основни елемент није пронађен. Да ли сте заборавили да га додате у свој index.html? Или је можда атрибут ид погрешно написан?",
@@ -1010,7 +1008,7 @@ export const dict = {
     "Нисмо успели да отворимо прегледач. Изаберите Отвори прегледач да бисте покушали поново.",
   "provider.connect.oauth.paste.toggle": "Пријављујете се са другог уређаја?",
   "provider.connect.oauth.paste.description":
-    "Ако прегледач не може да приступи рачунару на коме ради OpenCode, налепите URL на који је преусмерен.",
+    "Ако прегледач не може да приступи рачунару на коме ради Yushi, налепите URL на који је преусмерен.",
   "provider.connect.oauth.expired": "Ауторизација је истекла",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Слика",
@@ -1047,7 +1045,7 @@ export const dict = {
   "dialog.mcp.signIn": "Пријави се",
   "dialog.mcp.signIn.open": "Пријави се на {{name}}",
   "dialog.mcp.signIn.description":
-    "Отвориће се прегледач да бисте се пријавили на {{name}}. Ако не може да приступи рачунару на коме ради OpenCode, испод налепите URL на који је преусмерен.",
+    "Отвориће се прегледач да бисте се пријавили на {{name}}. Ако не може да приступи рачунару на коме ради Yushi, испод налепите URL на који је преусмерен.",
   "dialog.mcp.signIn.syncFailed": "Пријављени сте, али освежавање {{name}} није успело: {{error}}",
   "dialog.mcp.error.details":
     "MCP сервер: {{name}}\nСтатус: неуспешно\nКонфигурација: mcp.servers.{{name}}\nГрешка: {{error}}",

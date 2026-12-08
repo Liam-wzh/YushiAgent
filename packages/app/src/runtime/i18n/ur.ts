@@ -159,7 +159,7 @@ export const dict = {
   "provider.connect.status.waiting": "اجازت کا انتظار ہے",
   "provider.connect.status.failed": "اجازت حاصل نہیں ہو سکی: \u2068{{error}}\u2069",
   "provider.connect.apiKey.description":
-    "اپنا اکاؤنٹ منسلک کرنے اور OpenCode میں \u2068{{provider}}\u2069 ماڈلز استعمال کرنے کے لیے اپنی \u2068{{provider}}\u2069 API کلید درج کریں۔",
+    "اپنا اکاؤنٹ منسلک کرنے اور Yushi میں \u2068{{provider}}\u2069 ماڈلز استعمال کرنے کے لیے اپنی \u2068{{provider}}\u2069 API کلید درج کریں۔",
   "provider.connect.apiKey.label": "\u2068{{provider}}\u2069 API کلید",
   "provider.connect.apiKey.placeholder": "API کلید",
   "provider.connect.apiKey.required": "API کلید درکار ہے۔",
@@ -276,8 +276,6 @@ export const dict = {
   "error.page.action.checkUpdates": "اپ ڈیٹس کے لیے چیک کریں۔",
   "error.page.action.updateTo": "\u2068{{version}}\u2069 میں اپ ڈیٹ کریں۔",
   "error.page.circular": "[سرکلر]",
-  "error.page.report.prefix": "براہ کرم Yushi ٹیم کو اس غلطی کی اطلاع دیں۔",
-  "error.page.report.discord": "Discord پر",
   "error.page.version": "ورژن: \u2068{{version}}\u2069",
   "error.dev.rootNotFound":
     "روٹ عنصر نہیں ملا۔ کیا آپ اسے اپنے index.html میں شامل کرنا بھول گئے؟ یا ہو سکتا ہے کہ آئی ڈی وصف کی ہجے غلط ہو گئی ہو؟",
@@ -1011,7 +1009,7 @@ export const dict = {
     'ہم آپ کا براؤزر نہیں کھول سکے۔ دوبارہ کوشش کرنے کے لیے "براؤزر کھولیں" منتخب کریں۔',
   "provider.connect.oauth.paste.toggle": "کسی دوسری ڈیوائس سے سائن ان کر رہے ہیں؟",
   "provider.connect.oauth.paste.description":
-    "اگر آپ کا براؤزر OpenCode چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
+    "اگر آپ کا براؤزر Yushi چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
   "provider.connect.oauth.expired": "اجازت کی میعاد ختم ہو گئی",
   "model.details.input.text": "متن",
   "model.details.input.image": "تصویر",
@@ -1048,7 +1046,7 @@ export const dict = {
   "dialog.mcp.signIn": "سائن ان کریں",
   "dialog.mcp.signIn.open": "⁨{{name}}⁩ میں سائن ان کریں",
   "dialog.mcp.signIn.description":
-    "آپ کا براؤزر کھلے گا تاکہ آپ ⁨{{name}}⁩ میں سائن ان کر سکیں۔ اگر یہ OpenCode چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL نیچے چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
+    "آپ کا براؤزر کھلے گا تاکہ آپ ⁨{{name}}⁩ میں سائن ان کر سکیں۔ اگر یہ Yushi چلانے والی مشین تک نہیں پہنچ سکتا تو وہ URL نیچے چسپاں کریں جس پر اسے ری ڈائریکٹ کیا گیا تھا۔",
   "dialog.mcp.signIn.syncFailed": "سائن ان ہو گیا، لیکن ⁨{{name}}⁩ تازہ نہیں ہو سکا: ⁨{{error}}⁩",
   "dialog.mcp.error.details": "MCP سرور: ⁨{{name}}⁩\nحالت: ناکام\nکنفیگریشن: mcp.servers.{{name}}\nخرابی: ⁨{{error}}⁩",
   "dialog.fork.search.empty": "کوئی پیغام نہیں ملا",

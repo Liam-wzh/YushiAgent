@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Bíða eftir heimild",
   "provider.connect.status.failed": "Heimild miseydnaðist: {{error}}",
   "provider.connect.apiKey.description":
-    "Skriva {{provider}} API-lykilin fyri at knýta kontuna saman og brúka {{provider}}-modell í OpenCode.",
+    "Skriva {{provider}} API-lykilin fyri at knýta kontuna saman og brúka {{provider}}-modell í Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API lykil",
   "provider.connect.apiKey.placeholder": "API lykil",
   "provider.connect.apiKey.required": "API lykilin er kravdur",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Kanna fyri dagføringum",
   "error.page.action.updateTo": "Dagfør til {{version}}",
   "error.page.circular": "[Rundskriv]",
-  "error.page.report.prefix": "Vinarliga melda hendan feilin til Yushi toymið",
-  "error.page.report.discord": "á Discord",
   "error.page.version": "Útgáva: {{version}}",
   "error.dev.rootNotFound":
     "Rótarevni ikki funnið. Gloymdi tú at leggja tað til títt index.html? Ella kanska fekk id eginleikin skeivt stavað?",
@@ -991,7 +989,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Vit kundu ikki lata kagan upp. Vel Lat kagan upp fyri at royna aftur.",
   "provider.connect.oauth.paste.toggle": "Ritar tú inn frá aðrari eind?",
   "provider.connect.oauth.paste.description":
-    "Um kagin ikki røkkur telduna, sum koyrir OpenCode, so set URL-in inn, sum hann varð víðarisendur til.",
+    "Um kagin ikki røkkur telduna, sum koyrir Yushi, so set URL-in inn, sum hann varð víðarisendur til.",
   "provider.connect.oauth.expired": "Heimildin er útgingin",
   "model.details.input.text": "Tekstur",
   "model.details.input.image": "Mynd",
@@ -1028,7 +1026,7 @@ export const dict = {
   "dialog.mcp.signIn": "Rita inn",
   "dialog.mcp.signIn.open": "Rita inn á {{name}}",
   "dialog.mcp.signIn.description":
-    "Kagin verður latin upp, so tú kanst rita inn á {{name}}. Um hann ikki røkkur telduna, sum koyrir OpenCode, so set URL-in, sum hann varð víðarisendur til, inn niðanfyri.",
+    "Kagin verður latin upp, so tú kanst rita inn á {{name}}. Um hann ikki røkkur telduna, sum koyrir Yushi, so set URL-in, sum hann varð víðarisendur til, inn niðanfyri.",
   "dialog.mcp.signIn.syncFailed": "Innritað, men kundi ikki dagføra {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP ambætari: {{name}}\nStøða: miseydnaðist\nUppseting: mcp.servers.{{name}}\nFeilur: {{error}}",

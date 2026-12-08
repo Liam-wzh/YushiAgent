@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "ველოდები ავტორიზაციას",
   "provider.connect.status.failed": "ავტორიზაცია ვერ მოხერხდა: {{error}}",
   "provider.connect.apiKey.description":
-    "შეიყვანეთ თქვენი {{provider}} API გასაღები თქვენი ანგარიშის დასაკავშირებლად და გამოიყენეთ {{provider}} მოდელები OpenCode-ში.",
+    "შეიყვანეთ თქვენი {{provider}} API გასაღები თქვენი ანგარიშის დასაკავშირებლად და გამოიყენეთ {{provider}} მოდელები Yushi-ში.",
   "provider.connect.apiKey.label": "{{provider}} API გასაღები",
   "provider.connect.apiKey.placeholder": "API გასაღები",
   "provider.connect.apiKey.required": "API გასაღები საჭიროა",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "შეამოწმეთ განახლებები",
   "error.page.action.updateTo": "განახლება {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "გთხოვთ, შეატყობინოთ ეს შეცდომა Yushi გუნდს",
-  "error.page.report.discord": "Discord",
   "error.page.version": "ვერსია: {{version}}",
   "error.dev.rootNotFound":
     "ძირის ელემენტი ვერ მოიძებნა. დაგავიწყდათ მისი დამატება თქვენს index.html-ში? ან იქნებ id ატრიბუტი არასწორად არის დაწერილი?",
@@ -998,7 +996,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "ბრაუზერის გახსნა ვერ მოხერხდა. ხელახლა საცდელად აირჩიეთ „ბრაუზერის გახსნა“.",
   "provider.connect.oauth.paste.toggle": "სხვა მოწყობილობიდან შედიხართ?",
   "provider.connect.oauth.paste.description":
-    "თუ ბრაუზერი ვერ უკავშირდება OpenCode-ის გამშვებ კომპიუტერს, ჩასვით URL, რომელზეც გადამისამართდა.",
+    "თუ ბრაუზერი ვერ უკავშირდება Yushi-ის გამშვებ კომპიუტერს, ჩასვით URL, რომელზეც გადამისამართდა.",
   "provider.connect.oauth.expired": "ავტორიზაციას ვადა გაუვიდა",
   "model.details.input.text": "ტექსტი",
   "model.details.input.image": "სურათი",
@@ -1035,7 +1033,7 @@ export const dict = {
   "dialog.mcp.signIn": "შესვლა",
   "dialog.mcp.signIn.open": "შესვლა {{name}}-ში",
   "dialog.mcp.signIn.description":
-    "გაიხსნება ბრაუზერი, რომ შეხვიდეთ {{name}}-ში. თუ ის ვერ უკავშირდება OpenCode-ის გამშვებ კომპიუტერს, ქვემოთ ჩასვით URL, რომელზეც გადამისამართდა.",
+    "გაიხსნება ბრაუზერი, რომ შეხვიდეთ {{name}}-ში. თუ ის ვერ უკავშირდება Yushi-ის გამშვებ კომპიუტერს, ქვემოთ ჩასვით URL, რომელზეც გადამისამართდა.",
   "dialog.mcp.signIn.syncFailed": "შესვლა შესრულდა, მაგრამ {{name}}-ის განახლება ვერ მოხერხდა: {{error}}",
   "dialog.mcp.error.details":
     "MCP სერვერი: {{name}}\nსტატუსი: ვერ შესრულდა\nკონფიგურაცია: mcp.servers.{{name}}\nშეცდომა: {{error}}",

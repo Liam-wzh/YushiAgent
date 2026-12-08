@@ -374,7 +374,7 @@ export const dict = {
   "provider.connect.status.waiting": "En attente d'autorisation",
   "provider.connect.status.failed": "Échec de l'autorisation : {{error}}",
   "provider.connect.apiKey.description":
-    "Entrez votre clé API {{provider}} pour connecter votre compte et utiliser les modèles {{provider}} dans OpenCode.",
+    "Entrez votre clé API {{provider}} pour connecter votre compte et utiliser les modèles {{provider}} dans Yushi.",
   "provider.connect.apiKey.label": "Clé API {{provider}}",
   "provider.connect.apiKey.placeholder": "Clé API",
   "provider.connect.apiKey.required": "La clé API est requise",
@@ -487,8 +487,6 @@ export const dict = {
   "error.page.action.checking": "Vérification…",
   "error.page.action.checkUpdates": "Vérifier les mises à jour",
   "error.page.action.updateTo": "Mettre à jour vers {{version}}",
-  "error.page.report.prefix": "Veuillez signaler cette erreur à l'équipe Yushi",
-  "error.page.report.discord": "sur Discord",
   "error.page.version": "Version : {{version}}",
   "error.dev.rootNotFound":
     "Élément racine introuvable. Avez-vous oublié de l'ajouter à votre index.html ? Ou peut-être que l'attribut id est mal orthographié ?",
@@ -1040,7 +1038,7 @@ export const dict = {
     "Impossible d’ouvrir votre navigateur. Sélectionnez Ouvrir le navigateur pour réessayer.",
   "provider.connect.oauth.paste.toggle": "Connexion depuis un autre appareil ?",
   "provider.connect.oauth.paste.description":
-    "Si votre navigateur ne peut pas joindre la machine qui exécute OpenCode, collez l’URL vers laquelle il a été redirigé.",
+    "Si votre navigateur ne peut pas joindre la machine qui exécute Yushi, collez l’URL vers laquelle il a été redirigé.",
   "provider.connect.oauth.expired": "Autorisation expirée",
   "model.details.input.text": "Texte",
   "model.details.input.image": "Image",
@@ -1077,7 +1075,7 @@ export const dict = {
   "dialog.mcp.signIn": "Se connecter",
   "dialog.mcp.signIn.open": "Se connecter à {{name}}",
   "dialog.mcp.signIn.description":
-    "Votre navigateur s’ouvre pour que vous puissiez vous connecter à {{name}}. S’il ne peut pas joindre la machine qui exécute OpenCode, collez ci-dessous l’URL vers laquelle il a été redirigé.",
+    "Votre navigateur s’ouvre pour que vous puissiez vous connecter à {{name}}. S’il ne peut pas joindre la machine qui exécute Yushi, collez ci-dessous l’URL vers laquelle il a été redirigé.",
   "dialog.mcp.signIn.syncFailed": "Connecté, mais impossible d’actualiser {{name}} : {{error}}",
   "dialog.mcp.error.details":
     "Serveur MCP : {{name}}\nStatut : échec\nConfiguration : mcp.servers.{{name}}\nErreur : {{error}}",

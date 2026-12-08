@@ -285,7 +285,7 @@ export const dict = {
   "provider.connect.status.waiting": "Odotetaan valtuutusta",
   "provider.connect.status.failed": "Valtuutus epäonnistui: {{error}}",
   "provider.connect.apiKey.description":
-    "Anna {{provider}}-API-avaimesi yhdistääksesi tilisi ja käyttääksesi {{provider}}-malleja OpenCodessa.",
+    "Anna {{provider}}-API-avaimesi yhdistääksesi tilisi ja käyttääksesi {{provider}}-malleja Yushissa.",
   "provider.connect.apiKey.label": "{{provider}}-API-avain",
   "provider.connect.apiKey.placeholder": "API-avain",
   "provider.connect.apiKey.required": "API-avain vaaditaan",
@@ -402,8 +402,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Tarkista päivitykset",
   "error.page.action.updateTo": "Päivitä versioon {{version}}",
   "error.page.circular": "[Kehäviittaus]",
-  "error.page.report.prefix": "Ilmoita tästä virheestä Yushi-tiimille",
-  "error.page.report.discord": "Discordissa",
   "error.page.version": "Versio: {{version}}",
   "error.dev.rootNotFound":
     "Juurielementtiä ei löydy. Unohditko lisätä sen index.html-tiedostoosi? Tai ehkä id-attribuutti on kirjoitettu väärin?",
@@ -994,7 +992,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Selainta ei voitu avata. Yritä uudelleen valitsemalla Avaa selain.",
   "provider.connect.oauth.paste.toggle": "Kirjaudutko toiselta laitteelta?",
   "provider.connect.oauth.paste.description":
-    "Jos selaimesi ei tavoita konetta, jolla OpenCode on käynnissä, liitä URL-osoite, johon se ohjattiin.",
+    "Jos selaimesi ei tavoita konetta, jolla Yushi on käynnissä, liitä URL-osoite, johon se ohjattiin.",
   "provider.connect.oauth.expired": "Valtuutus vanhentui",
   "model.details.input.text": "Teksti",
   "model.details.input.image": "Kuva",
@@ -1031,7 +1029,7 @@ export const dict = {
   "dialog.mcp.signIn": "Kirjaudu",
   "dialog.mcp.signIn.open": "Kirjaudu palveluun {{name}}",
   "dialog.mcp.signIn.description":
-    "Selain avautuu, jotta voit kirjautua palveluun {{name}}. Jos se ei tavoita konetta, jolla OpenCode on käynnissä, liitä alle URL-osoite, johon se ohjattiin.",
+    "Selain avautuu, jotta voit kirjautua palveluun {{name}}. Jos se ei tavoita konetta, jolla Yushi on käynnissä, liitä alle URL-osoite, johon se ohjattiin.",
   "dialog.mcp.signIn.syncFailed": "Kirjauduttu sisään, mutta palvelua {{name}} ei voitu päivittää: {{error}}",
   "dialog.mcp.error.details":
     "MCP-palvelin: {{name}}\nTila: epäonnistui\nMääritys: mcp.servers.{{name}}\nVirhe: {{error}}",

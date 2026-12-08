@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "Se așteaptă autorizarea",
   "provider.connect.status.failed": "Autorizare eșuată: {{error}}",
   "provider.connect.apiKey.description":
-    "Introdu cheia API {{provider}} pentru a-ți conecta contul și a folosi modelele {{provider}} în OpenCode.",
+    "Introdu cheia API {{provider}} pentru a-ți conecta contul și a folosi modelele {{provider}} în Yushi.",
   "provider.connect.apiKey.label": "Cheie API {{provider}}",
   "provider.connect.apiKey.placeholder": "Cheie API",
   "provider.connect.apiKey.required": "Cheia API este obligatorie",
@@ -265,8 +265,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Caută actualizări",
   "error.page.action.updateTo": "Actualizează la {{version}}",
   "error.page.circular": "[Ciclic]",
-  "error.page.report.prefix": "Te rugăm să raportezi această eroare echipei Yushi",
-  "error.page.report.discord": "pe Discord",
   "error.page.version": "Versiune: {{version}}",
   "error.dev.rootNotFound":
     "Elementul root nu a fost găsit. L-ai adăugat în index.html? Sau poate atributul id este scris greșit?",
@@ -1015,7 +1013,7 @@ export const dict = {
     "Nu am putut deschide browserul. Selectează Deschide browserul pentru a încerca din nou.",
   "provider.connect.oauth.paste.toggle": "Te autentifici de pe alt dispozitiv?",
   "provider.connect.oauth.paste.description":
-    "Dacă browserul nu poate accesa mașina pe care rulează OpenCode, lipește URL-ul către care a fost redirecționat.",
+    "Dacă browserul nu poate accesa mașina pe care rulează Yushi, lipește URL-ul către care a fost redirecționat.",
   "provider.connect.oauth.expired": "Autorizarea a expirat",
   "model.details.input.text": "Text",
   "model.details.input.image": "Imagine",
@@ -1052,7 +1050,7 @@ export const dict = {
   "dialog.mcp.signIn": "Autentifică-te",
   "dialog.mcp.signIn.open": "Autentifică-te la {{name}}",
   "dialog.mcp.signIn.description":
-    "Browserul se deschide ca să te autentifici la {{name}}. Dacă nu poate accesa mașina pe care rulează OpenCode, lipește mai jos URL-ul către care a fost redirecționat.",
+    "Browserul se deschide ca să te autentifici la {{name}}. Dacă nu poate accesa mașina pe care rulează Yushi, lipește mai jos URL-ul către care a fost redirecționat.",
   "dialog.mcp.signIn.syncFailed": "Autentificat, dar {{name}} nu a putut fi reîmprospătat: {{error}}",
   "dialog.mcp.error.details":
     "Server MCP: {{name}}\nStare: eșuat\nConfigurație: mcp.servers.{{name}}\nEroare: {{error}}",

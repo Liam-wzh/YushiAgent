@@ -151,7 +151,7 @@ export const dict = {
   "provider.connect.status.waiting": "ממתין לאישור",
   "provider.connect.status.failed": "ההרשאה נכשלה: {{error}}",
   "provider.connect.apiKey.description":
-    "הזן את מפתח ה-API של {{provider}} כדי לחבר את החשבון ולהשתמש במודלים של {{provider}} ב-OpenCode.",
+    "הזן את מפתח ה-API של {{provider}} כדי לחבר את החשבון ולהשתמש במודלים של {{provider}} ב-Yushi.",
   "provider.connect.apiKey.label": "מפתח API של {{provider}}",
   "provider.connect.apiKey.placeholder": "מפתח API",
   "provider.connect.apiKey.required": "יש צורך במפתח API",
@@ -275,8 +275,6 @@ export const dict = {
   "error.page.action.checkUpdates": "בדוק אם יש עדכונים",
   "error.page.action.updateTo": "עדכון ל-{{version}}",
   "error.page.circular": "[מעגלי]",
-  "error.page.report.prefix": "אנא דווח על שגיאה זו לצוות Yushi",
-  "error.page.report.discord": "ב-Discord",
   "error.page.version": "גרסה: {{version}}",
   "error.dev.rootNotFound":
     "רכיב השורש לא נמצא. שכחת להוסיף אותו ל-index.html שלך? או שאולי התכונה id נכתבה בצורה שגויה?",
@@ -981,7 +979,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "לא הצלחנו לפתוח את הדפדפן. בחר „פתח דפדפן” כדי לנסות שוב.",
   "provider.connect.oauth.paste.toggle": "מתחבר ממכשיר אחר?",
   "provider.connect.oauth.paste.description":
-    "אם הדפדפן לא יכול לגשת למחשב שמריץ את OpenCode, הדבק את הכתובת שאליה הוא הופנה.",
+    "אם הדפדפן לא יכול לגשת למחשב שמריץ את Yushi, הדבק את הכתובת שאליה הוא הופנה.",
   "provider.connect.oauth.expired": "תוקף ההרשאה פג",
   "model.details.input.text": "טקסט",
   "model.details.input.image": "תמונה",
@@ -1018,7 +1016,7 @@ export const dict = {
   "dialog.mcp.signIn": "התחבר",
   "dialog.mcp.signIn.open": "התחבר ל-{{name}}",
   "dialog.mcp.signIn.description":
-    "הדפדפן ייפתח כדי שתוכל להתחבר ל-{{name}}. אם הוא לא יכול לגשת למחשב שמריץ את OpenCode, הדבק למטה את הכתובת שאליה הוא הופנה.",
+    "הדפדפן ייפתח כדי שתוכל להתחבר ל-{{name}}. אם הוא לא יכול לגשת למחשב שמריץ את Yushi, הדבק למטה את הכתובת שאליה הוא הופנה.",
   "dialog.mcp.signIn.syncFailed": "ההתחברות הצליחה, אך לא ניתן לרענן את {{name}}: {{error}}",
   "dialog.mcp.error.details": "שרת MCP: {{name}}\nמצב: נכשל\nתצורה: mcp.servers.{{name}}\nשגיאה: {{error}}",
   "dialog.fork.search.empty": "לא נמצאו הודעות",

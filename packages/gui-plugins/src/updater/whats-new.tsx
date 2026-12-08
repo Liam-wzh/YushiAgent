@@ -5,8 +5,6 @@ import { Dialog } from "@opencode/ui/dialog"
 import { usePlugin, type DialogHandle, type SetupContext } from "@opencode/plugin/gui"
 import type definition from "./index"
 
-const CHANGELOG_URL = "https://opencode.ai/changelog.json"
-
 export type Highlight = {
   title: string
   description: string
@@ -57,7 +55,10 @@ export async function loadWhatsNewHighlights(input: {
   readonly current: string
   readonly signal: AbortSignal
 }): Promise<readonly Highlight[]> {
-  const response = await fetch(CHANGELOG_URL, { signal: input.signal, headers: { Accept: "application/json" } })
+  const response = await fetch(`${import.meta.env.BASE_URL}yushi-changelog.json`, {
+    signal: input.signal,
+    headers: { Accept: "application/json" },
+  })
 
   if (!response.ok) throw new Error(`The changelog request failed with ${response.status}`)
 
@@ -134,13 +135,11 @@ function sliceHighlights(list: { tag?: string; highlights: Highlight[] }[], curr
   const now = normalizeVersion(current)
   const before = normalizeVersion(previous)
 
-  const start = (() => {
-    if (!now) return 0
+  if (!now) return []
+  const start = list.findIndex((release) => normalizeVersion(release.tag) === now)
 
-    const index = list.findIndex((release) => normalizeVersion(release.tag) === now)
-
-    return index === -1 ? 0 : index
-  })()
+  // Preview builds and releases without an entry must not show another version's notes.
+  if (start < 0) return []
 
   const end = (() => {
     if (!before) return list.length

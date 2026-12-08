@@ -34,12 +34,13 @@ downloads the published dev CLI, `beta` downloads the beta CLI, and `prod`/`late
 `bun dev` is separate from packaging: it uses local renderer/server mode, the dev app identity, and the CLI source by
 default. `bun dev --download-server <version>` instead downloads that CLI version for local development.
 
-## Beta channel
+## Update channels
 
-Every push to the `beta` branch publishes Yushi Beta (`ai.opencode.desktop.beta`) as version `0.0.0-beta-<run>` to
-the `beta` update channel. Beta publishes only the desktop app; the CLI and SDK packages ship
-from `dev`. Install it from `https://opencode.ai/update/api/beta/desktop/opencode/<asset>`, for example
-`opencode-desktop-mac-arm64.dmg` or `opencode-desktop-win-x64.exe`. Installed builds update in place on every platform.
+Production builds check `https://aixyushi.com/updates/yushi/<platform>/<arch>/` for Yushi updates. Yushi Dev
+and Yushi Beta are installed manually until they have their own update feeds.
+
+The desktop and web builds ship the release highlights in `packages/app/public/yushi-changelog.json`.
+Put the newest release first and use the version stamped into the release build.
 
 ## Startup benchmark
 

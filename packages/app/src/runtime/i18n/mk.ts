@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Се чека овластување",
   "provider.connect.status.failed": "Овластувањето не успеа: {{error}}",
   "provider.connect.apiKey.description":
-    "Внесете го вашиот клуч {{provider}} API за да ја поврзете вашата сметка и да користите {{provider}} модели во OpenCode.",
+    "Внесете го вашиот клуч {{provider}} API за да ја поврзете вашата сметка и да користите {{provider}} модели во Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API клуч",
   "provider.connect.apiKey.placeholder": "клуч API",
   "provider.connect.apiKey.required": "Потребен е клуч API",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Проверете дали има ажурирања",
   "error.page.action.updateTo": "Ажурирајте до {{version}}",
   "error.page.circular": "[Кружни]",
-  "error.page.report.prefix": "Ве молиме пријавете ја оваа грешка на тимот Yushi",
-  "error.page.report.discord": "на Discord",
   "error.page.version": "Верзија: {{version}}",
   "error.dev.rootNotFound":
     "Не е пронајден корен елемент. Дали заборавивте да го додадете во вашата index.html? Или можеби атрибутот id е погрешно напишан?",
@@ -1001,7 +999,7 @@ export const dict = {
     "Не можевме да го отвориме прелистувачот. Изберете Отвори прелистувач за да се обидете повторно.",
   "provider.connect.oauth.paste.toggle": "Се најавувате од друг уред?",
   "provider.connect.oauth.paste.description":
-    "Ако прелистувачот не може да ја достигне машината на која работи OpenCode, залепете ја адресата на која беше пренасочен.",
+    "Ако прелистувачот не може да ја достигне машината на која работи Yushi, залепете ја адресата на која беше пренасочен.",
   "provider.connect.oauth.expired": "Овластувањето истече",
   "model.details.input.text": "Текст",
   "model.details.input.image": "Слика",
@@ -1038,7 +1036,7 @@ export const dict = {
   "dialog.mcp.signIn": "Најави се",
   "dialog.mcp.signIn.open": "Најави се на {{name}}",
   "dialog.mcp.signIn.description":
-    "Ќе се отвори прелистувачот за да се најавите на {{name}}. Ако не може да ја достигне машината на која работи OpenCode, залепете ја подолу адресата на која беше пренасочен.",
+    "Ќе се отвори прелистувачот за да се најавите на {{name}}. Ако не може да ја достигне машината на која работи Yushi, залепете ја подолу адресата на која беше пренасочен.",
   "dialog.mcp.signIn.syncFailed": "Најавени сте, но {{name}} не можеше да се освежи: {{error}}",
   "dialog.mcp.error.details":
     "MCP сервер: {{name}}\nСтатус: неуспешно\nКонфигурација: mcp.servers.{{name}}\nГрешка: {{error}}",

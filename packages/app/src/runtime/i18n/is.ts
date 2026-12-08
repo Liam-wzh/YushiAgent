@@ -153,7 +153,7 @@ export const dict = {
   "provider.connect.status.waiting": "Bíður eftir heimild",
   "provider.connect.status.failed": "Heimild mistókst: {{error}}",
   "provider.connect.apiKey.description":
-    "Sláðu inn API-lykilinn þinn fyrir {{provider}} til að tengja reikninginn og nota líkön frá {{provider}} í OpenCode.",
+    "Sláðu inn API-lykilinn þinn fyrir {{provider}} til að tengja reikninginn og nota líkön frá {{provider}} í Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API lykill",
   "provider.connect.apiKey.placeholder": "API lykill",
   "provider.connect.apiKey.required": "API lykill er nauðsynlegur",
@@ -267,8 +267,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Leitaðu að uppfærslum",
   "error.page.action.updateTo": "Uppfærsla í {{version}}",
   "error.page.circular": "[Hringbréf]",
-  "error.page.report.prefix": "Vinsamlegast tilkynnið þessa villu til Yushi teymisins",
-  "error.page.report.discord": "á Discord",
   "error.page.version": "Útgáfa: {{version}}",
   "error.dev.rootNotFound":
     "Rótarþáttur fannst ekki. Gleymdirðu að bæta því við index.html þinn? Eða er id eigindin kannski rangt stafsett?",
@@ -978,7 +976,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Ekki tókst að opna vafrann. Veldu Opna vafra til að reyna aftur.",
   "provider.connect.oauth.paste.toggle": "Skráirðu þig inn úr öðru tæki?",
   "provider.connect.oauth.paste.description":
-    "Ef vafrinn nær ekki sambandi við vélina sem keyrir OpenCode skaltu líma slóðina sem honum var vísað á.",
+    "Ef vafrinn nær ekki sambandi við vélina sem keyrir Yushi skaltu líma slóðina sem honum var vísað á.",
   "provider.connect.oauth.expired": "Heimild útrunnin",
   "model.details.input.text": "Texti",
   "model.details.input.image": "Mynd",
@@ -1015,7 +1013,7 @@ export const dict = {
   "dialog.mcp.signIn": "Skrá inn",
   "dialog.mcp.signIn.open": "Skrá inn á {{name}}",
   "dialog.mcp.signIn.description":
-    "Vafrinn opnast svo þú getir skráð þig inn á {{name}}. Ef hann nær ekki sambandi við vélina sem keyrir OpenCode skaltu líma slóðina sem honum var vísað á hér fyrir neðan.",
+    "Vafrinn opnast svo þú getir skráð þig inn á {{name}}. Ef hann nær ekki sambandi við vélina sem keyrir Yushi skaltu líma slóðina sem honum var vísað á hér fyrir neðan.",
   "dialog.mcp.signIn.syncFailed": "Innskráð, en ekki tókst að endurnýja {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP-netþjónn: {{name}}\nStaða: mistókst\nStillingar: mcp.servers.{{name}}\nVilla: {{error}}",

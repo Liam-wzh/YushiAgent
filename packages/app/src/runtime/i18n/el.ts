@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Αναμονή για εξουσιοδότηση",
   "provider.connect.status.failed": "Η εξουσιοδότηση απέτυχε: {{error}}",
   "provider.connect.apiKey.description":
-    "Εισαγάγετε το κλειδί {{provider}} API για να συνδέσετε τον λογαριασμό σας και χρησιμοποιήστε μοντέλα {{provider}} στο OpenCode.",
+    "Εισαγάγετε το κλειδί {{provider}} API για να συνδέσετε τον λογαριασμό σας και χρησιμοποιήστε μοντέλα {{provider}} στο Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API κλειδί",
   "provider.connect.apiKey.placeholder": "API κλειδί",
   "provider.connect.apiKey.required": "API απαιτείται κλειδί",
@@ -267,8 +267,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Έλεγχος για ενημερώσεις",
   "error.page.action.updateTo": "Ενημέρωση σε {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Αναφέρετε αυτό το σφάλμα στην ομάδα Yushi",
-  "error.page.report.discord": "στο Discord",
   "error.page.version": "Έκδοση: {{version}}",
   "error.dev.rootNotFound":
     "Το στοιχείο ρίζας δεν βρέθηκε. Ξεχάσατε να το προσθέσετε στο index.html; Ή μήπως το χαρακτηριστικό id γράφτηκε λάθος;",
@@ -1020,7 +1018,7 @@ export const dict = {
     "Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης. Επιλέξτε Άνοιγμα προγράμματος περιήγησης για να δοκιμάσετε ξανά.",
   "provider.connect.oauth.paste.toggle": "Συνδέεστε από άλλη συσκευή;",
   "provider.connect.oauth.paste.description":
-    "Αν το πρόγραμμα περιήγησης δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το OpenCode, επικολλήστε το URL στο οποίο ανακατευθύνθηκε.",
+    "Αν το πρόγραμμα περιήγησης δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το Yushi, επικολλήστε το URL στο οποίο ανακατευθύνθηκε.",
   "provider.connect.oauth.expired": "Η εξουσιοδότηση έληξε",
   "model.details.input.text": "Κείμενο",
   "model.details.input.image": "Εικόνα",
@@ -1057,7 +1055,7 @@ export const dict = {
   "dialog.mcp.signIn": "Σύνδεση",
   "dialog.mcp.signIn.open": "Σύνδεση στο {{name}}",
   "dialog.mcp.signIn.description":
-    "Το πρόγραμμα περιήγησης ανοίγει για να συνδεθείτε στο {{name}}. Αν δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το OpenCode, επικολλήστε παρακάτω το URL στο οποίο ανακατευθύνθηκε.",
+    "Το πρόγραμμα περιήγησης ανοίγει για να συνδεθείτε στο {{name}}. Αν δεν μπορεί να φτάσει στο μηχάνημα που εκτελεί το Yushi, επικολλήστε παρακάτω το URL στο οποίο ανακατευθύνθηκε.",
   "dialog.mcp.signIn.syncFailed": "Συνδεθήκατε, αλλά δεν ήταν δυνατή η ανανέωση του {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Διακομιστής MCP: {{name}}\nΚατάσταση: απέτυχε\nΔιαμόρφωση: mcp.servers.{{name}}\nΣφάλμα: {{error}}",

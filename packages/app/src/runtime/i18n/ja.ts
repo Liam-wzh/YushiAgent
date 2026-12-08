@@ -158,7 +158,7 @@ export const dict = {
   "provider.connect.status.waiting": "認証を待機中",
   "provider.connect.status.failed": "認証に失敗しました: {{error}}",
   "provider.connect.apiKey.description":
-    "{{provider}}のAPIキーを入力してアカウントを接続し、OpenCodeで{{provider}}モデルを使用します。",
+    "{{provider}}のAPIキーを入力してアカウントを接続し、Yushiで{{provider}}モデルを使用します。",
   "provider.connect.apiKey.label": "{{provider}} APIキー",
   "provider.connect.apiKey.placeholder": "APIキー",
   "provider.connect.apiKey.required": "APIキーが必要です",
@@ -278,8 +278,6 @@ export const dict = {
   "error.page.action.checking": "確認中…",
   "error.page.action.checkUpdates": "アップデートを確認",
   "error.page.action.updateTo": "{{version}}にアップデート",
-  "error.page.report.prefix": "このエラーをYushiチームに報告してください: ",
-  "error.page.report.discord": "Discord",
   "error.page.version": "バージョン: {{version}}",
   "error.dev.rootNotFound":
     "ルート要素が見つかりません。index.htmlに追加するのを忘れていませんか？またはid属性のスペルが間違っていませんか？",
@@ -1006,7 +1004,7 @@ export const dict = {
     "ブラウザーを開けませんでした。「ブラウザーを開く」を選択して再試行してください。",
   "provider.connect.oauth.paste.toggle": "別のデバイスからサインインしますか？",
   "provider.connect.oauth.paste.description":
-    "ブラウザーからOpenCodeを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを貼り付けてください。",
+    "ブラウザーからYushiを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを貼り付けてください。",
   "provider.connect.oauth.expired": "認証の有効期限が切れました",
   "model.details.input.text": "テキスト",
   "model.details.input.image": "画像",
@@ -1043,7 +1041,7 @@ export const dict = {
   "dialog.mcp.signIn": "サインイン",
   "dialog.mcp.signIn.open": "{{name}}にサインイン",
   "dialog.mcp.signIn.description":
-    "ブラウザーが開き、{{name}}にサインインできます。ブラウザーからOpenCodeを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを下に貼り付けてください。",
+    "ブラウザーが開き、{{name}}にサインインできます。ブラウザーからYushiを実行しているマシンにアクセスできない場合は、リダイレクト先のURLを下に貼り付けてください。",
   "dialog.mcp.signIn.syncFailed": "サインインしましたが、{{name}}を更新できませんでした: {{error}}",
   "dialog.mcp.error.details": "MCPサーバー: {{name}}\nステータス: 失敗\n設定: mcp.servers.{{name}}\nエラー: {{error}}",
   "dialog.fork.search.empty": "メッセージが見つかりません",

@@ -306,7 +306,7 @@ export const dict = {
   "provider.connect.status.waiting": "In attesa di autorizzazione",
   "provider.connect.status.failed": "Autorizzazione fallita: {{error}}",
   "provider.connect.apiKey.description":
-    "Inserisci la chiave API di {{provider}} per connettere il tuo account e utilizzare i modelli {{provider}} in OpenCode.",
+    "Inserisci la chiave API di {{provider}} per connettere il tuo account e utilizzare i modelli {{provider}} in Yushi.",
   "provider.connect.apiKey.label": "Chiave API di {{provider}}",
   "provider.connect.apiKey.placeholder": "Chiave API",
   "provider.connect.apiKey.required": "È richiesta la chiave API",
@@ -423,8 +423,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Controlla gli aggiornamenti",
   "error.page.action.updateTo": "Aggiorna a {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Segnala questo errore al team Yushi",
-  "error.page.report.discord": "su Discord",
   "error.page.version": "Versione: {{version}}",
   "error.dev.rootNotFound":
     "Elemento radice non trovato. Hai dimenticato di aggiungerlo al tuo index.html? O forse l'attributo id è stato scritto in modo errato?",
@@ -1019,7 +1017,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "Impossibile aprire il browser. Seleziona Apri browser per riprovare.",
   "provider.connect.oauth.paste.toggle": "Stai accedendo da un altro dispositivo?",
   "provider.connect.oauth.paste.description":
-    "Se il browser non riesce a raggiungere la macchina su cui è in esecuzione OpenCode, incolla l'URL a cui è stato reindirizzato.",
+    "Se il browser non riesce a raggiungere la macchina su cui è in esecuzione Yushi, incolla l'URL a cui è stato reindirizzato.",
   "provider.connect.oauth.expired": "Autorizzazione scaduta",
   "model.details.input.text": "Testo",
   "model.details.input.image": "Immagine",
@@ -1056,7 +1054,7 @@ export const dict = {
   "dialog.mcp.signIn": "Accedi",
   "dialog.mcp.signIn.open": "Accedi a {{name}}",
   "dialog.mcp.signIn.description":
-    "Si aprirà il browser per accedere a {{name}}. Se non riesce a raggiungere la macchina su cui è in esecuzione OpenCode, incolla qui sotto l'URL a cui è stato reindirizzato.",
+    "Si aprirà il browser per accedere a {{name}}. Se non riesce a raggiungere la macchina su cui è in esecuzione Yushi, incolla qui sotto l'URL a cui è stato reindirizzato.",
   "dialog.mcp.signIn.syncFailed": "Accesso effettuato, ma impossibile aggiornare {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "Server MCP: {{name}}\nStato: non riuscito\nConfigurazione: mcp.servers.{{name}}\nErrore: {{error}}",

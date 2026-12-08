@@ -155,7 +155,7 @@ export const dict = {
   "provider.connect.status.waiting": "අවසරය සඳහා රැඳී සිටිමින්",
   "provider.connect.status.failed": "අවසරය අසාර්ථක විය: {{error}}",
   "provider.connect.apiKey.description":
-    "ඔබගේ ගිණුම සම්බන්ධ කිරීමට ඔබගේ {{provider}} API යතුර ඇතුලත් කරන්න සහ OpenCode හි {{provider}} මාදිලි භාවිතා කරන්න.",
+    "ඔබගේ ගිණුම සම්බන්ධ කිරීමට ඔබගේ {{provider}} API යතුර ඇතුලත් කරන්න සහ Yushi හි {{provider}} මාදිලි භාවිතා කරන්න.",
   "provider.connect.apiKey.label": "{{provider}} API යතුර",
   "provider.connect.apiKey.placeholder": "API යතුර",
   "provider.connect.apiKey.required": "API යතුර අවශ්‍යයි",
@@ -269,8 +269,6 @@ export const dict = {
   "error.page.action.checkUpdates": "යාවත්කාලීන සඳහා පරීක්ෂා කරන්න",
   "error.page.action.updateTo": "{{version}} වෙත යාවත්කාලීන කරන්න",
   "error.page.circular": "[චක්‍රලේඛය]",
-  "error.page.report.prefix": "කරුණාකර මෙම දෝෂය Yushi කණ්ඩායමට වාර්තා කරන්න",
-  "error.page.report.discord": "Discord මත",
   "error.page.version": "අනුවාදය: {{version}}",
   "error.dev.rootNotFound":
     "මූල මූලද්රව්යය හමු නොවීය. ඔබට එය ඔබගේ index.html වෙත එක් කිරීමට අමතකද? එසේත් නැතිනම් හැඳුනුම්පත වැරදි ලෙස සටහන් වී තිබේද?",
@@ -998,7 +996,7 @@ export const dict = {
     'ඔබගේ බ්‍රවුසරය විවෘත කළ නොහැකි විය. නැවත උත්සාහ කිරීමට "බ්‍රවුසරය විවෘත කරන්න" තෝරන්න.',
   "provider.connect.oauth.paste.toggle": "වෙනත් උපාංගයකින් පුරනය වෙනවාද?",
   "provider.connect.oauth.paste.description":
-    "ඔබගේ බ්‍රවුසරයට OpenCode ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක අලවන්න.",
+    "ඔබගේ බ්‍රවුසරයට Yushi ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක අලවන්න.",
   "provider.connect.oauth.expired": "අවසරය කල් ඉකුත් විය",
   "model.details.input.text": "පෙළ",
   "model.details.input.image": "රූපය",
@@ -1035,7 +1033,7 @@ export const dict = {
   "dialog.mcp.signIn": "පුරනය වන්න",
   "dialog.mcp.signIn.open": "{{name}} වෙත පුරනය වන්න",
   "dialog.mcp.signIn.description":
-    "ඔබට {{name}} වෙත පුරනය වීමට ඔබගේ බ්‍රවුසරය විවෘත වේ. එයට OpenCode ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක පහතින් අලවන්න.",
+    "ඔබට {{name}} වෙත පුරනය වීමට ඔබගේ බ්‍රවුසරය විවෘත වේ. එයට Yushi ධාවනය වන යන්ත්‍රය වෙත ළඟා විය නොහැකි නම්, එය යළි-යොමු කළ URL එක පහතින් අලවන්න.",
   "dialog.mcp.signIn.syncFailed": "පුරනය විය, නමුත් {{name}} නැවුම් කළ නොහැකි විය: {{error}}",
   "dialog.mcp.error.details":
     "MCP සේවාදායකය: {{name}}\nතත්ත්වය: අසාර්ථකයි\nවින්‍යාසය: mcp.servers.{{name}}\nදෝෂය: {{error}}",

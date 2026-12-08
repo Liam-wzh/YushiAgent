@@ -152,7 +152,7 @@ export const dict = {
   "provider.connect.status.waiting": "Në pritje të autorizimit",
   "provider.connect.status.failed": "Autorizimi dështoi: {{error}}",
   "provider.connect.apiKey.description":
-    "Futni çelësin API të {{provider}} për të lidhur llogarinë dhe për të përdorur modelet {{provider}} në OpenCode.",
+    "Futni çelësin API të {{provider}} për të lidhur llogarinë dhe për të përdorur modelet {{provider}} në Yushi.",
   "provider.connect.apiKey.label": "{{provider}} Tasti API",
   "provider.connect.apiKey.placeholder": "Tasti API",
   "provider.connect.apiKey.required": "Kërkohet çelësi API",
@@ -266,8 +266,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Kontrolloni për përditësime",
   "error.page.action.updateTo": "Përditëso në {{version}}",
   "error.page.circular": "[Rrethore]",
-  "error.page.report.prefix": "Ju lutemi raportoni këtë gabim te ekipi i Yushi",
-  "error.page.report.discord": "mbi Mosmarrëveshjen",
   "error.page.version": "Versioni: {{version}}",
   "error.dev.rootNotFound":
     "Elementi rrënjë nuk u gjet. A keni harruar ta shtoni atë në index.html tuaj? Apo ndoshta atributi id është shkruar gabim?",
@@ -999,7 +997,7 @@ export const dict = {
     "Nuk mundëm të hapnim shfletuesin. Zgjidhni Hap shfletuesin për të provuar sërish.",
   "provider.connect.oauth.paste.toggle": "Po hyni nga një pajisje tjetër?",
   "provider.connect.oauth.paste.description":
-    "Nëse shfletuesi nuk arrin te makina ku ekzekutohet OpenCode, ngjitni URL-në ku u ridrejtua.",
+    "Nëse shfletuesi nuk arrin te makina ku ekzekutohet Yushi, ngjitni URL-në ku u ridrejtua.",
   "provider.connect.oauth.expired": "Autorizimi skadoi",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Imazh",
@@ -1036,7 +1034,7 @@ export const dict = {
   "dialog.mcp.signIn": "Hyr",
   "dialog.mcp.signIn.open": "Hyr në {{name}}",
   "dialog.mcp.signIn.description":
-    "Shfletuesi do të hapet që të hyni në {{name}}. Nëse nuk arrin te makina ku ekzekutohet OpenCode, ngjitni më poshtë URL-në ku u ridrejtua.",
+    "Shfletuesi do të hapet që të hyni në {{name}}. Nëse nuk arrin te makina ku ekzekutohet Yushi, ngjitni më poshtë URL-në ku u ridrejtua.",
   "dialog.mcp.signIn.syncFailed": "Hyrja u krye, por {{name}} nuk mund të rifreskohej: {{error}}",
   "dialog.mcp.error.details":
     "Serveri MCP: {{name}}\nStatusi: dështoi\nKonfigurimi: mcp.servers.{{name}}\nGabimi: {{error}}",

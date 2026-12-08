@@ -153,7 +153,7 @@ export const dict = {
   "provider.connect.status.waiting": "Laukiama įgaliojimo",
   "provider.connect.status.failed": "Autorizacija nepavyko: {{error}}",
   "provider.connect.apiKey.description":
-    "Įveskite {{provider}} API raktą, kad susietumėte paskyrą ir naudotumėte {{provider}} modelius programoje OpenCode.",
+    "Įveskite {{provider}} API raktą, kad susietumėte paskyrą ir naudotumėte {{provider}} modelius programoje Yushi.",
   "provider.connect.apiKey.label": "{{provider}} API raktas",
   "provider.connect.apiKey.placeholder": "API raktas",
   "provider.connect.apiKey.required": "Reikalingas API raktas",
@@ -267,8 +267,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Patikrinkite, ar nėra atnaujinimų",
   "error.page.action.updateTo": "Atnaujinkite į {{version}}",
   "error.page.circular": "[Aplinkraštis]",
-  "error.page.report.prefix": "Praneškite apie šią klaidą Yushi komandai",
-  "error.page.report.discord": "ant Discord",
   "error.page.version": "Versija: {{version}}",
   "error.dev.rootNotFound":
     "Šakninis elementas nerastas. Ar pamiršote jį įtraukti į index.html? O gal id atributas buvo neteisingai parašytas?",
@@ -1014,7 +1012,7 @@ export const dict = {
     "Nepavyko atverti naršyklės. Pasirinkite „Atverti naršyklę“, kad bandytumėte dar kartą.",
   "provider.connect.oauth.paste.toggle": "Jungiatės iš kito įrenginio?",
   "provider.connect.oauth.paste.description":
-    "Jei naršyklė negali pasiekti kompiuterio, kuriame veikia OpenCode, įklijuokite URL, į kurį buvote nukreipti.",
+    "Jei naršyklė negali pasiekti kompiuterio, kuriame veikia Yushi, įklijuokite URL, į kurį buvote nukreipti.",
   "provider.connect.oauth.expired": "Autorizacija nebegalioja",
   "model.details.input.text": "Tekstas",
   "model.details.input.image": "Vaizdas",
@@ -1051,7 +1049,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prisijungti",
   "dialog.mcp.signIn.open": "Prisijungti prie {{name}}",
   "dialog.mcp.signIn.description":
-    "Atsivers naršyklė, kad galėtumėte prisijungti prie {{name}}. Jei ji negali pasiekti kompiuterio, kuriame veikia OpenCode, žemiau įklijuokite URL, į kurį buvote nukreipti.",
+    "Atsivers naršyklė, kad galėtumėte prisijungti prie {{name}}. Jei ji negali pasiekti kompiuterio, kuriame veikia Yushi, žemiau įklijuokite URL, į kurį buvote nukreipti.",
   "dialog.mcp.signIn.syncFailed": "Prisijungta, tačiau nepavyko atnaujinti {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP serveris: {{name}}\nBūsena: nepavyko\nKonfigūracija: mcp.servers.{{name}}\nKlaida: {{error}}",

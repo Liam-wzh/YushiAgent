@@ -154,7 +154,7 @@ export const dict = {
   "provider.connect.status.waiting": "ခွင့်ပြုချက်ကို စောင့်ဆိုင်းနေသည်",
   "provider.connect.status.failed": "ခွင့်ပြုချက် မအောင်မြင်ပါ- {{error}}",
   "provider.connect.apiKey.description":
-    "သင့်အကောင့်ကို ချိတ်ဆက်ရန်နှင့် OpenCode တွင် {{provider}} မော်ဒယ်များကို အသုံးပြုရန် သင်၏ {{provider}} API သော့ကို ထည့်သွင်းပါ။",
+    "သင့်အကောင့်ကို ချိတ်ဆက်ရန်နှင့် Yushi တွင် {{provider}} မော်ဒယ်များကို အသုံးပြုရန် သင်၏ {{provider}} API သော့ကို ထည့်သွင်းပါ။",
   "provider.connect.apiKey.label": "{{provider}} API သော့",
   "provider.connect.apiKey.placeholder": "API သော့",
   "provider.connect.apiKey.required": "API ကီး လိုအပ်သည်။",
@@ -274,8 +274,6 @@ export const dict = {
   "error.page.action.checkUpdates": "အပ်ဒိတ်များအတွက် စစ်ဆေးပါ။",
   "error.page.action.updateTo": "{{version}} သို့ အပ်ဒိတ်လုပ်ပါ။",
   "error.page.circular": "[မြို့ပတ်]",
-  "error.page.report.prefix": "ဤအမှားကို Yushi အဖွဲ့ထံ တိုင်ကြားပါ",
-  "error.page.report.discord": "Discord တွင်",
   "error.page.version": "ဗားရှင်း- {{version}}",
   "error.dev.rootNotFound":
     "အမြစ်ဒြပ်စင်ကို ရှာမတွေ့ပါ။ ၎င်းကို သင်၏ index.html တွင် ထည့်ရန် မေ့သွားပါသလား။ ဒါမှမဟုတ် id attribute က စာလုံးပေါင်းမှားနေသလား။",
@@ -1004,7 +1002,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "သင့်ဘရောက်ဇာကို ဖွင့်၍ မရပါ။ ထပ်ကြိုးစားရန် ဘရောက်ဇာ ဖွင့်ရန် ကို ရွေးပါ။",
   "provider.connect.oauth.paste.toggle": "အခြားစက်မှ အကောင့်ဝင်နေပါသလား။",
   "provider.connect.oauth.paste.description":
-    "သင့်ဘရောက်ဇာသည် OpenCode လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို ကူးထည့်ပါ။",
+    "သင့်ဘရောက်ဇာသည် Yushi လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို ကူးထည့်ပါ။",
   "provider.connect.oauth.expired": "ခွင့်ပြုချက် သက်တမ်းကုန်သွားပါပြီ",
   "model.details.input.text": "စာသား",
   "model.details.input.image": "ပုံ",
@@ -1041,7 +1039,7 @@ export const dict = {
   "dialog.mcp.signIn": "အကောင့်ဝင်ရန်",
   "dialog.mcp.signIn.open": "{{name}} သို့ အကောင့်ဝင်ရန်",
   "dialog.mcp.signIn.description":
-    "{{name}} သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာမည်။ OpenCode လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို အောက်တွင် ကူးထည့်ပါ။",
+    "{{name}} သို့ အကောင့်ဝင်နိုင်ရန် သင့်ဘရောက်ဇာ ပွင့်လာမည်။ Yushi လုပ်ဆောင်နေသော စက်သို့ မရောက်နိုင်ပါက ၎င်း လမ်းလွှဲပေးခဲ့သော URL ကို အောက်တွင် ကူးထည့်ပါ။",
   "dialog.mcp.signIn.syncFailed": "အကောင့်ဝင်ပြီးပါပြီ၊ သို့သော် {{name}} ကို ပြန်လည်ရယူ၍ မရပါ: {{error}}",
   "dialog.mcp.error.details":
     "MCP ဆာဗာ: {{name}}\nအခြေအနေ: မအောင်မြင်ပါ\nဖွဲ့စည်းမှု: mcp.servers.{{name}}\nအမှား: {{error}}",

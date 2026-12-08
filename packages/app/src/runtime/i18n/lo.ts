@@ -153,7 +153,7 @@ export const dict = {
   "provider.connect.status.waiting": "ລໍຖ້າການອະນຸຍາດ",
   "provider.connect.status.failed": "ການອະນຸຍາດລົ້ມເຫລວ: {{error}}",
   "provider.connect.apiKey.description":
-    "ໃສ່ລະຫັດ API {{provider}} ຂອງທ່ານເພື່ອເຊື່ອມຕໍ່ບັນຊີຂອງທ່ານ ແລະໃຊ້ຕົວແບບ {{provider}} ໃນ OpenCode.",
+    "ໃສ່ລະຫັດ API {{provider}} ຂອງທ່ານເພື່ອເຊື່ອມຕໍ່ບັນຊີຂອງທ່ານ ແລະໃຊ້ຕົວແບບ {{provider}} ໃນ Yushi.",
   "provider.connect.apiKey.label": "ລະຫັດ API {{provider}}",
   "provider.connect.apiKey.placeholder": "ລະຫັດ API",
   "provider.connect.apiKey.required": "ຕ້ອງການລະຫັດ API",
@@ -273,8 +273,6 @@ export const dict = {
   "error.page.action.checkUpdates": "ກວດສອບການອັບເດດ",
   "error.page.action.updateTo": "ອັບເດດເປັນ {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "ກະລຸນາລາຍງານຄວາມຜິດພາດນີ້ໃຫ້ທີມງານ Yushi",
-  "error.page.report.discord": "ໃນ Discord",
   "error.page.version": "ລຸ້ນ: {{version}}",
   "error.dev.rootNotFound":
     "ບໍ່ພົບອົງປະກອບຮາກ. ທ່ານລືມເພີ່ມມັນໃສ່ index.html ຂອງທ່ານບໍ? ຫຼືບາງທີຄຸນສົມບັດ id ມີການສະກົດຜິດ?",
@@ -981,7 +979,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "ບໍ່ສາມາດເປີດເບຣາວເຊີຂອງທ່ານໄດ້. ເລືອກ ເປີດເບຣາວເຊີ ເພື່ອລອງອີກຄັ້ງ.",
   "provider.connect.oauth.paste.toggle": "ກຳລັງເຂົ້າສູ່ລະບົບຈາກອຸປະກອນອື່ນບໍ?",
   "provider.connect.oauth.paste.description":
-    "ຖ້າເບຣາວເຊີຂອງທ່ານບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ OpenCode ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປ.",
+    "ຖ້າເບຣາວເຊີຂອງທ່ານບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ Yushi ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປ.",
   "provider.connect.oauth.expired": "ການອະນຸຍາດໝົດອາຍຸແລ້ວ",
   "model.details.input.text": "ຂໍ້ຄວາມ",
   "model.details.input.image": "ຮູບພາບ",
@@ -1018,7 +1016,7 @@ export const dict = {
   "dialog.mcp.signIn": "ເຂົ້າສູ່ລະບົບ",
   "dialog.mcp.signIn.open": "ເຂົ້າສູ່ລະບົບ {{name}}",
   "dialog.mcp.signIn.description":
-    "ເບຣາວເຊີຂອງທ່ານຈະເປີດຂຶ້ນເພື່ອໃຫ້ທ່ານເຂົ້າສູ່ລະບົບ {{name}}. ຖ້າມັນບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ OpenCode ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປໄວ້ຂ້າງລຸ່ມນີ້.",
+    "ເບຣາວເຊີຂອງທ່ານຈະເປີດຂຶ້ນເພື່ອໃຫ້ທ່ານເຂົ້າສູ່ລະບົບ {{name}}. ຖ້າມັນບໍ່ສາມາດເຂົ້າເຖິງເຄື່ອງທີ່ແລ່ນ Yushi ໄດ້, ໃຫ້ວາງ URL ທີ່ມັນຖືກປ່ຽນເສັ້ນທາງໄປໄວ້ຂ້າງລຸ່ມນີ້.",
   "dialog.mcp.signIn.syncFailed": "ເຂົ້າສູ່ລະບົບແລ້ວ, ແຕ່ບໍ່ສາມາດໂຫຼດ {{name}} ໃໝ່ໄດ້: {{error}}",
   "dialog.mcp.error.details":
     "ເຊີບເວີ MCP: {{name}}\nສະຖານະ: ລົ້ມເຫລວ\nການຕັ້ງຄ່າ: mcp.servers.{{name}}\nຂໍ້ຜິດພາດ: {{error}}",

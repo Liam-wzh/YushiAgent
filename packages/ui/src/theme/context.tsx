@@ -76,7 +76,7 @@ function knownThemes() {
 
 const names = new Map(
   Object.entries({
-    "oc-2": "OpenCode",
+    [DEFAULT_THEME_ID]: "Yushi",
     alabaster: "Alabaster",
     amoled: "AMOLED",
     aura: "Aura",

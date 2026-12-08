@@ -166,7 +166,7 @@ export const dict = {
   "provider.connect.status.waiting": "Čekanje na autorizaciju",
   "provider.connect.status.failed": "Autorizacija nije uspjela: {{error}}",
   "provider.connect.apiKey.description":
-    "Unesi svoj {{provider}} API ključ da povežeš račun i koristiš {{provider}} modele u OpenCode-u.",
+    "Unesi svoj {{provider}} API ključ da povežeš račun i koristiš {{provider}} modele u Yushi-u.",
   "provider.connect.apiKey.label": "{{provider}} API ključ",
   "provider.connect.apiKey.placeholder": "API ključ",
   "provider.connect.apiKey.required": "API ključ je obavezan",
@@ -295,8 +295,6 @@ export const dict = {
   "error.page.action.checking": "Provjera…",
   "error.page.action.checkUpdates": "Provjeri ažuriranja",
   "error.page.action.updateTo": "Ažuriraj na {{version}}",
-  "error.page.report.prefix": "Molimo prijavi ovu grešku Yushi timu",
-  "error.page.report.discord": "na Discordu",
   "error.page.version": "Verzija: {{version}}",
 
   "error.dev.rootNotFound":
@@ -1071,7 +1069,7 @@ export const dict = {
     "Nismo mogli otvoriti preglednik. Odaberite Otvori preglednik da pokušate ponovo.",
   "provider.connect.oauth.paste.toggle": "Prijavljujete se s drugog uređaja?",
   "provider.connect.oauth.paste.description":
-    "Ako vaš preglednik ne može pristupiti računaru na kojem radi OpenCode, zalijepite URL na koji je preusmjeren.",
+    "Ako vaš preglednik ne može pristupiti računaru na kojem radi Yushi, zalijepite URL na koji je preusmjeren.",
   "provider.connect.oauth.expired": "Autorizacija je istekla",
   "model.details.input.text": "Tekst",
   "model.details.input.image": "Slika",
@@ -1108,7 +1106,7 @@ export const dict = {
   "dialog.mcp.signIn": "Prijavi se",
   "dialog.mcp.signIn.open": "Prijavi se na {{name}}",
   "dialog.mcp.signIn.description":
-    "Otvorit će se preglednik kako biste se prijavili na {{name}}. Ako ne može pristupiti računaru na kojem radi OpenCode, zalijepite ispod URL na koji je preusmjeren.",
+    "Otvorit će se preglednik kako biste se prijavili na {{name}}. Ako ne može pristupiti računaru na kojem radi Yushi, zalijepite ispod URL na koji je preusmjeren.",
   "dialog.mcp.signIn.syncFailed": "Prijavljeni ste, ali osvježavanje {{name}} nije uspjelo: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStatus: neuspješno\nKonfiguracija: mcp.servers.{{name}}\nGreška: {{error}}",

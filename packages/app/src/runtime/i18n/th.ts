@@ -168,7 +168,7 @@ export const dict = {
   "provider.connect.status.waiting": "รอการอนุญาต",
   "provider.connect.status.failed": "การอนุญาตล้มเหลว: {{error}}",
   "provider.connect.apiKey.description":
-    "ป้อนคีย์ API ของ {{provider}} เพื่อเชื่อมต่อบัญชีและใช้โมเดล {{provider}} ใน OpenCode",
+    "ป้อนคีย์ API ของ {{provider}} เพื่อเชื่อมต่อบัญชีและใช้โมเดล {{provider}} ใน Yushi",
   "provider.connect.apiKey.label": "คีย์ API ของ {{provider}}",
   "provider.connect.apiKey.placeholder": "คีย์ API",
   "provider.connect.apiKey.required": "ต้องใช้คีย์ API",
@@ -304,8 +304,6 @@ export const dict = {
   "error.page.action.checking": "กำลังตรวจสอบ…",
   "error.page.action.checkUpdates": "ตรวจสอบการอัปเดต",
   "error.page.action.updateTo": "อัปเดตเป็น {{version}}",
-  "error.page.report.prefix": "โปรดรายงานข้อผิดพลาดนี้ให้ทีม Yushi",
-  "error.page.report.discord": "บน Discord",
   "error.page.version": "เวอร์ชัน: {{version}}",
 
   "error.dev.rootNotFound": "ไม่พบองค์ประกอบรูท คุณลืมเพิ่มใน index.html หรือบางทีแอตทริบิวต์ id อาจสะกดผิด?",
@@ -1035,7 +1033,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "เปิดเบราว์เซอร์ของคุณไม่ได้ เลือก เปิดเบราว์เซอร์ เพื่อลองอีกครั้ง",
   "provider.connect.oauth.paste.toggle": "ลงชื่อเข้าใช้จากอุปกรณ์อื่นใช่ไหม?",
   "provider.connect.oauth.paste.description":
-    "หากเบราว์เซอร์เข้าถึงเครื่องที่รัน OpenCode ไม่ได้ ให้วาง URL ที่เบราว์เซอร์ถูกเปลี่ยนเส้นทางไป",
+    "หากเบราว์เซอร์เข้าถึงเครื่องที่รัน Yushi ไม่ได้ ให้วาง URL ที่เบราว์เซอร์ถูกเปลี่ยนเส้นทางไป",
   "provider.connect.oauth.expired": "การอนุญาตหมดอายุแล้ว",
   "model.details.input.text": "ข้อความ",
   "model.details.input.image": "รูปภาพ",
@@ -1072,7 +1070,7 @@ export const dict = {
   "dialog.mcp.signIn": "ลงชื่อเข้าใช้",
   "dialog.mcp.signIn.open": "ลงชื่อเข้าใช้ {{name}}",
   "dialog.mcp.signIn.description":
-    "เบราว์เซอร์จะเปิดขึ้นเพื่อให้คุณลงชื่อเข้าใช้ {{name}} หากเบราว์เซอร์เข้าถึงเครื่องที่รัน OpenCode ไม่ได้ ให้วาง URL ที่ถูกเปลี่ยนเส้นทางไปไว้ด้านล่าง",
+    "เบราว์เซอร์จะเปิดขึ้นเพื่อให้คุณลงชื่อเข้าใช้ {{name}} หากเบราว์เซอร์เข้าถึงเครื่องที่รัน Yushi ไม่ได้ ให้วาง URL ที่ถูกเปลี่ยนเส้นทางไปไว้ด้านล่าง",
   "dialog.mcp.signIn.syncFailed": "ลงชื่อเข้าใช้แล้ว แต่รีเฟรช {{name}} ไม่ได้: {{error}}",
   "dialog.mcp.error.details":
     "เซิร์ฟเวอร์ MCP: {{name}}\nสถานะ: ล้มเหลว\nการกำหนดค่า: mcp.servers.{{name}}\nข้อผิดพลาด: {{error}}",

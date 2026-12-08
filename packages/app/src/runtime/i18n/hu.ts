@@ -154,7 +154,7 @@ export const dict = {
   "provider.connect.status.waiting": "Várakozás az engedélyezésre",
   "provider.connect.status.failed": "Az engedélyezés sikertelen: {{error}}",
   "provider.connect.apiKey.description":
-    "Enter az Ön {{provider}} API kulcsa fiókja összekapcsolásához és a {{provider}} modellek használatához a OpenCode-ben.",
+    "Enter az Ön {{provider}} API kulcsa fiókja összekapcsolásához és a {{provider}} modellek használatához a Yushiban.",
   "provider.connect.apiKey.label": "{{provider}} API kulcs",
   "provider.connect.apiKey.placeholder": "API kulcs",
   "provider.connect.apiKey.required": "API kulcs szükséges",
@@ -268,8 +268,6 @@ export const dict = {
   "error.page.action.checkUpdates": "Ellenőrizze a frissítéseket",
   "error.page.action.updateTo": "Frissítés a {{version}}-re",
   "error.page.circular": "[Kör alakú]",
-  "error.page.report.prefix": "Kérjük, jelentse ezt a hibát a Yushi csapatának",
-  "error.page.report.discord": "a Discord-n",
   "error.page.version": "Kivitel: {{version}}",
   "error.dev.rootNotFound":
     "A gyökérelem nem található. Elfelejtette hozzáadni az index.html-hez? Vagy lehet, hogy az id attribútumot rosszul írták?",
@@ -996,7 +994,7 @@ export const dict = {
     "Nem sikerült megnyitni a böngészőt. Az újrapróbáláshoz válassza a Böngésző megnyitása lehetőséget.",
   "provider.connect.oauth.paste.toggle": "Másik eszközről jelentkezik be?",
   "provider.connect.oauth.paste.description":
-    "Ha a böngésző nem éri el az OpenCode-ot futtató gépet, illessze be az URL-t, amelyre átirányította.",
+    "Ha a böngésző nem éri el az Yushit futtató gépet, illessze be az URL-t, amelyre átirányította.",
   "provider.connect.oauth.expired": "Az engedélyezés lejárt",
   "model.details.input.text": "Szöveg",
   "model.details.input.image": "Kép",
@@ -1033,7 +1031,7 @@ export const dict = {
   "dialog.mcp.signIn": "Bejelentkezés",
   "dialog.mcp.signIn.open": "Bejelentkezés ide: {{name}}",
   "dialog.mcp.signIn.description":
-    "Megnyílik a böngésző, hogy bejelentkezhessen ide: {{name}}. Ha nem éri el az OpenCode-ot futtató gépet, illessze be alább az URL-t, amelyre átirányította.",
+    "Megnyílik a böngésző, hogy bejelentkezhessen ide: {{name}}. Ha nem éri el az Yushit futtató gépet, illessze be alább az URL-t, amelyre átirányította.",
   "dialog.mcp.signIn.syncFailed": "Bejelentkezve, de a(z) {{name}} frissítése nem sikerült: {{error}}",
   "dialog.mcp.error.details":
     "MCP-szerver: {{name}}\nÁllapot: sikertelen\nKonfiguráció: mcp.servers.{{name}}\nHiba: {{error}}",
