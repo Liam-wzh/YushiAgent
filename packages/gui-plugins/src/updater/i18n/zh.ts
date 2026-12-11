@@ -19,6 +19,8 @@ export default {
   "section.title": "更新",
   "releaseNotes.title": "发行说明",
   "releaseNotes.description": "更新后显示“新功能”弹窗",
+  "autoCheck.title": "自动检查更新",
+  "autoCheck.description": "启动 Yushi 时检查更新，运行期间每 10 分钟检查一次",
   "check.title": "检查更新",
   "check.description": "手动检查更新并在有更新时安装",
   "menu.check": "检查更新…",

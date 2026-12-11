@@ -275,15 +275,18 @@ The goal plugin declares the glyphs of its composer pill, one for each goal stat
 
 ```ts
 import { Plugin } from "@opencode/plugin/gui"
+import { builtinCatalog } from "@opencode/plugin/gui/builtin"
 import en from "./i18n/en"
-import zh from "./i18n/zh"
 import active from "./icons/active.svg?raw"
 import complete from "./icons/complete.svg?raw"
 import paused from "./icons/paused.svg?raw"
 
 // The pill's glyph of each goal status. Each is framed to its 14px ring, the size of a pill's icon, so it draws at
 // full size there.
-export default Plugin.define({ icons: { active, paused, complete }, i18n: { en, zh } })
+export default Plugin.define({
+  icons: { active, paused, complete },
+  i18n: builtinCatalog({ en, zh: () => import("./i18n/zh"), zht: () => import("./i18n/zht") }),
+})
 ```
 
 Its pill then names the glyph of the goal's status, and the host colors it by `tone`:
@@ -597,8 +600,8 @@ export const Pairing = Ipc.define({
 ```ts
 import { Schema } from "effect"
 import { Plugin, Store } from "@opencode/plugin/gui"
+import { builtinCatalog } from "@opencode/plugin/gui/builtin"
 import en from "./i18n/en"
-import zh from "./i18n/zh"
 import pair from "./icons/pair.svg?raw"
 
 export default Plugin.define({
@@ -607,7 +610,7 @@ export default Plugin.define({
     address: Store.global(Schema.Struct({ url: Schema.NullOr(Schema.String) }), { url: null }),
   },
   icons: { pair },
-  i18n: { en, zh },
+  i18n: builtinCatalog({ en, zh: () => import("./i18n/zh"), zht: () => import("./i18n/zht") }),
 })
 ```
 

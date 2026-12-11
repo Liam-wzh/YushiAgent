@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { Plugin, Store } from "@opencode/plugin/gui"
+import { builtinCatalog } from "@opencode/plugin/gui/builtin"
 import en from "./i18n/en"
-import zh from "./i18n/zh"
 
 const ChatModel = Schema.Struct({
   providerID: Schema.String,
@@ -28,5 +28,5 @@ export default Plugin.define({
     // Each open /btw tab's chat (its question and answer), kept until its tab closes.
     chats: Store.session(Chats, { chats: [] }),
   },
-  i18n: { en, zh },
+  i18n: builtinCatalog({ en, zh: () => import("./i18n/zh"), zht: () => import("./i18n/zht") }),
 })

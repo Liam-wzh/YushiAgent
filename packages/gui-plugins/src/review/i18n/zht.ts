@@ -20,4 +20,9 @@ export default {
   "load.failed": "無法載入變更",
   "load.timeout": "伺服器回應時間過長",
   offline: "無法連到此伺服器",
+  "sidebar.noChanges": "沒有變更的檔案。選取「開啟檔案」可瀏覽工作區。",
+  "sidebar.unavailable": "無法顯示檔案清單。",
+  "comment.send": "傳送留言",
+  "comment.steer": "以留言引導",
+  "comment.queue": "將留言加入佇列",
 }
