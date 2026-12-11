@@ -12,6 +12,7 @@ import {
 import type { Platform } from "@/runtime/platform/platform"
 import { ServerConnection } from "@/runtime/server/registry"
 import { useGlobal } from "@/runtime/server/runtime"
+import { SettingsSurfaceProvider } from "@/settings/surface"
 import { tabHref, tabKey, useTabs, type Tab } from "@/shell/tabs/tabs"
 import { createRouteTabSync } from "./route-sync"
 import { SidebarCustomized, type SidebarStripGrouping } from "./sidebar-customized"
@@ -139,10 +140,12 @@ export function NavigationLab(props: { preset: Preset; width: number }) {
         path="*all"
         component={() => (
           <DialogLabRuntime platform={platform}>
-            <NavigationSurface
-              sidebar={props.preset === "projects" || props.preset === "collapsed"}
-              width={props.width}
-            />
+            <SettingsSurfaceProvider>
+              <NavigationSurface
+                sidebar={props.preset === "projects" || props.preset === "collapsed"}
+                width={props.width}
+              />
+            </SettingsSurfaceProvider>
           </DialogLabRuntime>
         )}
       />

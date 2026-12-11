@@ -643,7 +643,7 @@ test("project list menus rename, edit, add, and stay inside the scrollport", asy
   const card = panel.getByRole("listitem").filter({ hasText: "rebase" })
   const more = card.getByRole("button", { name: "More options", exact: true })
   await more.click()
-  await expect(menu.getByRole("menuitem")).toHaveText(["Edit", "Rename", "Clear notifications"])
+  await expect(menu.getByRole("menuitem")).toHaveText(["Edit", "Rename", "Clear notifications", "Close"])
   await menu.getByRole("menuitem", { name: "Edit", exact: true }).click()
   await expect(panel.getByRole("heading", { name: "rebase", exact: true })).toBeVisible()
   await settings.getByRole("button", { name: "Back to projects", exact: true }).click()
@@ -696,6 +696,35 @@ test("project list menus rename, edit, add, and stay inside the scrollport", asy
   await expect(page.locator('[data-component="home-project-row"]').filter({ hasText: "dinocms" })).toBeVisible()
 })
 
+test("closing a project from settings closes its root and worktree tabs only", async ({ page }) => {
+  const closing = project({ id: projectID, directory, name: "Settings demo", sandboxes: [sandboxes[0]] })
+  const other = project({ id: "proj_keep_open", directory: "C:/Projects/keep-open" })
+
+  const sessions = [
+    { id: "ses_close_root", title: "Project root session" },
+    { id: "ses_close_worktree", title: "Project worktree session", directory: sandboxes[0] },
+    { id: "ses_keep_open", title: "Unrelated session", directory: other.worktree, projectID: other.id },
+  ]
+
+  const { settings } = await open(page, {
+    project: closing,
+    projects: [closing, other],
+    sessions,
+    seed: { tabs: sessions.map((item) => item.id), usedProjects: { local: [closing.id, other.id] } },
+  })
+
+  const tabs = page.locator("[data-titlebar-tab-title]")
+  await expect(tabs).toHaveText(sessions.map((item) => item.title))
+
+  await settings.getByRole("tab", { name: "Projects", exact: true }).click()
+  const card = settings.getByRole("listitem").filter({ hasText: "Settings demo" })
+  await card.getByRole("button", { name: "More options", exact: true }).click()
+  await page.getByRole("menuitem", { name: "Close", exact: true }).click()
+
+  await expect(card).toHaveCount(0)
+  await expect(tabs).toHaveText(["Unrelated session"])
+})
+
 test("a project rename that hangs keeps its field focused, and Escape cancels it without leaving settings", async ({
   page,
 }) => {
@@ -728,7 +757,7 @@ test("project settings open as a nested view that keeps its route", async ({ pag
   await expect(settings.getByRole("tab", { name: "Scripts", exact: true })).toHaveCount(0)
   const menu = page.getByRole("menu")
   await settings.locator(".settings-tab-header").getByRole("button", { name: "More options", exact: true }).click()
-  await expect(menu.getByRole("menuitem")).toHaveText(["Clear notifications"])
+  await expect(menu.getByRole("menuitem")).toHaveText(["Clear notifications", "Close"])
   // Escape must reach the menu, not the settings screen behind it.
   await expect.poll(() => menu.evaluate((element) => element.contains(document.activeElement))).toBe(true)
   await page.keyboard.press("Escape")
