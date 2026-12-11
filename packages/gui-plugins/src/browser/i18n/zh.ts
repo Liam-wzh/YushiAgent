@@ -333,8 +333,6 @@ export default {
   "settings.title": "浏览器",
   "settings.open": "浏览器设置",
   "settings.unavailable": "浏览器功能可在桌面应用中使用。",
-  "settings.links.title": "在 Yushi 中打开链接",
-  "settings.links.description": "按住 Shift 点击链接可使用系统默认浏览器",
   "settings.remote.title": "与远程服务器共享登录状态",
   "settings.remote.description": "仅对受信任的服务器启用。它们可以访问你已登录的网站。",
   "settings.import.title": "从其他浏览器导入",

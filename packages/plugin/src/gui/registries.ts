@@ -550,7 +550,7 @@ export interface Server {
   readonly entries: readonly ServerEntry[]
 }
 
-/** A local link the app routes to a `LinkHandler`, e.g. a file path in a message. */
+/** A link the app routes to a `LinkHandler`, such as a file path or web URL in a message. */
 export interface Link {
   /** The link target: a path, URL or `file://` link. */
   readonly href: string
@@ -567,9 +567,14 @@ export interface Link {
   readonly base?: string
   /** The session the link belongs to. */
   readonly session?: SessionRef
+  /**
+   * The user held Shift to open a web link in the browser opposite their preference. Defaults to false, which uses
+   * the preferred browser.
+   */
+  readonly alternate?: boolean
 }
 
-/** Opens local links that `match` accepts. `Links.open` picks the matching handler with the highest priority. */
+/** Opens links that `match` accepts. `Links.open` picks the matching handler with the highest priority. */
 export interface LinkHandler {
   /** Handlers with higher values win; on a tie, the first contributed. Defaults to 0. */
   readonly priority?: number
