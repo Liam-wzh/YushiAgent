@@ -136,8 +136,10 @@ describe("SessionModelRequest HTTP hooks", () => {
           "generate",
           { quota: 120_000, other: JSON.stringify({ billing_source: "subscription", subscription_consumed: 95_000 }) },
         ],
+        ["delayed", { quota: 190_000, other: JSON.stringify({ billing_source: "wallet" }) }],
       ])
       const lookups: string[] = []
+      let delayedLookups = 0
       const fetchLogs = Object.assign(
         async (input: string | URL | Request, init?: RequestInit) => {
           const url = new URL(input instanceof Request ? input.url : input)
@@ -146,6 +148,7 @@ describe("SessionModelRequest HTTP hooks", () => {
           expect(url.searchParams.get("type")).toBe("2")
           const id = url.searchParams.get("request_id") ?? ""
           lookups.push(id)
+          if (id === "delayed" && ++delayedLookups < 3) return Response.json({ success: true, data: { items: [] } })
           const charge = logged.get(id)
           const log = charge ? { request_id: id, ...charge } : { request_id: "different-request", quota: 900_000 }
           return Response.json({ success: true, data: { items: [{ ...log, type: 2 }] } })
@@ -204,11 +207,31 @@ describe("SessionModelRequest HTTP hooks", () => {
       expect((yield* record(primary)).cost).toBe(Money.USD.make(0.12))
       expect((yield* record(generate)).cost).toBe(Money.USD.make(0.095))
 
+      yield* send(primary, "")
+      yield* send(primary, "delayed")
+      yield* send(primary, "reply")
+      yield* send(primary, "reply")
+      const settled = yield* record(primary).pipe(Effect.forkChild({ startImmediately: true }))
+      yield* TestClock.adjust("750 millis")
+      expect((yield* Fiber.join(settled)).cost).toBe(Money.USD.make(0.31))
+
       yield* send(primary, "missing")
-      const fallback = yield* record(primary).pipe(Effect.forkChild({ startImmediately: true }))
-      yield* TestClock.adjust("200 millis")
+      const fallback = yield* record(primary).pipe(Effect.uninterruptible, Effect.forkChild({ startImmediately: true }))
+      yield* TestClock.adjust("3 seconds")
       expect((yield* Fiber.join(fallback)).cost).toBe(Money.USD.make(0.25))
-      expect(lookups).toEqual(["title", "reply", "generate", "missing", "missing"])
+      expect(lookups).toEqual([
+        "title",
+        "reply",
+        "generate",
+        "delayed",
+        "reply",
+        "delayed",
+        "delayed",
+        "missing",
+        "missing",
+        "missing",
+        "missing",
+      ])
     }).pipe(Effect.provideService(SessionModelTransport.Service, transport)),
   )
 

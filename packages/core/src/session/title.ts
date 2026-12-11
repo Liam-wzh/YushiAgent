@@ -68,15 +68,6 @@ export const layer = Layer.effect(
       const commentary = new Set<string>()
       let failed = false
       let usage: SessionUsage.Recorded | undefined
-      const recordUsage = Effect.suspend(() =>
-        usage
-          ? bus.publish(SessionEvent.UsageRecorded, {
-              sessionID: input.session.id,
-              source: "title",
-              ...usage,
-            })
-          : Effect.void,
-      )
       const prepared = yield* context.request.title({
         session: input.session,
         agent: input.agent.id,
@@ -108,9 +99,20 @@ export const layer = Layer.effect(
             failed = true
           }),
         ),
-        Effect.onInterrupt(() => recordUsage.pipe(Effect.asVoid)),
+        Effect.ensuring(
+          Effect.gen(function* () {
+            const unfinished = yield* SessionUsage.recordUnfinished(prepared.billedCost)
+            const recorded = usage && unfinished ? SessionUsage.add(usage, unfinished) : (usage ?? unfinished)
+            if (recorded) {
+              yield* bus.publish(SessionEvent.UsageRecorded, {
+                sessionID: input.session.id,
+                source: "title",
+                ...recorded,
+              })
+            }
+          }),
+        ),
       )
-      yield* recordUsage
       if (failed) return
       return chunks
         .filter((chunk) => !commentary.has(chunk.id))

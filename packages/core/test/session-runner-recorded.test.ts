@@ -306,16 +306,29 @@ describe("SessionRunnerLLM recorded", () => {
   )
 })
 
+let relayAttempts = 0
+const relayQuotas = [3093, 3058, 7676]
 const relayFetch = Object.assign(
   async (input: string | URL | Request) => {
     const url = new URL(input instanceof Request ? input.url : input)
     expect(url.origin).toBe(Yushi.BASE_URL)
     if (url.pathname === "/api/log/self") {
-      expect(url.searchParams.get("request_id")).toBe("relay-step")
-      return Response.json({ success: true, data: { items: [{ type: 2, request_id: "relay-step", quota: 7676 }] } })
+      const id = url.searchParams.get("request_id") ?? ""
+      const quota = relayQuotas[Number(id.slice("relay-".length)) - 1]
+      expect(quota).toBeDefined()
+      return Response.json({ success: true, data: { items: [{ type: 2, request_id: id, quota }] } })
     }
+    if (url.pathname === "/api/user/self") return Response.json({ success: true, data: { id: 7 } })
     expect(url.pathname).toBe("/v1/chat/completions")
+    const attempt = ++relayAttempts
     const header = { id: "chat-fixture", object: "chat.completion.chunk", created: 0, model: model.id }
+    const headers = { "Content-Type": "text/event-stream", "X-Oneapi-Request-Id": `relay-${attempt}` }
+    if (attempt === 1) {
+      const partial = { ...header, choices: [{ index: 0, delta: { role: "assistant", content: "Partial reply" } }] }
+      return new Response(`data: ${JSON.stringify(partial)}\n\n`, { headers })
+    }
+    if (attempt === 2) return new Response(": connected\n\n", { headers })
+    expect(attempt).toBe(3)
     const chunks = [
       { ...header, choices: [{ index: 0, delta: { role: "assistant", content: "Hello!" }, finish_reason: "stop" }] },
       {
@@ -330,7 +343,7 @@ const relayFetch = Object.assign(
       },
     ]
     return new Response(`${chunks.map((chunk) => `data: ${JSON.stringify(chunk)}\n\n`).join("")}data: [DONE]\n\n`, {
-      headers: { "Content-Type": "text/event-stream", "X-Oneapi-Request-Id": "relay-step" },
+      headers,
     })
   },
   { preconnect: fetch.preconnect },
@@ -373,7 +386,7 @@ const relay = testEffect(
   ]),
 )
 
-relay.effect("stores the relay charge on the normal response and session total", () =>
+relay.effect("includes both interrupted relay requests and the successful retry in the session cost", () =>
   Effect.gen(function* () {
     const sessionID = Session.ID.make("ses_runner_relay_charge")
     const agents = yield* Agent.Service
@@ -383,12 +396,18 @@ relay.effect("stores the relay charge on the normal response and session total",
       }),
     )
     yield* seedSession(sessionID)
+    const hooks = yield* PluginHooks.Service
+    yield* hooks.register("session", "retry", (event) =>
+      Effect.sync(() => {
+        if (event.decision.retry) event.decision.delay = 0
+      }),
+    )
     const session = yield* Session.Service
     yield* session.prompt({ sessionID, text: "Hello", resume: false })
     yield* session.resume(sessionID)
 
-    const messages = yield* session.context(sessionID)
-    expect(messages.findLast((message) => message.type === "assistant")).toMatchObject({ cost: 0.015352 })
-    expect((yield* session.get(sessionID)).cost).toBe(Money.USD.make(0.015352))
+    const messages = (yield* session.context(sessionID)).filter((message) => message.type === "assistant")
+    expect(messages).toMatchObject([{ cost: 0.006186 }, { cost: 0.015352 }])
+    expect((yield* session.get(sessionID)).cost).toBeCloseTo(0.027654, 8)
   }),
 )

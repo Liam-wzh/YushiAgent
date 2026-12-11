@@ -35601,7 +35601,7 @@
               },
               "source": {
                 "type": "string",
-                "enum": ["title", "compaction", "generate"]
+                "enum": ["title", "compaction", "generate", "step"]
               },
               "cost": {
                 "$ref": "#/components/schemas/Money.USD"

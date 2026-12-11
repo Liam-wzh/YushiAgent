@@ -378,6 +378,12 @@ describe("SessionStats", () => {
         cost: Money.USD.make(0.75),
         tokens: { input: 3, output: 4, reasoning: 0, cache: { read: 0, write: 0 } },
       })
+      yield* bus.publish(SessionEvent.UsageRecorded, {
+        sessionID: ids[0]!,
+        source: "step",
+        cost: Money.USD.make(0.125),
+        tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+      })
 
       const stats = yield* SessionStats.get({
         from: Date.UTC(2026, 0, 1),
@@ -394,7 +400,7 @@ describe("SessionStats", () => {
         reasoning: 120 * 2,
         cache: { read: 120 * 4, write: 120 },
       })
-      expect(stats.cost).toBe(Money.USD.make(120 * 1.5 + 1))
+      expect(stats.cost).toBe(Money.USD.make(120 * 1.5 + 1.125))
     }),
   )
 })

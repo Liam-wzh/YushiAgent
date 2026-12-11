@@ -6,7 +6,7 @@ import { Money } from "@opencode/schema/money"
 import { SessionEvent } from "@opencode/schema/session-event"
 import { makeGlobalNode } from "@opencode/util/effect/app-node"
 import { httpFetch } from "@opencode/util/effect/app-node-platform"
-import { Context, Duration, Effect, Layer, Option, Schema, Semaphore, Stream } from "effect"
+import { Context, Duration, Effect, Layer, Option, Schedule, Schema, Semaphore, Stream } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Bus } from "./bus.js"
 import { KV } from "./kv.js"
@@ -139,9 +139,11 @@ export function captureBilling(billedCost: Interface["billedCost"]) {
   const http: HttpMiddleware = (request, execute) =>
     execute(request).pipe(
       Effect.tap((response) => {
-        if (response.status < 200 || response.status >= 300 || !isRelayURL(response.request.url)) return Effect.void
+        const id = response.headers["x-oneapi-request-id"]?.trim()
+        if (!id || response.status < 200 || response.status >= 300 || !isRelayURL(response.request.url))
+          return Effect.void
         return Effect.sync(() => {
-          requestIDs.add(response.headers["x-oneapi-request-id"]?.trim() ?? "")
+          requestIDs.add(id)
         })
       }),
     )
@@ -150,7 +152,7 @@ export function captureBilling(billedCost: Interface["billedCost"]) {
     billedCost: Effect.suspend(() => {
       const ids = [...requestIDs]
       requestIDs.clear()
-      return ids.length === 0 || ids.includes("") ? Effect.undefined : billedCost(ids)
+      return ids.length === 0 ? Effect.undefined : billedCost(ids)
     }),
   }
 }
@@ -685,28 +687,28 @@ const layer = Layer.effect(
           return state.groupKeys[group.name]
         }),
 
-      billedCost: (requestIDs) =>
-        lock
-          .withPermits(1)(
-            Effect.gen(function* () {
-              if (!state || requestIDs.length === 0) return
-              const quotaPerUnit = state.quotaPerUnit
-              let total = 0
-              for (const requestID of requestIDs) {
-                const first = yield* readBilledQuota(requestID)
-                // The relay can write the consumption log just after sending the final stream event.
-                const billed = first ?? (yield* readBilledQuota(requestID).pipe(Effect.delay("200 millis")))
-                if (billed === undefined) return
-                total += billed
-              }
-              return Money.USD.make(quotaToAmount(total, quotaPerUnit))
-            }),
-          )
-          .pipe(
-            Effect.timeoutOption("3 seconds"),
-            Effect.map(Option.getOrUndefined),
-            Effect.orElseSucceed(() => undefined),
-          ),
+      billedCost: Effect.fnUntraced(function* (requestIDs) {
+        if (!state || requestIDs.length === 0) return
+        const quotaPerUnit = state.quotaPerUnit
+        const pending = new Set(requestIDs)
+        let total: number | undefined
+        // A broken stream may still be charged, and the log may arrive after the body closes.
+        yield* Effect.gen(function* () {
+          for (const id of pending) {
+            const quota = yield* lock.withPermits(1)(readBilledQuota(id))
+            if (quota === undefined) continue
+            total = (total ?? 0) + quota
+            pending.delete(id)
+          }
+          return pending.size === 0
+        }).pipe(
+          Effect.repeat({ schedule: Schedule.exponential("250 millis"), until: (done: boolean) => done }),
+          Effect.interruptible,
+          Effect.timeoutOption("3 seconds"),
+          Effect.orElseSucceed(() => undefined),
+        )
+        if (total !== undefined) return Money.USD.make(quotaToAmount(total, quotaPerUnit))
+      }),
 
       login: (input) =>
         lock.withPermits(1)(

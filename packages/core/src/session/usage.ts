@@ -80,6 +80,11 @@ export const recordRequest = (
   return billedCost.pipe(Effect.map((cost) => record(usage, costs, cost ?? null)))
 }
 
+export const recordUnfinished = (billedCost: Effect.Effect<Money.USD | undefined> | undefined) =>
+  billedCost
+    ? Effect.map(billedCost, (cost) => (cost === undefined ? undefined : { cost, tokens: tokens(undefined) }))
+    : Effect.undefined
+
 export const add = (a: Recorded, b: Recorded): Recorded => ({
   cost: Money.USD.make(a.cost + b.cost),
   tokens: {

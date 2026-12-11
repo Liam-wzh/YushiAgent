@@ -698,7 +698,14 @@ export const layer = Layer.effect(
         }
 
         const size = request === prepared.request ? measured : undefined
-        const attempt = yield* Effect.result(send(request, size))
+        const attempt = yield* send(request, size).pipe(
+          Effect.ensuring(
+            SessionUsage.recordUnfinished(prepared.billedCost).pipe(
+              Effect.flatMap((usage) => spend(context.session.id, usage, background?.usage)),
+            ),
+          ),
+          Effect.result,
+        )
         if (Result.isSuccess(attempt)) return attempt.success
         const cause = attempt.failure
         if (!(cause instanceof AIError)) return yield* Effect.fail(cause)

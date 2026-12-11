@@ -361,7 +361,7 @@ export const make = Effect.gen(function* () {
               : undefined
           const usage = record.finish
             ? yield* SessionUsage.recordRequest(record.finish.usage, input.model.cost, input.prepared.billedCost)
-            : undefined
+            : yield* SessionUsage.recordUnfinished(input.prepared.billedCost)
           if (usage) yield* Effect.annotateCurrentSpan("opencode.usage.cost_usd", usage.cost)
           if (record.failure) yield* publisher.publishStepFailure({ ...usage, snapshot, files })
           if (record.finish && usage && !record.failure)
@@ -395,6 +395,15 @@ export const make = Effect.gen(function* () {
         if (record.finish?.finish === "length") return Outcome.OutputLimit({ needsContinuation })
         return Outcome.Completed({ needsContinuation })
       }),
+    ).pipe(
+      // Silent retries reuse the assistant message. Record any debit left by that attempt at the session level.
+      Effect.ensuring(
+        Effect.gen(function* () {
+          const usage = yield* SessionUsage.recordUnfinished(input.prepared.billedCost)
+          if (usage)
+            yield* bus.publish(SessionEvent.UsageRecorded, { sessionID: input.sessionID, source: "step", ...usage })
+        }),
+      ),
     )
   }, Effect.scoped)
 

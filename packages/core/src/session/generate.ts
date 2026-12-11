@@ -125,32 +125,54 @@ export const generate = Effect.fn("SessionGenerate.generate")(function* (input: 
     const send = llm.generate(prepared.prepared.request, prepared.prepared.options).pipe(ModelRetry.retry)
     // Providers or gateways that only accept tool_choice: "auto" reject named toolChoice (#45953). Fall back once to
     // "auto" with only the output tool offered, nudging the model to call it.
-    const response = yield* input.output === undefined
-      ? send
-      : send.pipe(
-          Effect.catchIf(isToolChoiceRejected, () =>
-            llm
-              .generate(
-                {
-                  ...prepared.prepared.request,
-                  toolChoice: { type: "auto" },
-                  system: [
-                    ...prepared.prepared.request.system,
-                    SystemPart.make(`Return your answer by calling the \`${OUTPUT_TOOL}\` tool.`),
-                  ],
-                },
-                prepared.prepared.options,
-              )
-              .pipe(ModelRetry.retry),
-          ),
-        )
-    const usage = yield* SessionUsage.recordRequest(response.usage, prepared.model.cost, prepared.prepared.billedCost)
-    yield* bus.publish(SessionEvent.UsageRecorded, { sessionID: prepared.session.id, source: "generate", ...usage })
-    const call =
+    const request =
       input.output === undefined
-        ? undefined
-        : Message.toolCalls(response.message).find((item) => item.name === OUTPUT_TOOL)
-    return { text: Message.text(response.message), ...(call === undefined ? {} : { output: call.input }), ...usage }
+        ? send
+        : send.pipe(
+            Effect.catchIf(isToolChoiceRejected, () =>
+              llm
+                .generate(
+                  {
+                    ...prepared.prepared.request,
+                    toolChoice: { type: "auto" },
+                    system: [
+                      ...prepared.prepared.request.system,
+                      SystemPart.make(`Return your answer by calling the \`${OUTPUT_TOOL}\` tool.`),
+                    ],
+                  },
+                  prepared.prepared.options,
+                )
+                .pipe(ModelRetry.retry),
+            ),
+          )
+    return yield* Effect.uninterruptibleMask((restore) =>
+      Effect.gen(function* () {
+        const response = yield* restore(request)
+        const usage = yield* SessionUsage.recordRequest(
+          response.usage,
+          prepared.model.cost,
+          prepared.prepared.billedCost,
+        )
+        yield* bus.publish(SessionEvent.UsageRecorded, { sessionID: prepared.session.id, source: "generate", ...usage })
+        const call =
+          input.output === undefined
+            ? undefined
+            : Message.toolCalls(response.message).find((item) => item.name === OUTPUT_TOOL)
+        return { text: Message.text(response.message), ...(call === undefined ? {} : { output: call.input }), ...usage }
+      }),
+    ).pipe(
+      Effect.ensuring(
+        Effect.gen(function* () {
+          const usage = yield* SessionUsage.recordUnfinished(prepared.prepared.billedCost)
+          if (usage)
+            yield* bus.publish(SessionEvent.UsageRecorded, {
+              sessionID: prepared.session.id,
+              source: "generate",
+              ...usage,
+            })
+        }),
+      ),
+    )
   }).pipe(instances.provide(input.session))
 })
 
