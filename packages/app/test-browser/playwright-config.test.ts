@@ -24,6 +24,12 @@ test.each([
   expect(result.exitCode).toBe(0)
   const config = JSON.parse(result.stdout.toString())
   expect(config.use.baseURL).toBe("http://127.0.0.1:4321")
+  expect(config.use.storageState.origins).toEqual([
+    {
+      origin: config.use.baseURL,
+      localStorage: [{ name: "settings.v3", value: JSON.stringify({ appearance: { tabLayout: "horizontal" } }) }],
+    },
+  ])
   expect(config.webServer.url).toBe(config.use.baseURL)
   expect(config.webServer.command).toBe(
     built

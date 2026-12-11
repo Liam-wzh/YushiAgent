@@ -57,6 +57,16 @@ export default defineConfig({
       },
   use: {
     baseURL,
+    // Keep top-tab regressions in a profile with that layout already selected.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: url.origin,
+          localStorage: [{ name: "settings.v3", value: JSON.stringify({ appearance: { tabLayout: "horizontal" } }) }],
+        },
+      ],
+    },
     trace: "on-first-retry",
     screenshot: "only-on-failure",
     // CI retries failures, so the retry records the video; local runs have no retries.

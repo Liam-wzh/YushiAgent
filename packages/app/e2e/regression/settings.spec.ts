@@ -2894,19 +2894,28 @@ test("a pairing code with several addresses keeps the first one that works with 
   await expect(settings.getByText(second, { exact: true })).toHaveCount(0)
 })
 
-test("the Side tabs interface mode switches to vertical tabs and survives reload", async ({ page }) => {
-  const { settings } = await open(page)
-  const layout = settings.getByRole("group", { name: "Interface layout", exact: true })
-  await expect(layout.getByRole("radio", { name: "Top tabs", exact: true })).toBeChecked()
-  await layout.getByText("Side tabs", { exact: true }).click()
-  await expect(layout.getByRole("radio", { name: "Side tabs", exact: true })).toBeChecked()
-  await expect(page.locator('[data-slot="vertical-tabs-sidebar"]')).toBeVisible()
-  await expect(page.locator('[data-slot="titlebar-tabs"]')).toHaveCount(0)
+test.describe("Interface layout", () => {
+  test.use({ storageState: { cookies: [], origins: [] } })
 
-  await page.reload()
-  await expect(layout.getByRole("radio", { name: "Side tabs", exact: true })).toBeChecked()
-  await expect(page.locator('[data-slot="vertical-tabs-sidebar"]')).toBeVisible()
-  await expect(page.locator('[data-slot="titlebar-tabs"]')).toHaveCount(0)
+  test("Side tabs are the default and a saved Top tabs choice survives reload", async ({ page }) => {
+    const { settings } = await open(page, { seed: { tabs: ["ses_settings_1"] } })
+    const layout = settings.getByRole("group", { name: "Interface layout", exact: true })
+    const sidebar = page.locator('[data-slot="vertical-tabs-sidebar"]')
+    const topTabs = page.locator('[data-slot="titlebar-tabs"]')
+    await expect(layout.getByRole("radio", { name: "Side tabs", exact: true })).toBeChecked()
+    await expect(sidebar).toBeVisible()
+    await expect(topTabs).toHaveCount(0)
+
+    await layout.getByText("Top tabs", { exact: true }).click()
+    await expect(layout.getByRole("radio", { name: "Top tabs", exact: true })).toBeChecked()
+    await expect(topTabs).toBeVisible()
+    await expect(sidebar).toHaveCount(0)
+
+    await page.reload()
+    await expect(layout.getByRole("radio", { name: "Top tabs", exact: true })).toBeChecked()
+    await expect(topTabs).toBeVisible()
+    await expect(sidebar).toHaveCount(0)
+  })
 })
 
 test("settings lines its sidebar and content up with Home's columns", async ({ page }) => {

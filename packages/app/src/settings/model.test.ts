@@ -95,7 +95,7 @@ describe("settings schema", () => {
     expect(() => Schema.decodeUnknownSync(settingsSchema)({})).toThrow()
   })
 
-  test("supplies the existing defaults for an empty document", () => {
+  test("supplies defaults for an empty document", () => {
     expect(decode({})).toEqual({
       general: {
         timelineDetail: timelinePresets[2].value,
@@ -115,7 +115,7 @@ describe("settings schema", () => {
         mono: "",
         sans: "",
         terminal: "",
-        tabLayout: "horizontal",
+        tabLayout: "vertical",
         reduceMotion: "system",
       },
       keybinds: {},
@@ -167,7 +167,7 @@ describe("settings schema", () => {
         questionComposer: "invalid",
         sidebarOrganize: "off",
       },
-      appearance: { fontSize: "large", mono: "Custom Mono", tabLayout: "vertical", showProjectName: true },
+      appearance: { fontSize: "large", mono: "Custom Mono", tabLayout: "horizontal", showProjectName: true },
       permissions: { autoApprove: true, autoApproveProjects: { on: true, off: false, bad: "yes" } },
       workspaces: { defaultDestination: "new", lastUsed: { good: "workspace", bad: true } },
       keybinds: { good: "ctrl+k", bad: 3 },
@@ -190,7 +190,7 @@ describe("settings schema", () => {
       mono: "Custom Mono",
       sans: "",
       terminal: "",
-      tabLayout: "vertical",
+      tabLayout: "horizontal",
       reduceMotion: "system",
     })
     expect(settings.permissions).toEqual({ autoApprove: true, autoApproveProjects: { on: true, off: false } })
