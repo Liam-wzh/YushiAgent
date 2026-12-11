@@ -17,9 +17,19 @@ const GEMINI_BASE_URL = `${Yushi.BASE_URL}/v1beta`
 const OPENAI_COMPATIBLE = "@opencode/ai/providers/openai-compatible"
 const OPENAI_TRANSPORTS = new Set(["@opencode/ai/providers/openai/chat", "@opencode/ai/providers/openai/responses"])
 
-const promptVariants = YushiSchema.PromptEffort.literals.map((id) => ({ id: Model.VariantID.make(id) }))
+const CHAT_TRANSPORTS = [
+  { pattern: /^deepseek/, family: "deepseek", provider: "deepseek", pkg: "@opencode/ai/providers/deepseek" },
+  { pattern: /^glm/, family: "glm", provider: "zai", pkg: "@opencode/ai/providers/zai/chat" },
+  { pattern: /^(kimi|moonshot)/, family: "kimi", provider: "moonshotai", pkg: "@opencode/ai/providers/moonshot/chat" },
+  { pattern: /^minimax/, family: "minimax", provider: "minimax", pkg: "@opencode/ai/providers/minimax/chat" },
+  { pattern: /^(qwen|qwq|qvq)/, family: "qwen", provider: "alibaba", pkg: "@opencode/ai/providers/alibaba/chat" },
+  { pattern: /^(mistral|magistral)/, family: "mistral", provider: "mistral", pkg: "@opencode/ai/providers/mistral" },
+]
 
-function selectTransport(modelName: string, endpoints: readonly string[]): {
+function selectTransport(
+  modelName: string,
+  endpoints: readonly string[],
+): {
   readonly pkg: string
   readonly baseURL: string
   readonly canonical?: Provider.ID
@@ -34,11 +44,7 @@ function selectTransport(modelName: string, endpoints: readonly string[]): {
         pkg: "@opencode/ai/providers/anthropic-compatible",
         baseURL: OPENAI_BASE_URL,
         canonical: Provider.ID.anthropic,
-        family: lower.includes("opus")
-          ? "claude-opus"
-          : lower.includes("haiku")
-            ? "claude-haiku"
-            : "claude-sonnet",
+        family: lower.includes("opus") ? "claude-opus" : lower.includes("haiku") ? "claude-haiku" : "claude-sonnet",
       }
     }
     return {
@@ -81,24 +87,33 @@ function selectTransport(modelName: string, endpoints: readonly string[]): {
     }
   }
 
-  const family = lower.startsWith("deepseek")
-    ? "deepseek"
-    : lower.startsWith("glm")
-      ? "glm"
-      : lower.startsWith("kimi") || lower.startsWith("moonshot")
-        ? "kimi"
-        : lower.startsWith("minimax")
-          ? "minimax"
-          : lower.startsWith("grok")
-            ? "grok"
-            : lower.startsWith("qwen")
-              ? "qwen"
-              : lower.split(/[-_]/)[0] || "yushi"
+  if (lower.startsWith("grok") && epSet.has("openai-response")) {
+    return {
+      pkg: "@opencode/ai/providers/xai",
+      baseURL: OPENAI_BASE_URL,
+      canonical: Provider.ID.make("xai"),
+      family: "grok",
+    }
+  }
+
+  const chat = CHAT_TRANSPORTS.find((route) => route.pattern.test(lower))
+  if (chat && epSet.has("openai")) {
+    return { pkg: chat.pkg, baseURL: OPENAI_BASE_URL, canonical: Provider.ID.make(chat.provider), family: chat.family }
+  }
+
+  if (chat?.provider === "minimax" && epSet.has("anthropic")) {
+    return {
+      pkg: "@opencode/ai/providers/minimax/messages",
+      baseURL: OPENAI_BASE_URL,
+      canonical: Provider.ID.make("minimax"),
+      family: "minimax",
+    }
+  }
 
   return {
     pkg: OPENAI_COMPATIBLE,
     baseURL: OPENAI_BASE_URL,
-    family,
+    family: chat?.family ?? (lower.split(/[-_]/)[0] || "yushi"),
   }
 }
 
@@ -133,14 +148,22 @@ function computeModelCost(item: SyncedModel, groupRatio: number, quotaPerUnit: n
 
 function buildModelsForGroup(
   group: SyncedGroup,
-  catalogIndex: ReadonlyMap<string, Model.Info>,
+  catalogIndex: ReadonlyMap<string, readonly Model.Info[]>,
   quotaPerUnit: number,
 ): Model.Info[] {
   const providerID = Provider.ID.make(group.providerID)
   return group.models.map((item) => {
     const modelID = Model.ID.make(item.id)
-    const ref = catalogIndex.get(item.id.toLowerCase())
     const transport = selectTransport(item.id, item.endpoints)
+    const key = item.id.toLowerCase()
+    const candidates = catalogIndex.get(key) ?? []
+    // DeepSeek's catalog uses the stable name for its V4.1 Flash endpoint.
+    const alias = key === "deepseek-v4.1-flash" ? catalogIndex.get("deepseek-flash") : undefined
+    const ref =
+      candidates.find((model) => model.providerID === transport.canonical) ??
+      alias?.find((model) => model.providerID === transport.canonical) ??
+      candidates.find((model) => model.package === transport.pkg) ??
+      candidates[0]
     const fallbackLimits = defaultLimitsForFamily(transport.family, item.id)
 
     const supportsVision =
@@ -175,8 +198,7 @@ function buildModelsForGroup(
       limit: ref?.limit ?? fallbackLimits,
     } satisfies Model.Info
 
-    // Keep prompt-guided selections valid across catalog refreshes that add native levels.
-    return { ...model, variants: [...nativeVariants(model, ref), ...promptVariants] }
+    return { ...model, variants: nativeVariants(model, ref) }
   })
 }
 
@@ -188,6 +210,14 @@ function nativeVariants(model: Model.Info, ref: Model.Info | undefined): Model.I
     ref.package === model.package ||
     (ref.package === "@opencode/ai/providers/anthropic" &&
       model.package === "@opencode/ai/providers/anthropic-compatible")
+  ) {
+    return ref.variants
+  }
+
+  // MiniMax M3 uses the same thinking toggle on Messages and Chat Completions.
+  if (
+    ref.package === "@opencode/ai/providers/minimax/messages" &&
+    model.package === "@opencode/ai/providers/minimax/chat"
   ) {
     return ref.variants
   }
@@ -215,17 +245,15 @@ function nativeVariants(model: Model.Info, ref: Model.Info | undefined): Model.I
   return []
 }
 
-function indexCatalogModels(snapshots: readonly ModelsDev.Snapshot[]): Map<string, Model.Info> {
-  const map = new Map<string, Model.Info>()
-  // Prefer official provider entries when indexing model capabilities
-  const priority = new Set(["anthropic", "openai", "google", "deepseek", "moonshotai", "minimax", "zai", "xai"])
+function indexCatalogModels(snapshots: readonly ModelsDev.Snapshot[]): Map<string, Model.Info[]> {
+  const map = new Map<string, Model.Info[]>()
   for (const snap of snapshots) {
-    const preferred = priority.has(snap.info.id)
     for (const model of snap.models) {
+      if (model.type !== undefined && model.type !== "chat") continue
       const key = model.id.toLowerCase()
-      if (!map.has(key) || preferred) {
-        map.set(key, { ...model, package: model.package ?? snap.info.package })
-      }
+      const matches = map.get(key) ?? []
+      matches.push(model.package ? model : { ...model, package: snap.info.package })
+      map.set(key, matches)
     }
   }
   return map

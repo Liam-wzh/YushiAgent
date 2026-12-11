@@ -1679,16 +1679,14 @@ test("lists each Console provider as its own section under the name the server s
   await expect(headings).toHaveText(["Foo / OpenCode", "Google", "Foo / Google", "xyz"], { useInnerText: true })
 })
 
-test("shows prompt-guided thinking on hover or a non-default selection while preserving keyboard access", async ({
-  page,
-}) => {
+test("shows native thinking on hover or a non-default selection while preserving keyboard access", async ({ page }) => {
   const { editor: input } = await openSession(page, {
     name: "ComposerThinking",
     provider: provider({
       id: "thinking-model",
       name: "Thinking Model",
       cost: { input: 1, output: 1 },
-      variants: { "yushi-prompt-low": {}, "yushi-prompt-medium": {}, "yushi-prompt-high": {} },
+      variants: { low: {}, medium: {}, high: {}, "yushi-prompt-high": {} },
     }),
   })
 
@@ -1707,15 +1705,15 @@ test("shows prompt-guided thinking on hover or a non-default selection while pre
 
   // The menu keeps the control visible after the pointer leaves.
   await control.click()
-  await expect(page.getByRole("menuitemradio")).toHaveText(["default", "Prompt: Low", "Prompt: Medium", "Prompt: High"])
+  await expect(page.getByRole("menuitemradio")).toHaveText(["default", "low", "medium", "high"])
   await page.mouse.move(0, 0)
   await expect(control).toHaveAttribute("aria-expanded", "true")
   await expect(control).toHaveCSS("opacity", "1")
-  await option("Prompt: High").click()
+  await option("high").click()
 
   await input.click()
   await page.mouse.move(0, 0)
-  await expect(control).toHaveText("Prompt: High")
+  await expect(control).toHaveText("high")
   await expect(control).toHaveCSS("opacity", "1")
 
   await control.click()
@@ -1745,11 +1743,11 @@ test("shows prompt-guided thinking on hover or a non-default selection while pre
 
   await model.click()
   const picker = page.getByRole("dialog", { name: "Select model", exact: true })
-  await picker.getByRole("menuitemradio", { name: "Prompt: Medium", exact: true }).click()
+  await picker.getByRole("menuitemradio", { name: "medium", exact: true }).click()
   await expect(picker).toBeHidden()
-  await expect(control).toHaveText("Prompt: Medium")
+  await expect(control).toHaveText("medium")
   await model.click()
-  await expect(picker.getByRole("option", { name: "Thinking Model OpenCode Prompt: Medium", exact: true })).toBeVisible()
+  await expect(picker.getByRole("option", { name: "Thinking Model OpenCode medium", exact: true })).toBeVisible()
 })
 
 test("pastes into the composer from the session view but not into other inputs", async ({ page }) => {

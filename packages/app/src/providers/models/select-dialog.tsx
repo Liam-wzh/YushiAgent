@@ -70,7 +70,6 @@ import { providerAccounts } from "@/settings/providers/accounts"
 import { useProviderAccountActions } from "@/settings/providers/account-actions"
 import { accountSection, pickerSections, signInAccounts, splitFreeModels, type PickerSection } from "./picker-sections"
 import { WorkspaceHeader } from "./picker-header"
-import { variantLabel } from "./variant"
 import "@/settings/settings.css"
 import "@/shell/commands/dialog.css"
 import "./select-dialog.css"
@@ -1155,7 +1154,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
         </Show>
         <Show when={active()}>
           <span data-slot="model-dialog-variant">
-            <span class="truncate capitalize">{variantLabel(controller.variant(item()), language.t)}</span>
+            <span class="truncate capitalize">{controller.variant(item()) ?? language.t("common.default")}</span>
             <Icon name="chevron-right" />
           </span>
         </Show>
@@ -1322,7 +1321,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
                       onClick={() => activateMenu(item(), index(), "pointer")}
                     >
                       <span data-slot="menu-v2-item-content" class="capitalize">
-                        {variantLabel(value, language.t)}
+                        {value ?? language.t("common.default")}
                       </span>
                       <span
                         data-slot="menu-v2-item-indicator"

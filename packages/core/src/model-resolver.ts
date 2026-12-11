@@ -167,7 +167,7 @@ export const withVariant = (
   model: Info,
   variantID: VariantID | undefined,
 ): Effect.Effect<Info, VariantUnavailableError> => {
-  const id = variantID === "default" ? undefined : variantID
+  const id = variantID === "default" || Yushi.isRetiredVariant(model.providerID, variantID) ? undefined : variantID
   const variant = model.variants?.find((item) => item.id === id)
   if (!variant && id !== undefined)
     return Effect.fail(
@@ -546,7 +546,8 @@ export const layer = Layer.effect(
       }
       return { provider, credential, runtimeInfo }
     })
-    const load = Effect.fn("ModelResolver.resolveModel")(function* (selected: Info, variant?: VariantID) {
+    const load = Effect.fn("ModelResolver.resolveModel")(function* (selected: Info, requestedVariant?: VariantID) {
+      const variant = Yushi.isRetiredVariant(selected.providerID, requestedVariant) ? undefined : requestedVariant
       const { provider, credential, runtimeInfo } = yield* prepare(selected, variant)
       const model = yield* fromCatalogModel(runtimeInfo, credential, dependencies)
       const runtime =

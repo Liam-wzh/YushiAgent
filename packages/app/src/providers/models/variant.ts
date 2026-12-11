@@ -1,12 +1,3 @@
-import { Yushi } from "@opencode/schema/yushi"
-import type { useLanguage } from "@/runtime/i18n/language"
-
-export function variantLabel(id: string | undefined, t: ReturnType<typeof useLanguage>["t"]) {
-  if (id === undefined) return t("common.default")
-
-  return Yushi.isPromptEffort(id) ? t(`model.variant.${id}`) : id
-}
-
 type AgentModel = {
   providerID: string
   modelID: string

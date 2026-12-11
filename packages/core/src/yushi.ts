@@ -49,15 +49,6 @@ const EXCLUDED_GROUPS = new Set(["生图", "视频"])
 const NON_CHAT_ENDPOINTS = new Set(["image-generation", "openai-video", "video", "midjourney", "suno"])
 const NON_CHAT_MODEL_RE = /^(gpt-image|dall-e|midjourney|mj_|flux|seedance|kling|sora|veo|wan\d|luma|cogvideo|hailuo|vidu)/i
 
-const reasoningPrompts = {
-  "yushi-prompt-low":
-    "Use a lightweight approach. Focus on the essential steps and check the critical details before answering.",
-  "yushi-prompt-medium":
-    "Use a balanced approach. Consider plausible alternatives and verify the key assumptions and results before answering.",
-  "yushi-prompt-high":
-    "Work through the task carefully. Consider alternatives and edge cases, and verify your reasoning and results before answering.",
-} satisfies Record<YushiSchema.PromptEffort, string>
-
 export class AuthError extends Schema.TaggedError<AuthError>()("Yushi.AuthError", {
   message: Schema.String,
 }) {}
@@ -134,8 +125,8 @@ export function isYushiProviderID(providerID: string): boolean {
   return providerID.startsWith(PROVIDER_PREFIX)
 }
 
-export function reasoningPrompt(providerID: string, variant: string | undefined) {
-  if (isYushiProviderID(providerID) && YushiSchema.isPromptEffort(variant)) return reasoningPrompts[variant]
+export function isRetiredVariant(providerID: string, variant: string | undefined): boolean {
+  return isYushiProviderID(providerID) && YushiSchema.isPromptEffort(variant)
 }
 
 export function isRelayURL(url: string | undefined): boolean {

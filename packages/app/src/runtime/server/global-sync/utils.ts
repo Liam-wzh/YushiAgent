@@ -73,6 +73,7 @@ export function normalizeProviderList(
 
     if (!provider || model.status === "deprecated") continue
     const cost = model.cost.find((item) => item.tier === undefined) ?? model.cost[0]
+    const variants = model.variants.filter((variant) => !Yushi.isPromptEffort(variant.id))
     provider.models[model.id] = {
       id: model.id,
       providerID: model.providerID,
@@ -85,10 +86,8 @@ export function normalizeProviderList(
       family: model.family,
       capabilities: {
         temperature: false,
-        // Prompt guidance and `none` do not indicate native reasoning support.
         reasoning:
-          model.compatibility?.reasoningField !== undefined ||
-          model.variants.some((variant) => variant.id !== "none" && !Yushi.isPromptEffort(variant.id)),
+          model.compatibility?.reasoningField !== undefined || variants.some((variant) => variant.id !== "none"),
         attachment: model.capabilities.input.some((item) => item !== "text"),
         toolcall: model.capabilities.tools,
         input: {
@@ -120,7 +119,7 @@ export function normalizeProviderList(
       options: model.settings ?? {},
       headers: model.headers ?? {},
       release_date: model.time.released === 0 ? "" : new Date(model.time.released).toISOString().slice(0, 10),
-      variants: Object.fromEntries(model.variants.map((variant) => [variant.id, variant.settings ?? {}])),
+      variants: Object.fromEntries(variants.map((variant) => [variant.id, variant.settings ?? {}])),
       speed: model.experimental?.speed,
     }
   }
